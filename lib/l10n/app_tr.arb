@@ -29,7 +29,16 @@
   "navMore": "Daha fazla",
   "navAddTransaction": "İşlem ekle",
   "txInstallmentOf": "{no}/{count} taksit",
-  "@txInstallmentOf": {"placeholders": {"no": {"type": "int"}, "count": {"type": "int"}}},
+  "@txInstallmentOf": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "txPlanned": "Planlandı",
   "errAmountRequired": "Tutar girin",
   "errSameAccount": "Kaynak ve hedef hesap aynı olamaz.",
@@ -44,5 +53,163 @@
   "errInstallmentWithRecurring": "Tekrarlayan işlem taksitli olamaz.",
   "errCardSettingsMissing": "Önce kartın hesap kesim gününü girin.",
   "errInvalidRange": "Bitiş tarihi başlangıçtan önce olamaz.",
-  "errNotFound": "Seçilen kayıt bulunamadı."
+  "errNotFound": "Seçilen kayıt bulunamadı.",
+  "txFormTitleNew": "İşlem ekle",
+  "txFormTitleEdit": "İşlemi düzenle",
+  "txFormSaveAndNew": "Kaydet ve yeni",
+  "txFormSaved": "İşlem kaydedildi.",
+  "txFormSavedNext": "Kaydedildi. Yeni işlemi girebilirsiniz.",
+  "txFormRuleSaved": "Tekrarlayan işlem kaydedildi.",
+  "txFormUpdated": "Değişiklikler kaydedildi.",
+  "txFormSaveFailed": "Kaydedilemedi. Yeniden deneyin.",
+  "txFormNoAccounts": "İşlem eklemek için önce bir hesap ekleyin.",
+  "txFormTransferNeedsTwo": "Transfer için en az iki hesap gerekir.",
+  "txFormAddAccount": "Hesap ekle",
+  "txFormFrom": "Nereden",
+  "txFormTo": "Nereye",
+  "txFormChooseAccount": "Hesap seçin",
+  "txFormArchived": "Arşivde",
+  "txFormAllCategories": "Tümü",
+  "txFormToday": "Bugün",
+  "txFormYesterday": "Dün",
+  "txFormPickDate": "Tarih seç",
+  "txFormFutureDate": "İleri tarihli işlem, günü gelince bakiyeye yansır.",
+  "txFormInstallment": "Taksit",
+  "txFormSinglePayment": "Peşin",
+  "txFormInstallments": "{count} taksit",
+  "@txFormInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormPlanEqual": "{count} taksit: her biri {amount}",
+  "@txFormPlanEqual": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormPlanFirst": "{count} taksit: ilk {first}, sonra {rest}",
+  "@txFormPlanFirst": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormPlanFirstMany": "{count} taksit: ilk {extra} taksit {first}, sonra {rest}",
+  "@txFormPlanFirstMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormStatement": "{month} ekstresi",
+  "@txFormStatement": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormFirstStatement": "İlk taksit: {month} ekstresi",
+  "@txFormFirstStatement": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormCardSettings": "Kart ayarlarını aç",
+  "txFormPlanNotice": "Bu bir taksitli alışveriş. Değişiklik planın tamamına uygulanır ve taksitler yeniden oluşturulur.",
+  "txFormPendingNotice": "Bu işlem onay bekliyor. Kaydettiğinizde onaylanır.",
+  "txFormRepeat": "Tekrarla",
+  "txFormRepeatHint": "Kira, maaş, abonelik gibi düzenli işlemler için",
+  "txFormFrequency": "Sıklık",
+  "txFormDaily": "Günlük",
+  "txFormWeekly": "Haftalık",
+  "txFormMonthly": "Aylık",
+  "txFormYearly": "Yıllık",
+  "txFormEveryDays": "{n, plural, =1{Her gün} other{{n} günde bir}}",
+  "@txFormEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormEveryWeeks": "{n, plural, =1{Her hafta} other{{n} haftada bir}}",
+  "@txFormEveryWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormEveryMonths": "{n, plural, =1{Her ay} other{{n} ayda bir}}",
+  "@txFormEveryMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormEveryYears": "{n, plural, =1{Her yıl} other{{n} yılda bir}}",
+  "@txFormEveryYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormIntervalLess": "Aralığı azalt",
+  "txFormIntervalMore": "Aralığı artır",
+  "txFormEnd": "Bitiş",
+  "txFormNoEnd": "Süresiz",
+  "txFormPickEnd": "Bitiş tarihi seç",
+  "txFormMode": "Günü gelince",
+  "txFormAuto": "Otomatik ekle",
+  "txFormConfirm": "Onay iste",
+  "txFormNextDate": "Sonraki: {date}",
+  "@txFormNextDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "txFormBackfill": "Başlangıçtan bugüne {n} işlem oluşturulur.",
+  "@txFormBackfill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txFormDiscardTitle": "Kaydetmeden çıkılsın mı?",
+  "txFormDiscardMessage": "Yaptığınız değişiklikler silinir.",
+  "txFormDiscard": "Çık",
+  "txFormRetry": "Yeniden dene"
 }
