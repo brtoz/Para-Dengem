@@ -1,4 +1,4 @@
-package com.kesekart.kese
+package com.paradengem.app
 
 import android.os.Build
 import android.view.WindowManager

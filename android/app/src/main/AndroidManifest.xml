@@ -11,7 +11,7 @@
     <!-- allowBackup kapalı: veritabanı anahtarı Keystore'dan çıkamadığı için sistem
          yedeği yeni telefonda açılamayan bir dosya getirirdi. -->
     <application
-        android:label="Kese"
+        android:label="Para Dengem"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"

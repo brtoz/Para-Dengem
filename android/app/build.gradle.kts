@@ -13,7 +13,7 @@ val keystore = Properties().apply {
 }
 
 android {
-    namespace = "com.kesekart.kese"
+    namespace = "com.paradengem.app"
     // flutter_local_notifications 37 ile derlenmek istiyor; hedef sürüm 36 (§9.2).
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         // Play'e ilk yüklemeden sonra değiştirilemez.
-        applicationId = "com.kesekart.kese"
+        applicationId = "com.paradengem.app"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
