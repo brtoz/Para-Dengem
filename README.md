@@ -2,7 +2,7 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
-> **Durum: ilk sürüm (MVP) geliştirme aşamasında.** Ekranların tümü çalışır ve testlidir; henüz gerçek cihaz denemesi yapılmadı ve Google Play'de yayımlanmadı.
+> **Durum: ilk sürüm (MVP) geliştirme aşamasında.** Ekranların tümü çalışır ve testlidir; temel akış Android 14 emülatöründe denendi. Henüz gerçek telefonda denenmedi ve Google Play'de yayımlanmadı.
 
 ## Özellikler
 
