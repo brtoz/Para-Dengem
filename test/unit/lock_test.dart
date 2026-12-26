@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/providers.dart';
-import 'package:kese/core/security/biometrics.dart';
-import 'package:kese/core/security/lock_store.dart';
-import 'package:kese/core/security/secret_store.dart';
-import 'package:kese/features/lock/lock_controller.dart';
+import 'package:para_dengem/app/providers.dart';
+import 'package:para_dengem/core/security/biometrics.dart';
+import 'package:para_dengem/core/security/lock_store.dart';
+import 'package:para_dengem/core/security/secret_store.dart';
+import 'package:para_dengem/features/lock/lock_controller.dart';
 
 import '../support/lock_env.dart';
 

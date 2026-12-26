@@ -371,7 +371,7 @@ class _LevelNote extends StatelessWidget {
       padding: const EdgeInsets.only(top: Gap.sm),
       child: Row(
         children: [
-          Icon(KeseIcons.warning, size: 20, color: color),
+          Icon(AppIcons.warning, size: 20, color: color),
           const SizedBox(width: Gap.xs),
           Expanded(child: Text(text, style: context.text.labelLarge!.copyWith(color: color))),
         ],

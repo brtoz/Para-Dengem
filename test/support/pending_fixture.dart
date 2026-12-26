@@ -1,6 +1,6 @@
-import 'package:kese/core/date/recurrence.dart';
-import 'package:kese/data/db/tables.dart';
-import 'package:kese/data/repositories/models.dart';
+import 'package:para_dengem/core/date/recurrence.dart';
+import 'package:para_dengem/data/db/tables.dart';
+import 'package:para_dengem/data/repositories/models.dart';
 
 import 'fixtures.dart';
 

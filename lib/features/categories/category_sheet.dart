@@ -140,7 +140,7 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
             SectionHeader(l.catIcon),
             _ChoiceGrid(
               children: [
-                for (final MapEntry(:key, :value) in KeseIcons.category.entries)
+                for (final MapEntry(:key, :value) in AppIcons.category.entries)
                   _Choice(
                     label: l.catIconName(key),
                     selected: key == _icon,

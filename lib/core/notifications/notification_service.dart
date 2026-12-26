@@ -60,7 +60,7 @@ class LocalNotificationService implements NotificationService {
   Future<void> _ready() => _initialized ??= _safe(null, () async {
         initializeTimeZones();
         await _plugin.initialize(
-          settings: const AndroidInitializationSettings('@drawable/ic_stat_kese'),
+          settings: const AndroidInitializationSettings('@drawable/ic_stat_app'),
           onDidReceiveNotificationResponse: (r) => _opened(r.payload),
         );
         final launch = await _plugin.getNotificationAppLaunchDetails();

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/date/recurrence.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/features/transactions/add_edit/category_grid.dart';
-import 'package:kese/features/transactions/add_edit/transaction_form_screen.dart';
-import 'package:kese/features/transactions/detail/transaction_detail_screen.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/date/recurrence.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/features/transactions/add_edit/category_grid.dart';
+import 'package:para_dengem/features/transactions/add_edit/transaction_form_screen.dart';
+import 'package:para_dengem/features/transactions/detail/transaction_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';

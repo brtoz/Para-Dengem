@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:kese/core/date/local_date.dart';
-import 'package:kese/core/date/recurrence.dart';
-import 'package:kese/core/date/statement_cycle.dart';
+import 'package:para_dengem/core/date/local_date.dart';
+import 'package:para_dengem/core/date/recurrence.dart';
+import 'package:para_dengem/core/date/statement_cycle.dart';
 
 LocalDate d(String s) => LocalDate.parse(s);
 YearMonth m(String s) => YearMonth.parse(s);

@@ -1,19 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/app.dart';
-import 'package:kese/app/providers.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/date/local_date.dart';
-import 'package:kese/core/security/biometrics.dart';
-import 'package:kese/core/security/lock_store.dart';
-import 'package:kese/data/backup/backup_service.dart';
-import 'package:kese/data/backup/sealed_box.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
-import 'package:kese/features/lock/lock_controller.dart';
-import 'package:kese/features/recovery/file_gateway.dart';
-import 'package:kese/data/vault/vault.dart';
+import 'package:para_dengem/app/app.dart';
+import 'package:para_dengem/app/providers.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/date/local_date.dart';
+import 'package:para_dengem/core/security/biometrics.dart';
+import 'package:para_dengem/core/security/lock_store.dart';
+import 'package:para_dengem/data/backup/backup_service.dart';
+import 'package:para_dengem/data/backup/sealed_box.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
+import 'package:para_dengem/features/lock/lock_controller.dart';
+import 'package:para_dengem/features/recovery/file_gateway.dart';
+import 'package:para_dengem/data/vault/vault.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fixtures.dart';
@@ -129,7 +129,7 @@ class LockEnv {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('kese/window'), (c) async {
+        .setMockMethodCallHandler(const MethodChannel('para_dengem/window'), (c) async {
       channel.add(c);
       return null;
     });
@@ -150,7 +150,7 @@ class LockEnv {
       fileGatewayProvider.overrideWithValue(files),
     ]);
     await tester.pumpWidget(
-        UncontrolledProviderScope(container: container!, child: const KeseApp()));
+        UncontrolledProviderScope(container: container!, child: const ParaDengemApp()));
     await settle(tester);
     if (location != null) {
       container!.read(routerProvider).push<void>(location).ignore();

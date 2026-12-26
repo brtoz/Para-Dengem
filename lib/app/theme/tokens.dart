@@ -13,8 +13,8 @@ abstract final class Radii {
 /// Material'ın renk rollerinde karşılığı olmayan anlamsal renkler (§6.2).
 /// Ekranlarda doğrudan hex kullanılmaz: `context.colors.income`.
 @immutable
-class KeseColors extends ThemeExtension<KeseColors> {
-  const KeseColors({
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
     required this.income,
     required this.expense,
     required this.warning,
@@ -38,7 +38,7 @@ class KeseColors extends ThemeExtension<KeseColors> {
 
   Color named(String key) => palette[key] ?? palette['slate']!;
 
-  static const light = KeseColors(
+  static const light = AppColors(
     income: Color(0xFF15803D),
     expense: Color(0xFFB91C1C),
     warning: Color(0xFFB45309),
@@ -57,7 +57,7 @@ class KeseColors extends ThemeExtension<KeseColors> {
     },
   );
 
-  static const dark = KeseColors(
+  static const dark = AppColors(
     income: Color(0xFF4ADE80),
     expense: Color(0xFFF87171),
     warning: Color(0xFFFBBF24),
@@ -77,14 +77,14 @@ class KeseColors extends ThemeExtension<KeseColors> {
   );
 
   @override
-  KeseColors copyWith() => this;
+  AppColors copyWith() => this;
 
   @override
-  KeseColors lerp(KeseColors? other, double t) => t < 0.5 || other == null ? this : other;
+  AppColors lerp(AppColors? other, double t) => t < 0.5 || other == null ? this : other;
 }
 
 extension ThemeContext on BuildContext {
-  KeseColors get colors => Theme.of(this).extension<KeseColors>()!;
+  AppColors get colors => Theme.of(this).extension<AppColors>()!;
   ColorScheme get scheme => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
 }

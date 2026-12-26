@@ -37,10 +37,22 @@ class AppDatabase extends _$AppDatabase {
 
   /// [file]'ı 256 bitlik ham anahtarla ([keyHex], 64 hane) şifreli açar.
   factory AppDatabase.encrypted(File file, String keyHex, {bool background = true}) {
+    // Geri yüklemede aday dosya ayrı bir örnekle sınanır; ikisi aynı dosyayı kullanmaz.
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     void setup(raw.Database db) => openEncrypted(db, keyHex);
     return AppDatabase(background
         ? NativeDatabase.createInBackground(file, setup: setup)
         : NativeDatabase(file, setup: setup));
+  }
+
+  /// Drift'in kendi `close()`'u bütün akış dinleyicilerinin bitmesini bekler. Ekranda
+  /// olmayan sağlayıcıların abonelikleri duraklatılmıştır ve bitiş olayını hiç almaz;
+  /// bu yüzden geri yükleme ve silme sonsuza dek beklerdi.
+  @override
+  // ignore: must_call_super
+  Future<void> close() async {
+    streamQueries.close().ignore();
+    await executor.close();
   }
 
   /// Şema değiştikçe artırılır; yedek dosyası da bu numarayı taşır.

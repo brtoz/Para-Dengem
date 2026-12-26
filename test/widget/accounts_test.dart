@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/features/accounts/account_form_screen.dart';
-import 'package:kese/features/accounts/accounts_screen.dart';
-import 'package:kese/features/credit_cards/card_detail_screen.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/features/accounts/account_form_screen.dart';
+import 'package:para_dengem/features/accounts/accounts_screen.dart';
+import 'package:para_dengem/features/credit_cards/card_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';

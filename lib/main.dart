@@ -7,5 +7,5 @@ import 'app/app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('tr_TR');
-  runApp(const ProviderScope(child: KeseApp()));
+  runApp(const ProviderScope(child: ParaDengemApp()));
 }

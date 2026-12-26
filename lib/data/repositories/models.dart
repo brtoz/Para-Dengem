@@ -3,7 +3,7 @@ import '../../core/date/recurrence.dart';
 import '../../core/date/statement_cycle.dart';
 import '../db/database.dart';
 
-/// Kullanıcıya gösterilecek iş kuralı ihlalleri. Metinleri `app/failure_text.dart` verir.
+/// Kullanıcıya gösterilecek iş kuralı ihlalleri. Metinleri `app/widgets/common.dart` verir.
 enum DomainError {
   amountRequired,
   sameAccount,

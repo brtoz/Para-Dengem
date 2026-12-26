@@ -80,7 +80,7 @@ class _CardBody extends ConsumerWidget {
           ],
           if (card.settings == null)
             NoticeCard(
-              icon: KeseIcons.warning,
+              icon: AppIcons.warning,
               message: l.cardNoSettings,
               actionLabel: l.cardNoSettingsAction,
               onAction: onEdit,
@@ -153,7 +153,7 @@ class _MainNumber extends StatelessWidget {
           children: [
             Text(l.cardDueDate(due.dueDate.dayMonth), style: context.text.bodyLarge),
             _StatusLine(
-              icon: days > 0 ? Icons.schedule : KeseIcons.warning,
+              icon: days > 0 ? Icons.schedule : AppIcons.warning,
               color: days > 0
                   ? context.colors.secondaryText
                   : days == 0
@@ -229,7 +229,7 @@ class _Totals extends StatelessWidget {
               label: l.accAvailableLimit,
               kurus: available,
               caption: available < 0 ? l.cardLimitExceeded : null,
-              captionIcon: KeseIcons.warning,
+              captionIcon: AppIcons.warning,
             ),
             const SizedBox(height: Gap.md),
             AmountRow(label: l.cardLimit, kurus: card.settings!.creditLimit!),

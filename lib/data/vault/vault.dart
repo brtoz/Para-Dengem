@@ -41,8 +41,8 @@ class Vault {
 
   static const _keyName = 'db_key';
 
-  File get file => File(p.join(directory.path, 'kese.db'));
-  File get _old => File(p.join(directory.path, 'kese.db.old'));
+  File get file => File(p.join(directory.path, 'para_dengem.db'));
+  File get _old => File(p.join(directory.path, 'para_dengem.db.old'));
 
   Future<AppDatabase> open() async {
     // Geri yükleme iki yeniden adlandırma arasında kesildiyse eskiye dön.
@@ -62,6 +62,10 @@ class Vault {
       throw VaultException(VaultError.cannotOpen, e);
     }
     if (_old.existsSync()) _old.deleteSync();
+    // Uygulama yedekleme sırasında kapatıldıysa kalan (şifreli) geçici dosyalar.
+    for (final f in directory.listSync().whereType<File>()) {
+      if (RegExp(r'^yedek-.*\.tmp').hasMatch(p.basename(f.path))) f.deleteSync();
+    }
     return db;
   }
 

@@ -89,7 +89,7 @@ class NoticeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(icon,
-                    color: icon == KeseIcons.warning
+                    color: icon == AppIcons.warning
                         ? context.colors.warning
                         : context.colors.secondaryText),
                 const SizedBox(width: Gap.md),

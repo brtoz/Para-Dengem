@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/security/lock_store.dart';
-import 'package:kese/features/lock/lock_controller.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/security/lock_store.dart';
+import 'package:para_dengem/features/lock/lock_controller.dart';
 
 import '../support/lock_env.dart';
 

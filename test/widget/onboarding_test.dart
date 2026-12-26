@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/data/db/tables.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/features/dashboard/dashboard_screen.dart';
-import 'package:kese/features/onboarding/onboarding_screen.dart';
+import 'package:para_dengem/data/db/tables.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/features/dashboard/dashboard_screen.dart';
+import 'package:para_dengem/features/onboarding/onboarding_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';
@@ -37,7 +37,7 @@ void main() {
 
     expect(find.byType(OnboardingScreen), findsNothing);
     expect(find.byType(DashboardScreen), findsOneWidget);
-    expect(find.text('İlk harcamanı ekle'), findsOneWidget);
+    expect(find.text('İlk harcamanızı ekleyin'), findsOneWidget);
     final b = (await balances(tester, env)).single;
     expect((b.account.name, b.account.type, b.balance), ('Nakit', AccountType.cash, 0));
   });

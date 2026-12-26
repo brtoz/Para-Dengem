@@ -31,7 +31,7 @@ class _LockGateState extends ConsumerState<LockGate> with WidgetsBindingObserver
     // Android 13+: son uygulamalar önizlemesi. Eski sürümlerde yalnızca örtü çalışır.
     ref.listenManual(lockProvider.select((s) => s.value?.enabled), (_, enabled) {
       if (enabled == null) return;
-      const MethodChannel('kese/window')
+      const MethodChannel('para_dengem/window')
           .invokeMethod<void>('setHideInRecents', enabled)
           .ignore();
     }, fireImmediately: true);

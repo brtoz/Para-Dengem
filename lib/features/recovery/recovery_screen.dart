@@ -6,6 +6,7 @@ import '../../app/theme/icons.dart';
 import '../../app/theme/tokens.dart';
 import '../../app/widgets/common.dart';
 import '../../data/vault/vault.dart';
+import '../lock/lock_controller.dart';
 import 'restore_flow.dart';
 
 /// "Veriler açılamadı, yedekten geri yükle" (§5). Router dışında gösterilir.
@@ -61,10 +62,12 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> with WidgetsBin
     final messenger = ScaffoldMessenger.of(context);
     final message = context.l10n.recoverWipeError;
     final database = ref.read(databaseProvider.notifier);
+    final lock = ref.read(lockProvider.notifier);
     final ok = await showDialog<bool>(context: context, builder: (_) => const _WipeDialog());
     if (ok != true) return;
     try {
       await database.wipe();
+      await lock.disable();
     } catch (_) {
       messenger
         ..hideCurrentSnackBar()
@@ -91,7 +94,7 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> with WidgetsBin
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(KeseIcons.warning, size: 48, color: context.colors.warning),
+                  Icon(AppIcons.warning, size: 48, color: context.colors.warning),
                   const SizedBox(height: Gap.lg),
                   Semantics(
                     header: true,

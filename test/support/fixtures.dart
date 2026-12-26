@@ -2,19 +2,19 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:kese/core/date/local_date.dart';
-import 'package:kese/core/security/secret_store.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/db/seed.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/budget_repo.dart';
-import 'package:kese/data/repositories/category_repo.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/data/repositories/recurring_repo.dart';
-import 'package:kese/data/repositories/report_repo.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
-import 'package:kese/data/repositories/transaction_repo.dart';
-import 'package:kese/data/vault/vault.dart';
+import 'package:para_dengem/core/date/local_date.dart';
+import 'package:para_dengem/core/security/secret_store.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/db/seed.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/budget_repo.dart';
+import 'package:para_dengem/data/repositories/category_repo.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/data/repositories/recurring_repo.dart';
+import 'package:para_dengem/data/repositories/report_repo.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
+import 'package:para_dengem/data/repositories/transaction_repo.dart';
+import 'package:para_dengem/data/vault/vault.dart';
 
 LocalDate d(String iso) => LocalDate.parse(iso);
 YearMonth ym(String iso) => YearMonth.parse(iso);
@@ -42,7 +42,7 @@ class TestEnv {
   late final settings = SettingsRepo(db);
 
   static Future<TestEnv> create({String today = '2026-05-15'}) async {
-    final dir = Directory.systemTemp.createTempSync('kese_test');
+    final dir = Directory.systemTemp.createTempSync('para_dengem_test');
     final vault = Vault(directory: dir, secrets: MemorySecretStore(), background: false);
     return TestEnv._(dir, vault, await vault.open(), d(today));
   }

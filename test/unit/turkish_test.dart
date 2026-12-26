@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/core/text/turkish.dart';
+import 'package:para_dengem/core/text/turkish.dart';
 
 void main() {
   test('harf dönüşümü', () {

@@ -1,6 +1,6 @@
-import 'package:kese/core/notifications/notification_plan.dart';
-import 'package:kese/core/notifications/notification_service.dart';
-import 'package:kese/l10n/app_localizations.dart';
+import 'package:para_dengem/core/notifications/notification_plan.dart';
+import 'package:para_dengem/core/notifications/notification_service.dart';
+import 'package:para_dengem/l10n/app_localizations.dart';
 
 class FakeNotifications implements NotificationService {
   FakeNotifications({this.allowed = true, this.grants = true, this.launch});

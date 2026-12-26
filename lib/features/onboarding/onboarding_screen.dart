@@ -8,6 +8,7 @@ import '../../app/widgets/amount.dart';
 import '../../app/widgets/common.dart';
 import '../../core/money/money.dart';
 import '../../data/db/tables.dart';
+import '../recovery/restore_flow.dart';
 
 /// Üç adımlı karşılama (§5): değer önerisi, para birimi, ilk hesap.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -132,6 +133,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                 ),
               ),
+              if (_step == 0)
+                TextButton(
+                  onPressed: () => restoreFromBackup(context),
+                  child: Text(l.onbRestore),
+                ),
               Padding(
                 padding: const EdgeInsets.all(Gap.lg),
                 child: SizedBox(

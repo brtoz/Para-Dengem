@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/data/db/tables.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/features/transactions/add_edit/transaction_form_screen.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/data/db/tables.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/features/transactions/add_edit/transaction_form_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pending_fixture.dart';
@@ -21,12 +21,12 @@ void main() {
   testApp('işlem yokken yalnızca ilk harcama çağrısı görünür', (tester, env) async {
     await tester.runAsync(() => env.cash());
     await pumpApp(tester, env);
-    expect(find.text('İlk harcamanı ekle'), findsOneWidget);
+    expect(find.text('İlk harcamanızı ekleyin'), findsOneWidget);
     expect(find.textContaining('Örneğin market'), findsOneWidget);
     expect(find.textContaining('0,00'), findsNothing);
     expect(find.text('Son işlemler'), findsNothing);
 
-    await tester.tap(find.text('İlk harcamanı ekle'));
+    await tester.tap(find.text('İlk harcamanızı ekleyin'));
     await settle(tester);
     final form = tester.widget<TransactionFormScreen>(find.byType(TransactionFormScreen));
     expect(form.initialKind, TxKind.expense);
@@ -56,7 +56,7 @@ void main() {
     });
     await pumpApp(tester, env);
     expect(find.text(nb('1.000,00 ₺ kaldı')), findsOneWidget);
-    expect(find.text('Günlük harcayabileceğin'), findsOneWidget);
+    expect(find.text('Günlük harcayabileceğiniz'), findsOneWidget);
     expect(find.text(nb('58,82 ₺')), findsOneWidget); // 1000 ₺ / 17 gün, aşağı yuvarlanır
     expect(find.text('Aylık bütçe belirleyin'), findsNothing);
     expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, .8);
@@ -99,7 +99,7 @@ void main() {
     await tester.runAsync(() async => addPending(env, await env.bank(), 10000, '2026-05-05', note: 'Abonelik'));
     await pumpApp(tester, env);
     await tapText(tester, find.text('Reddet'));
-    expect(find.text('İlk harcamanı ekle'), findsOneWidget);
+    expect(find.text('İlk harcamanızı ekleyin'), findsOneWidget);
     await tester.tap(find.text('Geri al'));
     await settle(tester);
     expect(find.text('1 bekleyen işlem'), findsOneWidget);

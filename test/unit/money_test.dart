@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/core/money/money.dart';
+import 'package:para_dengem/core/money/money.dart';
 
 void main() {
   test('parse: geçerli girdiler', () {

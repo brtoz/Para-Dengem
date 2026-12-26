@@ -3,27 +3,27 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/providers.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/notifications/notification_plan.dart';
-import 'package:kese/core/notifications/notification_service.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
-import 'package:kese/data/vault/vault.dart';
-import 'package:kese/features/accounts/accounts_screen.dart';
-import 'package:kese/features/budgets/budgets_screen.dart';
-import 'package:kese/features/categories/categories_screen.dart';
-import 'package:kese/features/credit_cards/card_detail_screen.dart';
-import 'package:kese/features/onboarding/onboarding_screen.dart';
-import 'package:kese/features/recurring/recurring_screen.dart';
-import 'package:kese/features/reports/reports_screen.dart';
-import 'package:kese/features/settings/backup_screen.dart';
-import 'package:kese/features/settings/privacy_screen.dart';
-import 'package:kese/features/settings/publisher.dart';
-import 'package:kese/features/settings/reminders_screen.dart';
-import 'package:kese/features/settings/security_screen.dart';
-import 'package:kese/features/settings/settings_screen.dart';
-import 'package:kese/features/transactions/add_edit/transaction_form_screen.dart';
+import 'package:para_dengem/app/providers.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/notifications/notification_plan.dart';
+import 'package:para_dengem/core/notifications/notification_service.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
+import 'package:para_dengem/data/vault/vault.dart';
+import 'package:para_dengem/features/accounts/accounts_screen.dart';
+import 'package:para_dengem/features/budgets/budgets_screen.dart';
+import 'package:para_dengem/features/categories/categories_screen.dart';
+import 'package:para_dengem/features/credit_cards/card_detail_screen.dart';
+import 'package:para_dengem/features/onboarding/onboarding_screen.dart';
+import 'package:para_dengem/features/recurring/recurring_screen.dart';
+import 'package:para_dengem/features/reports/reports_screen.dart';
+import 'package:para_dengem/features/settings/backup_screen.dart';
+import 'package:para_dengem/features/settings/privacy_screen.dart';
+import 'package:para_dengem/features/settings/publisher.dart';
+import 'package:para_dengem/features/settings/reminders_screen.dart';
+import 'package:para_dengem/features/settings/security_screen.dart';
+import 'package:para_dengem/features/settings/settings_screen.dart';
+import 'package:para_dengem/features/transactions/add_edit/transaction_form_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -41,7 +41,7 @@ void main() {
   setUp(() {
     fake = FakeNotifications();
     PackageInfo.setMockInitialValues(
-        appName: 'Kese', packageName: 'k', version: '1.2.0', buildNumber: '34', buildSignature: '');
+        appName: 'Para Dengem', packageName: 'k', version: '1.2.0', buildNumber: '34', buildSignature: '');
   });
 
   Future<ProviderContainer> open(WidgetTester tester, TestEnv env, String location,
@@ -217,7 +217,10 @@ void main() {
     expect(await tester.runAsync(() => env.balance(id)), 10000);
     env.today = d('2026-05-16');
     app.read(todayProvider.notifier).state = env.today;
-    await settle(tester);
+    // Bakım arka planda çalışır; bitmesi bir settle'dan uzun sürebilir.
+    for (var i = 0; i < 20 && await tester.runAsync(() => env.balance(id)) != 9000; i++) {
+      await settle(tester);
+    }
     expect(await tester.runAsync(() => env.balance(id)), 9000);
   });
 
@@ -225,7 +228,7 @@ void main() {
     await open(tester, env, Routes.dashboard);
     final calls = <Object?>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('kese/window'), (c) async {
+        const MethodChannel('para_dengem/window'), (c) async {
       if (c.method == 'setSecure') calls.add(c.arguments);
       return null;
     });

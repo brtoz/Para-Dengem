@@ -69,6 +69,10 @@ class _AppEffectsState extends ConsumerState<AppEffects> {
 
   /// Açılışta bunu `DatabaseController` yapar; burada uygulama açıkken gün döner.
   Future<void> _maintain() async {
+    // Bu dinleyici depolardan önce haber alır; hemen okunan depo hâlâ dünün
+    // tarihini taşır. Yenilenmeleri için bir adım beklenir.
+    await Future<void>.value();
+    if (!mounted) return;
     final transactions = ref.read(transactionRepoProvider);
     await ref.read(recurringRepoProvider).generateDue();
     await transactions.postDue();
@@ -102,7 +106,7 @@ class _AppEffectsState extends ConsumerState<AppEffects> {
 
   Future<void> _setSecure(bool on) async {
     try {
-      await const MethodChannel('kese/window').invokeMethod<void>('setSecure', on);
+      await const MethodChannel('para_dengem/window').invokeMethod<void>('setSecure', on);
     } on MissingPluginException {
       // Testlerde yerel pencere yoktur.
     } on PlatformException {

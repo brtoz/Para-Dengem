@@ -10,8 +10,8 @@ import 'providers.dart';
 import 'router.dart';
 import 'theme/theme.dart';
 
-class KeseApp extends ConsumerWidget {
-  const KeseApp({super.key});
+class ParaDengemApp extends ConsumerWidget {
+  const ParaDengemApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,8 +23,8 @@ class KeseApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => L10n.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: keseTheme(Brightness.light),
-      darkTheme: keseTheme(Brightness.dark),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       themeMode: switch (mode) {
         AppThemeMode.light => ThemeMode.light,
         AppThemeMode.dark => ThemeMode.dark,

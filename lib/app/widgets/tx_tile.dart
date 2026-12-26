@@ -44,9 +44,9 @@ class TxTile extends StatelessWidget {
             ExcludeSemantics(
               child: Icon(
                 switch (t.kind) {
-                  TxKind.income => KeseIcons.income,
-                  TxKind.expense => KeseIcons.expense,
-                  TxKind.transfer => KeseIcons.transfer,
+                  TxKind.income => AppIcons.income,
+                  TxKind.expense => AppIcons.expense,
+                  TxKind.transfer => AppIcons.transfer,
                 },
                 size: 16,
                 color: switch (t.kind) {

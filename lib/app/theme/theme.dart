@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
-ThemeData keseTheme(Brightness brightness) {
+ThemeData appTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
-  final k = dark ? KeseColors.dark : KeseColors.light;
+  final k = dark ? AppColors.dark : AppColors.light;
   final bg = dark ? const Color(0xFF0B0F14) : const Color(0xFFFFFFFF);
   final surface = dark ? const Color(0xFF151A21) : const Color(0xFFF5F7FA);
   final onBg = dark ? const Color(0xFFE5E7EB) : const Color(0xFF111827);
@@ -38,6 +38,8 @@ ThemeData keseTheme(Brightness brightness) {
   // Tutarlar alt alta hizalansın (§6.3).
   const tabular = [FontFeature.tabularFigures()];
   TextStyle style(double size, double height, FontWeight weight, [Color? color]) => TextStyle(
+        // Bileşen temalarına doğrudan verilen stiller aileyi kendiliğinden almaz.
+        fontFamily: 'Roboto',
         fontSize: size,
         height: height / size,
         fontWeight: weight,

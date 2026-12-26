@@ -11,6 +11,7 @@ import '../../app/widgets/common.dart';
 import '../../core/notifications/notification_service.dart';
 import '../../core/text/turkish.dart';
 import '../../data/repositories/settings_repo.dart';
+import '../lock/lock_controller.dart';
 import 'settings_list.dart';
 
 /// `1.2.0 (34)`; okunamazsa `null`.
@@ -137,12 +138,14 @@ class _Body extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final database = ref.read(databaseProvider.notifier);
     final notifications = ref.read(notificationServiceProvider);
+    final lock = ref.read(lockProvider.notifier);
     final sure =
         await showDialog<bool>(context: context, builder: (_) => const _WipeDialog()) ?? false;
     if (!sure) return;
     await notifications.cancelAll();
     try {
       await database.wipe();
+      await lock.disable();
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(failed)));
     }

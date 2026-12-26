@@ -63,7 +63,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         builder: (context, list) {
           if (list.isEmpty) {
             return EmptyState(
-              icon: KeseIcons.account['wallet'],
+              icon: AppIcons.account['wallet'],
               message: l.accEmpty,
               actionLabel: l.accAdd,
               onAction: () => context.push(Routes.accountNew()),
@@ -180,14 +180,14 @@ class _AccountCard extends StatelessWidget {
                 label: l.accAvailableLimit,
                 kurus: limit,
                 caption: limit < 0 ? l.cardLimitExceeded : null,
-                captionIcon: KeseIcons.warning,
+                captionIcon: AppIcons.warning,
               ),
             ],
             if (item.isCard && item.card == null) ...[
               const SizedBox(height: Gap.md),
               Row(
                 children: [
-                  Icon(KeseIcons.warning, size: 20, color: context.colors.warning),
+                  Icon(AppIcons.warning, size: 20, color: context.colors.warning),
                   const SizedBox(width: Gap.sm),
                   Expanded(
                       child: Text(l.accSettingsMissing, style: context.text.bodyMedium)),

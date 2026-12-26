@@ -4,11 +4,11 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:kese/data/backup/backup_service.dart';
-import 'package:kese/data/backup/csv_exporter.dart';
-import 'package:kese/data/backup/sealed_box.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/data/vault/vault.dart';
+import 'package:para_dengem/data/backup/backup_service.dart';
+import 'package:para_dengem/data/backup/csv_exporter.dart';
+import 'package:para_dengem/data/backup/sealed_box.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/data/vault/vault.dart';
 import 'package:sqlite3/sqlite3.dart' as raw;
 
 import '../support/fixtures.dart';

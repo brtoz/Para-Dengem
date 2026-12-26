@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/theme/tokens.dart';
-import 'package:kese/app/theme/theme.dart';
-import 'package:kese/app/widgets/amount.dart';
+import 'package:para_dengem/app/theme/tokens.dart';
+import 'package:para_dengem/app/theme/theme.dart';
+import 'package:para_dengem/app/widgets/amount.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';
@@ -22,8 +22,8 @@ void main() {
 
   test('renk çiftleri WCAG 2.2 AA kontrastını sağlar (§6.7)', () {
     for (final b in Brightness.values) {
-      final t = keseTheme(b);
-      final k = t.extension<KeseColors>()!;
+      final t = appTheme(b);
+      final k = t.extension<AppColors>()!;
       final s = t.colorScheme;
       for (final bg in [s.surface, s.surfaceContainerLow]) {
         final text = {

@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/core/date/local_date.dart';
-import 'package:kese/core/notifications/notification_plan.dart';
-import 'package:kese/core/notifications/notification_service.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/models.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
-import 'package:kese/l10n/app_localizations.dart';
-import 'package:kese/l10n/app_localizations_tr.dart';
+import 'package:para_dengem/core/date/local_date.dart';
+import 'package:para_dengem/core/notifications/notification_plan.dart';
+import 'package:para_dengem/core/notifications/notification_service.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/models.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
+import 'package:para_dengem/l10n/app_localizations.dart';
+import 'package:para_dengem/l10n/app_localizations_tr.dart';
 
 import '../support/fixtures.dart';
 

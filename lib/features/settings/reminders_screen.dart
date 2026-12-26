@@ -157,7 +157,7 @@ class _PermissionWarning extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(KeseIcons.warning, color: context.colors.warning),
+                Icon(AppIcons.warning, color: context.colors.warning),
                 const SizedBox(width: Gap.md),
                 Expanded(child: Text(l.remDeniedTitle, style: context.text.titleMedium)),
               ],

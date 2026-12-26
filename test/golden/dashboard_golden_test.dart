@@ -1,6 +1,6 @@
-import 'package:kese/app/router.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

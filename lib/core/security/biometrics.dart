@@ -1,6 +1,5 @@
 import 'package:local_auth/local_auth.dart';
 // Türkçe istem metinleri yalnızca bu pakette; local_auth onu zaten getirir.
-// ignore: depend_on_referenced_packages
 import 'package:local_auth_android/local_auth_android.dart';
 
 enum BiometricResult {

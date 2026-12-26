@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kese/window")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "para_dengem/window")
             .setMethodCallHandler { call, result ->
                 val on = call.arguments as? Boolean ?: false
                 when (call.method) {

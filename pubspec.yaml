@@ -1,4 +1,4 @@
-name: kese
+name: para_dengem
 description: "Para Dengem: hesapsız, reklamsız, şifreli yerel gelir-gider ve kart taksit takibi."
 publish_to: 'none'
 version: 0.1.0+1
@@ -22,11 +22,11 @@ dependencies:
   go_router: ^18.2.1
   intl: ^0.20.3
   local_auth: ^3.0.4
+  local_auth_android: ^2.4.0
   material_ui: ^1.1.0
   package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.7
-  share_plus: ^13.3.1
   sqlite3: ^3.9.4
   timezone: ^0.11.2
   uuid: ^4.7.0

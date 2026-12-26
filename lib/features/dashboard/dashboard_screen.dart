@@ -84,7 +84,7 @@ class _SectionError extends StatelessWidget {
         child: SectionCard(
           child: Row(
             children: [
-              Icon(KeseIcons.warning, color: context.colors.secondaryText),
+              Icon(AppIcons.warning, color: context.colors.secondaryText),
               const SizedBox(width: Gap.md),
               Expanded(child: Text(context.l10n.commonLoadError)),
             ],

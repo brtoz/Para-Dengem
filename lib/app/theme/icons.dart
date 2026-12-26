@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Veritabanında saklanan ikon anahtarları. Sabit harita olması, yayın derlemesinde
 /// kullanılmayan ikonların yazı tipinden atılabilmesi için gereklidir.
-abstract final class KeseIcons {
+abstract final class AppIcons {
   static const Map<String, IconData> category = {
     'cart': Icons.shopping_cart_outlined,
     'restaurant': Icons.restaurant_outlined,

@@ -255,7 +255,7 @@ List<DonutSlice> donutSlices(List<CategoryTotal> totals) {
   final named = totals.where((t) => !isOther(t)).take(6).toList();
   final rest = totals.where((t) => !named.contains(t)).toList();
 
-  final free = KeseColors.light.palette.keys.where((k) => k != 'slate').toList();
+  final free = AppColors.light.palette.keys.where((k) => k != 'slate').toList();
   final colors = <CategoryTotal, String>{};
   for (final t in named) {
     if (free.remove(t.category.color)) colors[t] = t.category.color;
@@ -317,7 +317,7 @@ class _DonutPainter extends CustomPainter {
   });
   final List<DonutSlice> slices;
   final double t;
-  final KeseColors colors;
+  final AppColors colors;
   final Color surface;
   final TextPainter title;
   final TextPainter total;
@@ -347,7 +347,7 @@ class _DonutPainter extends CustomPainter {
             ..color = colors.named(s.color));
       // Dilimi renkten bağımsız tanıtan ikon; dar dilimde listeye bırakılır.
       if (sweep * middle > 25) {
-        final icon = KeseIcons.of(s.isOther ? 'more' : s.totals.single.category.icon);
+        final icon = AppIcons.of(s.isOther ? 'more' : s.totals.single.category.icon);
         final glyph = _text(
             String.fromCharCode(icon.codePoint),
             TextStyle(

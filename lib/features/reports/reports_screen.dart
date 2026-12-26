@@ -241,7 +241,7 @@ class _SignedAmount extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(income ? KeseIcons.income : KeseIcons.expense,
+        Icon(income ? AppIcons.income : AppIcons.expense,
             size: 16, color: income ? context.colors.income : context.colors.expense),
         const SizedBox(width: Gap.xs),
         Flexible(child: AmountText.tx(amount, kind, style: style)),

@@ -29,12 +29,12 @@ class KdfCost {
 }
 
 /// `.yedek` dosya biçimi:
-/// `KESEYDK1` | başlık uzunluğu (uint32 BE) | başlık JSON | nonce(12) | şifreli veri | etiket(16)
+/// `PDENGYD1` | başlık uzunluğu (uint32 BE) | başlık JSON | nonce(12) | şifreli veri | etiket(16)
 ///
 /// Anahtar Argon2id ile paroladan türetilir, veri AES-256-GCM ile şifrelenir,
 /// başlık ek doğrulanmış veridir (değiştirilirse açılmaz).
 abstract final class SealedBox {
-  static final Uint8List magic = ascii.encode('KESEYDK1');
+  static final Uint8List magic = ascii.encode('PDENGYD1');
   static final _aes = AesGcm.with256bits();
 
   static Future<Uint8List> seal(

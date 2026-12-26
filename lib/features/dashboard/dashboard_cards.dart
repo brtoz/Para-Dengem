@@ -108,8 +108,8 @@ class MonthCard extends StatelessWidget {
             spacing: Gap.xxl,
             runSpacing: Gap.md,
             children: [
-              part(KeseIcons.income, c.income, l.commonIncome, totals.income, TxKind.income),
-              part(KeseIcons.expense, c.expense, l.commonExpense, totals.expense,
+              part(AppIcons.income, c.income, l.commonIncome, totals.income, TxKind.income),
+              part(AppIcons.expense, c.expense, l.commonExpense, totals.expense,
                   TxKind.expense),
             ],
           ),
@@ -159,7 +159,7 @@ class BudgetCard extends StatelessWidget {
           Row(
             children: [
               if (b.level != BudgetLevel.ok) ...[
-                Icon(KeseIcons.warning, color: tint),
+                Icon(AppIcons.warning, color: tint),
                 const SizedBox(width: Gap.sm),
               ],
               Expanded(
@@ -273,8 +273,8 @@ class _DaysLeft extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final (icon, color) = switch (days) {
-      < 0 => (KeseIcons.warning, context.colors.expense),
-      <= 3 => (KeseIcons.warning, context.colors.warning),
+      < 0 => (AppIcons.warning, context.colors.expense),
+      <= 3 => (AppIcons.warning, context.colors.warning),
       _ => (Icons.schedule, context.colors.secondaryText),
     };
     return Row(

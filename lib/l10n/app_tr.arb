@@ -376,7 +376,7 @@
       }
     }
   },
-  "dashEmptyAction": "İlk harcamanı ekle",
+  "dashEmptyAction": "İlk harcamanızı ekleyin",
   "dashEmptyHint": "Örneğin market, kahve ya da otobüs.",
   "dashBudgetLeft": "Kalan bütçe",
   "dashBudgetExceededTitle": "Aylık bütçe",
@@ -407,7 +407,7 @@
       }
     }
   },
-  "dashDaily": "Günlük harcayabileceğin",
+  "dashDaily": "Günlük harcayabileceğiniz",
   "dashBudgetCreate": "Aylık bütçe belirleyin",
   "dashPendingCount": "{count} bekleyen işlem",
   "@dashPendingCount": {
@@ -1173,7 +1173,7 @@
   "lockUseBiometrics": "Parmak izi veya yüz kullan",
   "lockUsePin": "PIN kullan",
   "lockBiometricTitle": "Kimliğinizi doğrulayın",
-  "lockBiometricReason": "Kese kilidi için parmak izinizi veya yüzünüzü kullanın.",
+  "lockBiometricReason": "Para Dengem kilidi için parmak izinizi veya yüzünüzü kullanın.",
   "lockBiometricUnavailable": "Parmak izi veya yüz şu anda kullanılamıyor. PIN girin.",
   "lockBiometricNotNow": "Parmak izi veya yüz şu anda kullanılamıyor.",
   "lockForgot": "PIN'imi unuttum",
@@ -1220,11 +1220,11 @@
   "backupPasswordPrompt": "Yedeği alırken belirlediğiniz parolayı girin.",
   "backupVerifying": "Yedek denetleniyor…",
   "backupReadError": "Dosya okunamadı. Yeniden deneyin.",
-  "backupErrNotABackup": "Bu dosya bir Kese yedeği değil.",
+  "backupErrNotABackup": "Bu dosya bir Para Dengem yedeği değil.",
   "backupErrWrongPassword": "Parola yanlış ya da dosya bozuk. Verileriniz değişmedi.",
-  "backupErrNewerVersion": "Bu yedek daha yeni bir Kese sürümüyle alınmış. Önce uygulamayı güncelleyin.",
+  "backupErrNewerVersion": "Bu yedek daha yeni bir Para Dengem sürümüyle alınmış. Önce uygulamayı güncelleyin.",
   "backupReplaceTitle": "Veriler değiştirilsin mi?",
-  "backupReplaceMessage": "Yedek doğrulandı. Bu telefondaki tüm Kese verileri silinir ve yerine yedekteki veriler gelir. Bu işlem geri alınamaz.",
+  "backupReplaceMessage": "Yedek doğrulandı. Bu telefondaki tüm Para Dengem verileri silinir ve yerine yedekteki veriler gelir. Bu işlem geri alınamaz.",
   "backupReplaceConfirm": "Geri yükle",
   "backupRestored": "Yedek geri yüklendi.",
   "backupRestoreError": "Geri yüklenemedi. Verileriniz değişmedi.",
@@ -1244,7 +1244,7 @@
   "recoverWipeHint": "Yedeğiniz yoksa son çare olarak boş bir başlangıç yapabilirsiniz.",
   "recoverWipe": "Sıfırdan başla",
   "recoverWipeTitle": "Tüm veriler silinsin mi?",
-  "recoverWipeMessage": "Bu telefondaki Kese verileri kalıcı olarak silinir ve uygulama boş olarak açılır. Bu işlem geri alınamaz.",
+  "recoverWipeMessage": "Bu telefondaki Para Dengem verileri kalıcı olarak silinir ve uygulama boş olarak açılır. Bu işlem geri alınamaz.",
   "recoverWipeUnderstood": "Verilerimi bir daha geri getiremeyeceğimi anladım.",
   "recoverWipeConfirm": "Verileri sil",
   "recoverWipeError": "Veriler silinemedi. Yeniden deneyin.",
@@ -1280,7 +1280,7 @@
       }
     }
   },
-  "notifCardLastDayBody": "Ödeme yaptıysanız Kese'ye kaydetmeyi unutmayın.",
+  "notifCardLastDayBody": "Ödeme yaptıysanız Para Dengem'e kaydetmeyi unutmayın.",
   "notifBudgetTotal": "Toplam bütçe",
   "notifBudget80": "{name}: aylık limitin %80'i kullanıldı",
   "@notifBudget80": {
@@ -1367,7 +1367,7 @@
   "remBudgetInfo": "Limitin %80'i kullanılınca ve limit dolunca, ayda birer kez uyarır.",
   "remFootnote": "Bildirimlerde tutar gösterilmez. Telefonunuz, pil tasarrufu için bildirimleri biraz geciktirebilir.",
   "remDeniedTitle": "Bildirim izni kapalı",
-  "remDeniedMessage": "Hatırlatmaların gelebilmesi için telefon ayarlarında Kese bildirimlerine izin verin: Ayarlar > Uygulamalar > Kese > Bildirimler.",
+  "remDeniedMessage": "Hatırlatmaların gelebilmesi için telefon ayarlarında Para Dengem bildirimlerine izin verin: Ayarlar > Uygulamalar > Para Dengem > Bildirimler.",
   "remOpenSettings": "Telefon ayarlarını aç",
   "privTitle": "Gizlilik ve KVKK",
   "privUpdated": "Son güncelleme: {date}",
@@ -1379,7 +1379,7 @@
     }
   },
   "privSummaryTitle": "Kısaca",
-  "privSummary": "Hesap açmazsınız. Kese'nin internet izni yoktur; reklam, analiz ya da hata raporlama aracı içermez. Kayıtlarınız yalnızca bu telefonda, şifreli olarak durur.",
+  "privSummary": "Hesap açmazsınız. Para Dengem'in internet izni yoktur; reklam, analiz ya da hata raporlama aracı içermez. Kayıtlarınız yalnızca bu telefonda, şifreli olarak durur.",
   "privPolicy": "Gizlilik politikası",
   "privDataTitle": "Hangi veriler tutulur?",
   "privDataBody": "Yalnızca sizin girdikleriniz ve bunlardan hesaplananlar: hesap ve kart adları, bakiyeler, kart kesim ve son ödeme günleri, kart limiti, işlemler, notlar, kategoriler, bütçeler, tekrarlayan kurallar ve uygulama ayarları. Kart numarası, banka şifresi, kimlik bilgisi, konum veya rehber istenmez.",
@@ -1407,5 +1407,6 @@
   "privTransferTitle": "Aktarım",
   "privTransferBody": "Uygulamadaki verileriniz bize ulaşmadığı için yurt içinde ya da yurt dışında kimseye aktarmayız. Yedek veya CSV dosyasını paylaşmak sizin seçiminizdir.",
   "privRightsTitle": "Haklarınız (KVKK m.11)",
-  "privRightsBody": "Veri sorumlusuna başvurarak şunları isteyebilirsiniz:\n• Kişisel verinizin işlenip işlenmediğini öğrenmek\n• İşlenmişse buna ilişkin bilgi almak\n• İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek\n• Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek\n• Eksik veya yanlış işlenmişse düzeltilmesini istemek\n• KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini istemek\n• Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek\n• Yalnızca otomatik sistemlerle yapılan analizin aleyhinize bir sonuç doğurmasına itiraz etmek\n• Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini istemek\n\nBaşvurunuz en geç 30 gün içinde yanıtlanır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
+  "privRightsBody": "Veri sorumlusuna başvurarak şunları isteyebilirsiniz:\n• Kişisel verinizin işlenip işlenmediğini öğrenmek\n• İşlenmişse buna ilişkin bilgi almak\n• İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek\n• Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek\n• Eksik veya yanlış işlenmişse düzeltilmesini istemek\n• KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini istemek\n• Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek\n• Yalnızca otomatik sistemlerle yapılan analizin aleyhinize bir sonuç doğurmasına itiraz etmek\n• Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini istemek\n\nBaşvurunuz en geç 30 gün içinde yanıtlanır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.",
+  "onbRestore": "Yedekten geri yükle"
 }

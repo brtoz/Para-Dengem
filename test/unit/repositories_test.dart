@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/core/date/recurrence.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/budget_repo.dart';
-import 'package:kese/data/repositories/models.dart';
+import 'package:para_dengem/core/date/recurrence.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/budget_repo.dart';
+import 'package:para_dengem/data/repositories/models.dart';
 
 import '../support/fixtures.dart';
 

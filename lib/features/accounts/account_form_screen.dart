@@ -547,7 +547,7 @@ class _IconPicker extends StatelessWidget {
         spacing: Gap.sm,
         runSpacing: Gap.sm,
         children: [
-          for (final e in KeseIcons.account.entries)
+          for (final e in AppIcons.account.entries)
             _Choice(
               label: _name(context.l10n, e.key),
               selected: e.key == value,

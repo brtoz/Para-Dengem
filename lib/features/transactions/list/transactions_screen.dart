@@ -172,7 +172,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                 ),
               ),
             if (result.hasError && !result.hasValue)
-              _fill(EmptyState(message: l.commonLoadError, icon: KeseIcons.warning))
+              _fill(EmptyState(message: l.commonLoadError, icon: AppIcons.warning))
             else if (_rows == null)
               _fill(const Center(child: CircularProgressIndicator()))
             else if (_items.isEmpty)

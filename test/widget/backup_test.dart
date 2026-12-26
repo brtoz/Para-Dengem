@@ -3,13 +3,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/providers.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/data/backup/backup_service.dart';
-import 'package:kese/data/backup/sealed_box.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/account_repo.dart';
-import 'package:kese/data/repositories/models.dart';
+import 'package:para_dengem/app/providers.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/data/backup/backup_service.dart';
+import 'package:para_dengem/data/backup/sealed_box.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/data/repositories/models.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/lock_env.dart';
@@ -71,7 +71,7 @@ void main() {
     expect(find.text('Yedek hazırlanıyor…'), findsOneWidget);
     await env.waitFor(find.text('Yedek kaydedildi.'));
     expect(find.textContaining('Son yedek: '), findsOneWidget);
-    final data = env.files.saved['kese-2026-05-15.yedek']!;
+    final data = env.files.saved['para-dengem-2026-05-15.yedek']!;
     await env.real(() async =>
         (await env.service.verify(data, 'parola123')).discard());
     expectNoTempFiles(env);
@@ -143,7 +143,7 @@ void main() {
 
     env.files.toPick = utf8.encode('merhaba, bu bir yedek değil');
     await env.tapText('Yedek dosyası seç');
-    await env.waitFor(find.text('Bu dosya bir Kese yedeği değil.'));
+    await env.waitFor(find.text('Bu dosya bir Para Dengem yedeği değil.'));
 
     env.files.fail = true;
     await env.tapText('Yedek dosyası seç');
@@ -156,7 +156,7 @@ void main() {
     await env.tapText('Yedek dosyası seç');
     await env.tester.pumpAndSettle();
     await enterPassword(env, 'parola123');
-    await env.waitFor(find.textContaining('daha yeni bir Kese sürümüyle'));
+    await env.waitFor(find.textContaining('daha yeni bir Para Dengem sürümüyle'));
   });
 
   lockTest('CSV: planlananlar dahil; boşken ileti', (env) async {
@@ -166,27 +166,27 @@ void main() {
     await env.waitFor(find.text('Dışa aktarılacak işlem yok.'));
     expect(env.files.saved, isEmpty);
 
-    await env.real(() async {
-      final accounts = env.container!.read(accountRepoProvider);
-      final transactions = env.container!.read(transactionRepoProvider);
-      final card = await accounts.create(
-          name: 'Kart',
-          type: AccountType.creditCard,
-          openingBalance: 0,
-          color: 'violet',
-          icon: 'card',
-          card: const CardDraft(statementDay: 10));
-      await transactions.add(TxDraft(
+    // Arada `settle`: Özet'in akışları sahte zamanda ilerler; aynı `runAsync` içindeki
+    // ikinci yazma onların bıraktığı kilidi beklerdi.
+    final card = await env.real(() => env.container!.read(accountRepoProvider).create(
+        name: 'Kart',
+        type: AccountType.creditCard,
+        openingBalance: 0,
+        color: 'violet',
+        icon: 'card',
+        card: const CardDraft(statementDay: 10)));
+    await settle(env.tester);
+    await env.real(() => env.container!.read(transactionRepoProvider).add(TxDraft(
           kind: TxKind.expense,
           amount: 120000,
           accountId: card,
           categoryId: grocery,
           date: d('2026-05-02'),
-          installments: 12));
-    });
+          installments: 12)));
+    await settle(env.tester);
     await env.tapText('CSV olarak kaydet');
     await env.waitFor(find.text('CSV dosyası kaydedildi.'));
-    final csv = utf8.decode(env.files.saved['kese-2026-05-15.csv']!);
+    final csv = utf8.decode(env.files.saved['para-dengem-2026-05-15.csv']!);
     expect(const LineSplitter().convert(csv), hasLength(13));
     expect(csv, contains('Planlandı'));
   });

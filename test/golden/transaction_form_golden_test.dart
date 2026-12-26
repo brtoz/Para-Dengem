@@ -1,5 +1,5 @@
-import 'package:kese/app/router.dart';
-import 'package:kese/data/db/tables.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/data/db/tables.dart';
 
 import '../support/pump.dart';
 

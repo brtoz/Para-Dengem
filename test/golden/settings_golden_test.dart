@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/notifications/notification_service.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/notifications/notification_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../support/fake_notifications.dart';
@@ -8,7 +8,7 @@ import '../support/pump.dart';
 
 void main() {
   setUp(() => PackageInfo.setMockInitialValues(
-      appName: 'Kese', packageName: 'k', version: '1.0.0', buildNumber: '1', buildSignature: ''));
+      appName: 'Para Dengem', packageName: 'k', version: '1.0.0', buildNumber: '1', buildSignature: ''));
 
   Future<void> reminders(TestEnv env) async {
     await env.settings.setDailyReminder(true);

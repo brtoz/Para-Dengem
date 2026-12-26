@@ -42,7 +42,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final settings = ref.read(settingsRepoProvider);
     final db = ref.read(dbProvider);
     final service = ref.read(backupServiceProvider.future);
-    final name = 'kese-${ref.read(todayProvider).iso}.yedek';
+    final name = 'para-dengem-${ref.read(todayProvider).iso}.yedek';
     final data = await showDialog<Uint8List>(
       context: context,
       barrierDismissible: false,
@@ -65,7 +65,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Future<void> _exportCsv() async {
     final l = context.l10n;
     final files = ref.read(fileGatewayProvider);
-    final name = 'kese-${ref.read(todayProvider).iso}.csv';
+    final name = 'para-dengem-${ref.read(todayProvider).iso}.csv';
     try {
       final rows = await ref.read(transactionRepoProvider).watch(const TxFilter()).first;
       if (rows.isEmpty) return _say(l.backupCsvEmpty);
@@ -167,7 +167,7 @@ class _ActionCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(KeseIcons.warning, size: 20, color: context.colors.warning),
+                  Icon(AppIcons.warning, size: 20, color: context.colors.warning),
                   const SizedBox(width: Gap.sm),
                   Expanded(
                     child: Text(warning!,

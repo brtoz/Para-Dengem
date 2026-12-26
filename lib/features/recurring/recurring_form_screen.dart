@@ -47,7 +47,7 @@ class RecurringFormScreen extends ConsumerWidget {
               builder: (context, rules) {
                 final rule = rules.where((r) => r.rule.id == editId).firstOrNull?.rule;
                 return rule == null
-                    ? EmptyState(message: l.errNotFound, icon: KeseIcons.warning)
+                    ? EmptyState(message: l.errNotFound, icon: AppIcons.warning)
                     : _RuleForm(accounts: accounts, rule: rule);
               },
             );

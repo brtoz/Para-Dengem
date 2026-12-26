@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/app/theme/icons.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/app/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';
@@ -25,7 +25,7 @@ void main() {
     await pumpApp(tester, env, location: Routes.budgets);
     expect(_text('1.000,00\u00A0₺ kaldı'), findsOneWidget);
     expect(find.text('Limite yaklaşıldı'), findsOneWidget);
-    expect(find.byIcon(KeseIcons.warning), findsOneWidget);
+    expect(find.byIcon(AppIcons.warning), findsOneWidget);
     expect(find.textContaining('Transferler ve kart borcu'), findsOneWidget);
   });
 

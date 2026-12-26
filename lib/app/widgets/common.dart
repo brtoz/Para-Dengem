@@ -57,10 +57,10 @@ class SectionHeader extends StatelessWidget {
 class IconBubble extends StatelessWidget {
   const IconBubble({super.key, required this.icon, required this.color, this.size = 40});
 
-  /// `KeseIcons` anahtarı.
+  /// `AppIcons` anahtarı.
   final String icon;
 
-  /// `KeseColors.palette` anahtarı.
+  /// `AppColors.palette` anahtarı.
   final String color;
   final double size;
 
@@ -72,7 +72,7 @@ class IconBubble extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(color: c.withValues(alpha: .14), shape: BoxShape.circle),
-        child: Icon(KeseIcons.of(icon), color: c, size: size * .55),
+        child: Icon(AppIcons.of(icon), color: c, size: size * .55),
       ),
     );
   }
@@ -123,7 +123,7 @@ class AsyncView<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => switch (value) {
         AsyncValue(hasValue: true, :final value) => builder(context, value as T),
-        AsyncError() => EmptyState(message: context.l10n.commonLoadError, icon: KeseIcons.warning),
+        AsyncError() => EmptyState(message: context.l10n.commonLoadError, icon: AppIcons.warning),
         _ => const Center(
             child: Padding(padding: EdgeInsets.all(Gap.xl), child: CircularProgressIndicator())),
       };

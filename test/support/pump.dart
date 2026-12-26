@@ -2,12 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kese/app/app.dart';
-import 'package:kese/app/providers.dart';
-import 'package:kese/app/router.dart';
-import 'package:kese/core/date/local_date.dart';
-import 'package:kese/data/db/database.dart';
-import 'package:kese/data/repositories/settings_repo.dart';
+import 'package:para_dengem/app/app.dart';
+import 'package:para_dengem/app/providers.dart';
+import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/core/date/local_date.dart';
+import 'package:para_dengem/data/db/database.dart';
+import 'package:para_dengem/data/repositories/settings_repo.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fixtures.dart';
@@ -81,7 +81,7 @@ Future<ProviderContainer> pumpApp(
   });
   // Yerel eklentiler testte yoktur.
   tester.binding.defaultBinaryMessenger
-      .setMockMethodCallHandler(const MethodChannel('kese/window'), (_) async => null);
+      .setMockMethodCallHandler(const MethodChannel('para_dengem/window'), (_) async => null);
 
   await tester.runAsync(() async {
     if (onboarded) await env.settings.setOnboardingDone();
@@ -90,13 +90,19 @@ Future<ProviderContainer> pumpApp(
   final container = ProviderContainer(overrides: [
     todayProvider.overrideWith(() => _FixedToday(env.today)),
     databaseProvider.overrideWith(() => _FixedDatabase(env.db)),
+    secretStoreProvider.overrideWithValue(env.vault.secrets),
     ...overrides,
   ]);
   _container = container;
-  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const KeseApp()));
+  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const ParaDengemApp()));
   await settle(tester);
   if (location != Routes.dashboard) {
-    container.read(routerProvider).push<void>(location).ignore();
+    final router = container.read(routerProvider);
+    if (const [Routes.transactions, Routes.budgets, Routes.more].contains(location)) {
+      router.go(location);
+    } else {
+      router.push<void>(location).ignore();
+    }
     await settle(tester);
   }
   return container;
