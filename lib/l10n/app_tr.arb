@@ -1247,5 +1247,165 @@
   "recoverWipeMessage": "Bu telefondaki Kese verileri kalıcı olarak silinir ve uygulama boş olarak açılır. Bu işlem geri alınamaz.",
   "recoverWipeUnderstood": "Verilerimi bir daha geri getiremeyeceğimi anladım.",
   "recoverWipeConfirm": "Verileri sil",
-  "recoverWipeError": "Veriler silinemedi. Yeniden deneyin."
+  "recoverWipeError": "Veriler silinemedi. Yeniden deneyin.",
+  "notifChannelDaily": "Günlük hatırlatma",
+  "notifChannelDailyInfo": "Her gün seçtiğiniz saatte kayıt hatırlatması",
+  "notifChannelCard": "Kart ödemesi",
+  "notifChannelCardInfo": "Kredi kartı son ödeme günü hatırlatmaları",
+  "notifChannelBudget": "Bütçe uyarıları",
+  "notifChannelBudgetInfo": "Bütçe limitine yaklaşınca ve limit dolunca gelen uyarılar",
+  "notifDailyTitle": "Bugünün harcamalarını eklediniz mi?",
+  "notifDailyBody": "Yeni işlem eklemek için dokunun.",
+  "notifCardTitle": "{card}: son ödeme yaklaşıyor",
+  "@notifCardTitle": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCardBody": "Son ödeme tarihi: {date}",
+  "@notifCardBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCardLastDayTitle": "{card}: bugün son ödeme günü",
+  "@notifCardLastDayTitle": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCardLastDayBody": "Ödeme yaptıysanız Kese'ye kaydetmeyi unutmayın.",
+  "notifBudgetTotal": "Toplam bütçe",
+  "notifBudget80": "{name}: aylık limitin %80'i kullanıldı",
+  "@notifBudget80": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetFull": "{name}: aylık limit doldu",
+  "@notifBudgetFull": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetBody": "Bütçenizi görmek için dokunun.",
+  "moreAccounts": "Hesaplar",
+  "moreAccountsInfo": "Nakit, banka ve kredi kartları",
+  "moreReports": "Raporlar",
+  "moreReportsInfo": "Aylık dağılım ve karşılaştırma",
+  "moreCategories": "Kategoriler",
+  "moreCategoriesInfo": "Gelir ve gider kategorileri",
+  "moreRecurring": "Tekrarlayanlar",
+  "moreRecurringInfo": "Kira, maaş ve abonelikler",
+  "moreBackup": "Yedek ve dışa aktarma",
+  "moreLastBackup": "Son yedek: {date}",
+  "@moreLastBackup": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moreNoBackup": "Henüz yedek alınmadı",
+  "moreSettings": "Ayarlar",
+  "moreSettingsInfo": "Tema, kilit, hatırlatmalar, gizlilik",
+  "setTitle": "Ayarlar",
+  "setGroupGeneral": "Genel",
+  "setGroupData": "Güvenlik ve veriler",
+  "setGroupAbout": "Uygulama hakkında",
+  "setTheme": "Tema",
+  "setThemeSystem": "Sistem",
+  "setThemeLight": "Açık",
+  "setThemeDark": "Koyu",
+  "setLock": "Uygulama kilidi",
+  "setLockInfo": "PIN, parmak izi ve ekran gizliliği",
+  "setReminders": "Hatırlatmalar",
+  "setRemindersOff": "Kapalı",
+  "setBackup": "Yedek ve dışa aktarma",
+  "setCurrency": "Para birimi",
+  "setCurrencyValue": "Türk lirası (₺)",
+  "setWeekStart": "Hafta başlangıcı",
+  "setWeekStartValue": "Pazartesi",
+  "setPrivacy": "Gizlilik ve KVKK",
+  "setPrivacyInfo": "Verileriniz yalnızca bu telefonda durur",
+  "setLicenses": "Açık kaynak lisansları",
+  "setVersion": "Sürüm",
+  "setDanger": "Verileri silme",
+  "setWipe": "Tüm verileri sil",
+  "setWipeInfo": "Hesaplar, işlemler, bütçeler ve ayarlar kalıcı olarak silinir.",
+  "setWipeTitle": "Tüm veriler silinsin mi?",
+  "setWipeMessage": "Bu telefondaki tüm hesaplar, işlemler, bütçeler ve ayarlar kalıcı olarak silinir. Bu işlem geri alınamaz. Daha önce kaydettiğiniz yedek dosyaları silinmez.",
+  "setWipeType": "Onaylamak için SİL yazın",
+  "setWipeConfirm": "Kalıcı olarak sil",
+  "setWipeFailed": "Veriler silinemedi. Lütfen yeniden deneyin.",
+  "remTitle": "Hatırlatmalar",
+  "remDaily": "Günlük kayıt hatırlatması",
+  "remDailyInfo": "Her gün harcamalarınızı eklemenizi hatırlatır.",
+  "remDailyTime": "Saat",
+  "remCard": "Kart son ödeme günü",
+  "remCardInfo": "Borcu olan kartlar için saat 10:00 civarında hatırlatır.",
+  "remCardDays": "Ne zaman hatırlatılsın?",
+  "remCardDaysValue": "{days} gün önce",
+  "@remCardDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remBudget": "Bütçe uyarıları",
+  "remBudgetInfo": "Limitin %80'i kullanılınca ve limit dolunca, ayda birer kez uyarır.",
+  "remFootnote": "Bildirimlerde tutar gösterilmez. Telefonunuz, pil tasarrufu için bildirimleri biraz geciktirebilir.",
+  "remDeniedTitle": "Bildirim izni kapalı",
+  "remDeniedMessage": "Hatırlatmaların gelebilmesi için telefon ayarlarında Kese bildirimlerine izin verin: Ayarlar > Uygulamalar > Kese > Bildirimler.",
+  "remOpenSettings": "Telefon ayarlarını aç",
+  "privTitle": "Gizlilik ve KVKK",
+  "privUpdated": "Son güncelleme: {date}",
+  "@privUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privSummaryTitle": "Kısaca",
+  "privSummary": "Hesap açmazsınız. Kese'nin internet izni yoktur; reklam, analiz ya da hata raporlama aracı içermez. Kayıtlarınız yalnızca bu telefonda, şifreli olarak durur.",
+  "privPolicy": "Gizlilik politikası",
+  "privDataTitle": "Hangi veriler tutulur?",
+  "privDataBody": "Yalnızca sizin girdikleriniz ve bunlardan hesaplananlar: hesap ve kart adları, bakiyeler, kart kesim ve son ödeme günleri, kart limiti, işlemler, notlar, kategoriler, bütçeler, tekrarlayan kurallar ve uygulama ayarları. Kart numarası, banka şifresi, kimlik bilgisi, konum veya rehber istenmez.",
+  "privStorageTitle": "Nerede ve nasıl saklanır?",
+  "privStorageBody": "Veriler bu telefonda, AES-256 ile şifrelenmiş tek bir dosyada durur. Şifre anahtarı Android'in güvenli anahtar deposuyla korunur. Uygulama telefonun otomatik bulut yedeğine dâhil değildir. Uygulamanın internet izni olmadığı için veriler bize ya da başka birine gönderilmez.",
+  "privBackupTitle": "Yedek ve CSV dosyaları",
+  "privBackupBody": "Yedek dosyasını siz oluşturur, siz saklarsınız; dosya belirlediğiniz parolayla şifrelenir. Parolayı bilmiyoruz, unutursanız yedek açılamaz. CSV dosyası ise şifresizdir: dosyaya ulaşan herkes işlemlerinizi okuyabilir. Bu dosyaları bir bulut hizmetine kaydeder ya da birine gönderirseniz o hizmetin koşulları geçerli olur.",
+  "privPermissionsTitle": "Kullanılan izinler",
+  "privPermissionsBody": "• Bildirim: Yalnızca bir hatırlatmayı açarsanız istenir.\n• Titreşim: Bildirimlerle birlikte kullanılır.\n• Telefon açılınca çalışma: Kurduğunuz hatırlatmaların, telefon yeniden başlayınca kaybolmaması içindir.\n• Biyometrik doğrulama: Kilidi parmak iziniz ya da yüzünüzle açabilmeniz içindir. Doğrulamayı Android yapar; biyometrik veriniz uygulamaya verilmez.",
+  "privDeleteTitle": "Dışa aktarma ve silme",
+  "privDeleteBody": "Verilerinizi Ayarlar > Yedek ve dışa aktarma bölümünden dosya olarak alabilirsiniz. Tek tek sildiğiniz kayıtlar ekranlardan ve hesaplamalardan çıkar, ancak şifreli dosyada silinmiş olarak işaretli kalabilir. Tamamını kalıcı olarak silmek için Ayarlar > Tüm verileri sil seçeneğini kullanın. Uygulamayı kaldırmak da telefondaki verileri siler. Kaydettiğiniz yedek ve CSV dosyalarını ayrıca silmeniz gerekir.",
+  "privKvkk": "KVKK aydınlatma metni",
+  "privControllerTitle": "Veri sorumlusu",
+  "privControllerBody": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bu metni hazırlayan veri sorumlusu:",
+  "privControllerContact": "İletişim: {email}",
+  "@privControllerContact": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "privPurposeTitle": "Amaç ve hukuki sebep",
+  "privPurposeBody": "Uygulamaya girdiğiniz veriler, gelir ve giderlerinizi size göstermek için yalnızca telefonunuzda işlenir; bize ulaşmaz ve biz bu verilere erişemeyiz.\n\nBize e-posta yazarsanız e-posta adresiniz ve mesajınız elektronik ortamda, yalnızca talebinizi yanıtlamak için işlenir. Hukuki sebep, KVKK m.5/2-f uyarınca meşru menfaattir.",
+  "privTransferTitle": "Aktarım",
+  "privTransferBody": "Uygulamadaki verileriniz bize ulaşmadığı için yurt içinde ya da yurt dışında kimseye aktarmayız. Yedek veya CSV dosyasını paylaşmak sizin seçiminizdir.",
+  "privRightsTitle": "Haklarınız (KVKK m.11)",
+  "privRightsBody": "Veri sorumlusuna başvurarak şunları isteyebilirsiniz:\n• Kişisel verinizin işlenip işlenmediğini öğrenmek\n• İşlenmişse buna ilişkin bilgi almak\n• İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek\n• Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek\n• Eksik veya yanlış işlenmişse düzeltilmesini istemek\n• KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini istemek\n• Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek\n• Yalnızca otomatik sistemlerle yapılan analizin aleyhinize bir sonuç doğurmasına itiraz etmek\n• Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini istemek\n\nBaşvurunuz en geç 30 gün içinde yanıtlanır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
 }
