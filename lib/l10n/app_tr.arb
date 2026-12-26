@@ -211,5 +211,161 @@
   "txFormDiscardTitle": "Kaydetmeden çıkılsın mı?",
   "txFormDiscardMessage": "Yaptığınız değişiklikler silinir.",
   "txFormDiscard": "Çık",
-  "txFormRetry": "Yeniden dene"
+  "txFormRetry": "Yeniden dene",
+  "txListSearchHint": "Not, kategori ara",
+  "txListSearchClear": "Aramayı temizle",
+  "txListFilter": "Filtrele",
+  "txListFilterActive": "Filtrele, {count} filtre etkin",
+  "@txListFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txListAllMonths": "Tüm aylarda aranıyor",
+  "txListRangeScope": "Seçilen tarih aralığı gösteriliyor",
+  "txListEmptyMonth": "Bu ayda kayıt yok",
+  "txListNoResult": "Sonuç yok",
+  "txListClearFilter": "Filtreyi temizle",
+  "txListClearAll": "Tümünü temizle",
+  "txListRemoveFilter": "Filtreyi kaldır",
+  "txListDayNet": "Günün neti: {amount}",
+  "@txListDayNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txListKind": "Tür",
+  "txListDateRange": "Tarih aralığı",
+  "txListFrom": "Başlangıç",
+  "txListTo": "Bitiş",
+  "txListAnyDate": "Seçilmedi",
+  "txListClearFrom": "Başlangıç tarihini temizle",
+  "txListClearTo": "Bitiş tarihini temizle",
+  "txListRangeHint": "Tarih seçerseniz ay seçimi yerine bu aralık gösterilir.",
+  "txListMin": "En az",
+  "txListMax": "En çok",
+  "txListAmountOrder": "En çok tutarı, en az tutarından küçük olamaz.",
+  "txListExpenseCategories": "Gider kategorileri",
+  "txListIncomeCategories": "Gelir kategorileri",
+  "txListAccounts": "Hesaplar",
+  "txListArchived": "{name} (arşivde)",
+  "@txListArchived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "txListApply": "Uygula",
+  "txListClear": "Temizle",
+  "txListRangeSince": "{date} ve sonrası",
+  "@txListRangeSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "txListRangeUntil": "{date} ve öncesi",
+  "@txListRangeUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "txListAmountMin": "En az {amount}",
+  "@txListAmountMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txListAmountMax": "En çok {amount}",
+  "@txListAmountMax": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txListDetailTitle": "İşlem detayı",
+  "txListDetailCopy": "Kopyala",
+  "txListDetailFrom": "Kaynak hesap",
+  "txListDetailTo": "Hedef hesap",
+  "txListDetailClosing": "Hesap kesimi",
+  "txListDetailStatement": "Ekstre",
+  "txListDetailDue": "Son ödeme",
+  "txListDetailStatus": "Durum",
+  "txListDetailPosted": "Gerçekleşti",
+  "txListDetailPending": "Onay bekliyor",
+  "txListDetailPendingHint": "Onaylayana kadar bakiyeye ve toplamlara eklenmez.",
+  "txListDetailApprove": "Onayla",
+  "txListDetailReject": "Reddet",
+  "txListDetailApproved": "İşlem onaylandı",
+  "txListDetailRejected": "İşlem reddedildi",
+  "txListDetailRecurring": "Tekrar",
+  "txListDetailRuleDeleted": "Tekrarlayan işlemden oluştu, kural silinmiş",
+  "txListDetailDaily": "{n, plural, =1{Her gün} other{{n} günde bir}}",
+  "@txListDetailDaily": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txListDetailWeekly": "{n, plural, =1{Her hafta} other{{n} haftada bir}}",
+  "@txListDetailWeekly": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txListDetailMonthly": "{n, plural, =1{Her ay} other{{n} ayda bir}}",
+  "@txListDetailMonthly": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txListDetailYearly": "{n, plural, =1{Her yıl} other{{n} yılda bir}}",
+  "@txListDetailYearly": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "txListDetailPlan": "Taksit planı",
+  "txListDetailPlanTotal": "Toplam tutar",
+  "txListDetailPlanCount": "Taksit sayısı",
+  "txListDetailPlanDate": "Alışveriş tarihi",
+  "txListDetailSchedule": "Taksit takvimi",
+  "txListDetailInstallment": "{no}. taksit",
+  "@txListDetailInstallment": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "txListDetailInBill": "Ekstreye yansıdı",
+  "txListDetailUpcoming": "Gelecek",
+  "txListDetailDeleteTitle": "İşlem silinsin mi?",
+  "txListDetailDeleteMessage": "Sildikten sonra 5 saniye içinde geri alabilirsiniz.",
+  "txListDetailDeletePlanTitle": "Hangi taksitler silinsin?",
+  "txListDetailDeleteOne": "Sadece bu taksit",
+  "txListDetailDeleteAll": "Tüm taksitler",
+  "txListDetailDeleted": "İşlem silindi",
+  "txListDetailDeletedOne": "Taksit silindi",
+  "txListDetailDeletedAll": "Tüm taksitler silindi",
+  "txListDetailMissing": "Bu işlem bulunamadı. Silinmiş olabilir.",
+  "txListDetailBack": "Geri dön"
 }
