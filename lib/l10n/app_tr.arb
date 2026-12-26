@@ -1105,5 +1105,147 @@
   "recPastMessage": "Başlangıç tarihinden bugüne kadarki dönemlerin işlemleri oluşturulur. Kuralı sonradan silseniz de eklenen işlemler kalır.",
   "recNoOccurrence": "Bu takvimle yeni işlem oluşmaz",
   "recEditScope": "Değişiklikler yalnızca gelecek dönemleri etkiler. Eklenmiş işlemler değişmez.",
-  "recPausedInfo": "Kural duraklatılmış. Devam ettirene kadar işlem eklenmez."
+  "recPausedInfo": "Kural duraklatılmış. Devam ettirene kadar işlem eklenmez.",
+  "lockTitle": "Uygulama kilidi",
+  "lockEnable": "Kilidi kullan",
+  "lockEnableHint": "Açılışta PIN, parmak izi veya yüz sorulur.",
+  "lockSetPin": "PIN belirle",
+  "lockChangePin": "PIN'i değiştir",
+  "lockDisable": "Kilidi kapat",
+  "lockBiometrics": "Parmak izi veya yüz ile aç",
+  "lockBiometricsHint": "Tanınmazsa PIN sorulur.",
+  "lockEnabledMessage": "Uygulama kilidi açıldı.",
+  "lockDisabledMessage": "Uygulama kilidi kapatıldı.",
+  "lockPinChangedMessage": "PIN değiştirildi.",
+  "lockTimeoutTitle": "Arka planda ne kadar sonra kilitlensin?",
+  "lockTimeoutNow": "Hemen",
+  "lockTimeoutMinutes": "{minutes} dakika",
+  "@lockTimeoutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "lockScreenSection": "Ekran gizliliği",
+  "lockSecureScreen": "Ekran görüntüsünü engelle",
+  "lockSecureScreenHint": "Ekran kaydını ve son uygulamalar önizlemesini de engeller.",
+  "lockForgetWarning": "PIN'inizi unutursanız sıfırlanamaz. Verileriniz yalnızca uygulamayı silip yeniden kurduktan sonra bir yedekten geri yüklenebilir. Güncel bir yedeğiniz olsun.",
+  "lockGoToBackup": "Yedeklemeye git",
+  "lockEnterPin": "PIN'inizi girin",
+  "lockChoosePin": "Yeni bir PIN seçin",
+  "lockPinLengthHint": "4 ile 6 rakam arasında",
+  "lockRepeatPin": "PIN'i yeniden girin",
+  "lockPinMismatch": "PIN'ler aynı değil. Baştan girin.",
+  "lockSaving": "Kaydediliyor…",
+  "lockSaveError": "Değişiklik kaydedilemedi. Yeniden deneyin.",
+  "lockPinProgress": "Girilen hane: {entered} / {total}",
+  "@lockPinProgress": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockBackspace": "Son haneyi sil",
+  "lockChecking": "Denetleniyor…",
+  "lockWrongPin": "PIN yanlış. Kalan deneme: {left}",
+  "@lockWrongPin": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "lockWrongPinAgain": "Son deneme de hatalıydı. PIN'inizi dikkatle girin.",
+  "lockWait": "Çok fazla hatalı deneme. Kalan süre: {time}",
+  "@lockWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lockCheckError": "PIN denetlenemedi. Yeniden deneyin.",
+  "lockUseBiometrics": "Parmak izi veya yüz kullan",
+  "lockUsePin": "PIN kullan",
+  "lockBiometricTitle": "Kimliğinizi doğrulayın",
+  "lockBiometricReason": "Kese kilidi için parmak izinizi veya yüzünüzü kullanın.",
+  "lockBiometricUnavailable": "Parmak izi veya yüz şu anda kullanılamıyor. PIN girin.",
+  "lockBiometricNotNow": "Parmak izi veya yüz şu anda kullanılamıyor.",
+  "lockForgot": "PIN'imi unuttum",
+  "lockForgotHelp": "PIN sıfırlanamaz. Uygulamayı silip yeniden kurun, ardından verilerinizi yedeğinizden geri yükleyin. Yedeğiniz yoksa verileriniz kurtarılamaz.",
+  "lockLoadError": "Kilit bilgisi okunamadı. Verilerinizi korumak için uygulama kilitli tutuldu.",
+  "lockRetry": "Tekrar dene",
+  "backupTitle": "Yedek ve CSV",
+  "backupCreate": "Yedek al",
+  "backupCreateBody": "Tüm verileriniz parolanızla şifrelenir. Dosyayı Drive'a ya da istediğiniz başka bir yere kaydedebilirsiniz.",
+  "backupNever": "Henüz yedek alınmadı",
+  "backupLast": "Son yedek: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateSubmit": "Yedeği hazırla",
+  "backupPasswordWarning": "Bu parolayı unutmayın. Parola kaybolursa yedek açılamaz ve biz de kurtaramayız.",
+  "backupPassword": "Parola",
+  "backupPasswordRepeat": "Tekrar girin",
+  "backupPasswordTooShort": "En az {count} karakter",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "Parolalar aynı değil",
+  "backupPasswordRequired": "Parolayı girin",
+  "backupShowPassword": "Parolayı göster",
+  "backupHidePassword": "Parolayı gizle",
+  "backupPreparing": "Yedek hazırlanıyor…",
+  "backupCreateError": "Yedek hazırlanamadı. Telefonda yeterli boş alan olduğundan emin olun.",
+  "backupSaved": "Yedek kaydedildi.",
+  "backupNotSaved": "Yedek kaydedilmedi.",
+  "backupSaveError": "Dosya kaydedilemedi. Başka bir konum deneyin.",
+  "backupRestore": "Geri yükle",
+  "backupRestoreBody": "Bir .yedek dosyasındaki verileri bu telefona getirir. Şu anki verilerin yerine geçer.",
+  "backupPickFile": "Yedek dosyası seç",
+  "backupPasswordTitle": "Yedeğin parolası",
+  "backupPasswordPrompt": "Yedeği alırken belirlediğiniz parolayı girin.",
+  "backupVerifying": "Yedek denetleniyor…",
+  "backupReadError": "Dosya okunamadı. Yeniden deneyin.",
+  "backupErrNotABackup": "Bu dosya bir Kese yedeği değil.",
+  "backupErrWrongPassword": "Parola yanlış ya da dosya bozuk. Verileriniz değişmedi.",
+  "backupErrNewerVersion": "Bu yedek daha yeni bir Kese sürümüyle alınmış. Önce uygulamayı güncelleyin.",
+  "backupReplaceTitle": "Veriler değiştirilsin mi?",
+  "backupReplaceMessage": "Yedek doğrulandı. Bu telefondaki tüm Kese verileri silinir ve yerine yedekteki veriler gelir. Bu işlem geri alınamaz.",
+  "backupReplaceConfirm": "Geri yükle",
+  "backupRestored": "Yedek geri yüklendi.",
+  "backupRestoreError": "Geri yüklenemedi. Verileriniz değişmedi.",
+  "backupCsv": "CSV dışa aktar",
+  "backupCsvBody": "Tüm işlemleri, planlananlar dahil, Excel'de açılan bir tabloya kaydeder.",
+  "backupCsvWarning": "CSV dosyası şifreli değildir; dosyaya erişen herkes okuyabilir.",
+  "backupCsvSave": "CSV olarak kaydet",
+  "backupCsvSaved": "CSV dosyası kaydedildi.",
+  "backupCsvEmpty": "Dışa aktarılacak işlem yok.",
+  "recoverTitle": "Veriler açılamadı",
+  "recoverKeyMissing": "Verilerinizin şifresini açan anahtar bu telefonda bulunamadı. Verilerinizi bir yedekten geri yükleyebilirsiniz.",
+  "recoverCannotOpen": "Veri dosyası okunamıyor; bozulmuş olabilir. Tekrar deneyin ya da bir yedekten geri yükleyin.",
+  "recoverUnknown": "Beklenmeyen bir sorun oluştu. Tekrar deneyin ya da bir yedekten geri yükleyin.",
+  "recoverRestore": "Yedekten geri yükle",
+  "recoverRetry": "Tekrar dene",
+  "recoverStillFails": "Veriler yine açılamadı.",
+  "recoverWipeHint": "Yedeğiniz yoksa son çare olarak boş bir başlangıç yapabilirsiniz.",
+  "recoverWipe": "Sıfırdan başla",
+  "recoverWipeTitle": "Tüm veriler silinsin mi?",
+  "recoverWipeMessage": "Bu telefondaki Kese verileri kalıcı olarak silinir ve uygulama boş olarak açılır. Bu işlem geri alınamaz.",
+  "recoverWipeUnderstood": "Verilerimi bir daha geri getiremeyeceğimi anladım.",
+  "recoverWipeConfirm": "Verileri sil",
+  "recoverWipeError": "Veriler silinemedi. Yeniden deneyin."
 }
