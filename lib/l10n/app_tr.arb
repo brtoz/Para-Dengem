@@ -860,5 +860,250 @@
         "type": "String"
       }
     }
-  }
+  },
+  "catTitle": "Kategoriler",
+  "catAdd": "Kategori ekle",
+  "catNewExpense": "Yeni gider kategorisi",
+  "catNewIncome": "Yeni gelir kategorisi",
+  "catEditTitle": "Kategoriyi düzenle",
+  "catName": "Ad",
+  "catNameRequired": "Kategori adı girin",
+  "catNameTooLong": "En çok 40 karakter olabilir",
+  "catNameTaken": "Bu adda bir kategori zaten var",
+  "catNameTakenArchived": "Bu ad arşivdeki bir kategoride kullanılıyor",
+  "catIcon": "İkon",
+  "catColor": "Renk",
+  "catMoveUp": "Yukarı taşı",
+  "catMoveDown": "Aşağı taşı",
+  "catReorder": "Sürükleyip sıralayın",
+  "catMenu": "Seçenekler: {name}",
+  "@catMenu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catArchivedSection": "Arşivlenenler ({count})",
+  "@catArchivedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catArchivedInfo": "Yeni işlemlerde görünmez, raporlarda kalır.",
+  "catArchivedDone": "Kategori arşivlendi: {name}",
+  "@catArchivedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catUnarchivedDone": "Kategori arşivden çıkarıldı: {name}",
+  "@catUnarchivedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catDeletedDone": "Kategori silindi: {name}",
+  "@catDeletedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catDeleteTitle": "Kategori silinsin mi?",
+  "catDeleteMessage": "“{name}” hiçbir kayıtta kullanılmıyor. Silerseniz geri alınamaz.",
+  "@catDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catInUseTitle": "Bu kategori silinemez",
+  "catInUseMessage": "“{name}” bir işlemde, bütçede ya da tekrarlayan kuralda kullanılıyor. Arşivlerseniz yeni işlemlerde görünmez, geçmiş kayıtlarınız korunur.",
+  "@catInUseMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catInUseArchivedMessage": "“{name}” bir işlemde, bütçede ya da tekrarlayan kuralda kullanılıyor. Geçmiş kayıtlarınızın korunması için arşivde kalır.",
+  "@catInUseArchivedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catDefault": "Varsayılan kategori",
+  "catWhyProtected": "Neden kaldırılamaz?",
+  "catProtectedTitle": "Bu kategori kaldırılamaz",
+  "catProtectedMessage": "Kategori seçilmeyen işlemler buraya yazılır; bu yüzden silinemez ve arşivlenemez. Adını, ikonunu ve rengini değiştirebilirsiniz.",
+  "catIconName": "{key, select, cart{Alışveriş arabası} restaurant{Çatal bıçak} coffee{Kahve} transport{Otobüs} car{Araba} fuel{Yakıt} home{Ev} receipt{Fatura} phone{Telefon} bag{Alışveriş çantası} clothes{Giysi} health{Kalp} sport{Spor} movie{Film} travel{Uçak} subscription{Abonelik} school{Okul} child{Çocuk} pets{Evcil hayvan} gift{Hediye} work{İş çantası} payments{Para} percent{Yüzde} refund{Geri dönüş} other{Üç nokta}}",
+  "@catIconName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "catColorName": "{key, select, blue{Mavi} teal{Turkuaz} amber{Turuncu} pink{Pembe} violet{Mor} green{Yeşil} other{Gri}}",
+  "@catColorName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "recTitle": "Tekrarlayanlar",
+  "recEmpty": "Kira, maaş gibi düzenli işlemler ekle",
+  "recAdd": "Kural ekle",
+  "recNewTitle": "Yeni kural",
+  "recEditTitle": "Kuralı düzenle",
+  "recEveryDays": "{n, plural, =1{Her gün} other{{n} günde bir}}",
+  "@recEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recEveryWeeks": "{n, plural, =1{Her hafta} other{{n} haftada bir}}, {day}",
+  "@recEveryWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recEveryMonths": "{n, plural, =1{Her ay} other{{n} ayda bir}}, ayın {day}. günü",
+  "@recEveryMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "recEveryYears": "{n, plural, =1{Her yıl} other{{n} yılda bir}}, {day}",
+  "@recEveryYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recNext": "Sonraki: {date}",
+  "@recNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recFirst": "İlk işlem: {date}",
+  "@recFirst": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recPaused": "Duraklatıldı",
+  "recEnded": "Sona erdi",
+  "recActiveLabel": "Kural etkin: {name}",
+  "@recActiveLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recMenu": "Seçenekler: {name}",
+  "@recMenu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recDeleteTitle": "Kural silinsin mi?",
+  "recDeleteMessage": "Bu kural artık yeni işlem oluşturmaz. Eklenmiş işlemleriniz kalır, onay bekleyenler kaldırılır.",
+  "recDeleted": "Kural silindi",
+  "recSaved": "Kural kaydedildi",
+  "recFromAccount": "Kaynak hesap",
+  "recToAccount": "Hedef hesap",
+  "recPickAccount": "Hedef hesap seçin",
+  "recPickCategory": "Kategori seçin",
+  "recNoteOptional": "Not (isteğe bağlı)",
+  "recSchedule": "Takvim",
+  "recStart": "Başlangıç tarihi",
+  "recEnd": "Bitiş tarihi (isteğe bağlı)",
+  "recNoEnd": "Yok",
+  "recClearEnd": "Bitiş tarihini kaldır",
+  "recFrequency": "Sıklık",
+  "recDaily": "Günlük",
+  "recWeekly": "Haftalık",
+  "recMonthly": "Aylık",
+  "recYearly": "Yıllık",
+  "recIntervalDays": "Kaç günde bir?",
+  "recIntervalWeeks": "Kaç haftada bir?",
+  "recIntervalMonths": "Kaç ayda bir?",
+  "recIntervalYears": "Kaç yılda bir?",
+  "recIntervalInvalid": "1 ile 99 arasında bir sayı girin",
+  "recMonthDay": "Ayın günü",
+  "recMonthDayHint": "Daha kısa aylarda ayın son günü kullanılır.",
+  "recMode": "Ekleme şekli",
+  "recAuto": "Otomatik",
+  "recAutoHint": "Günü gelince işlem kendiliğinden eklenir.",
+  "recConfirm": "Onay iste",
+  "recConfirmHint": "Günü gelince onayınızı bekler, onaylamadan toplamlara girmez.",
+  "recNeedAccount": "Kural eklemek için önce bir hesap ekleyin",
+  "recAddAccount": "Hesap ekle",
+  "recNeedTwoAccounts": "Transfer için en az iki hesap gerekir",
+  "recTodayNow": "Bugünün işlemi kaydedince hemen eklenir.",
+  "recPastNow": "{count, plural, other{Başlangıç geçmişte: kaydedince {count} işlem hemen eklenir.}}",
+  "@recPastNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recPastPending": "{count, plural, other{{count} tanesi onayınızı bekler.}}",
+  "@recPastPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recPastTitle": "{count, plural, other{{count} işlem şimdi eklensin mi?}}",
+  "@recPastTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recPastMessage": "Başlangıç tarihinden bugüne kadarki dönemlerin işlemleri oluşturulur. Kuralı sonradan silseniz de eklenen işlemler kalır.",
+  "recNoOccurrence": "Bu takvimle yeni işlem oluşmaz",
+  "recEditScope": "Değişiklikler yalnızca gelecek dönemleri etkiler. Eklenmiş işlemler değişmez.",
+  "recPausedInfo": "Kural duraklatılmış. Devam ettirene kadar işlem eklenmez."
 }
