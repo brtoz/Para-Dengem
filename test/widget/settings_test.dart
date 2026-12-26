@@ -14,6 +14,7 @@ import 'package:para_dengem/features/accounts/accounts_screen.dart';
 import 'package:para_dengem/features/budgets/budgets_screen.dart';
 import 'package:para_dengem/features/categories/categories_screen.dart';
 import 'package:para_dengem/features/credit_cards/card_detail_screen.dart';
+import 'package:para_dengem/features/lock/lock_controller.dart';
 import 'package:para_dengem/features/onboarding/onboarding_screen.dart';
 import 'package:para_dengem/features/recurring/recurring_screen.dart';
 import 'package:para_dengem/features/reports/reports_screen.dart';
@@ -308,8 +309,11 @@ void main() {
         await tester.pump();
         expect(tester.widget<FilledButton>(button).onPressed, isNotNull, reason: ok);
       }
+      await tester.runAsync(() => app.read(lockProvider.notifier).setPin('4829'));
       await wipe(tester, env, app);
       await settle(tester);
+      expect(app.read(lockProvider).requireValue.enabled, isFalse);
+      expect(await env.vault.secrets.read('app_lock'), isNull, reason: 'eski PIN kalmamalı');
       expect(fake.cancelled, 1);
       expect(find.byType(OnboardingScreen), findsOneWidget);
       expect(await tester.runAsync(() => env.db.select(env.db.accounts).get()), isEmpty);

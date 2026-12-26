@@ -2,7 +2,18 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
-> **Durum: geliştirme aşamasında.** İş kuralları, şifreli veritabanı ve yedekleme hazır ve testli. Ekranlar geliştiriliyor; şu an uygulamada yer tutucu olarak görünürler.
+> **Durum: ilk sürüm (MVP) geliştirme aşamasında.** Ekranların tümü çalışır ve testlidir; henüz gerçek cihaz denemesi yapılmadı ve Google Play'de yayımlanmadı.
+
+## Özellikler
+
+- Gelir, gider ve hesaplar arası transfer; arama, filtre ve geri alma
+- Kredi kartı ekstresi, son ödeme günü ve taksitlerin dönemlere dağıtılması
+- Aylık toplam ve kategori bütçeleri, %80 ve %100 uyarıları
+- Otomatik ya da onaylı tekrarlayan işlemler
+- Kategori dağılımı ve aylık karşılaştırma raporları
+- PIN ve parmak izi/yüz kilidi, parolayla şifreli yedek, CSV dışa aktarma
+- Günlük kayıt ve kart ödeme hatırlatmaları
+- Açık ve koyu tema, büyük yazı desteği
 
 ## Geliştirme
 
