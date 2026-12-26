@@ -367,5 +367,171 @@
   "txListDetailDeletedOne": "Taksit silindi",
   "txListDetailDeletedAll": "Tüm taksitler silindi",
   "txListDetailMissing": "Bu işlem bulunamadı. Silinmiş olabilir.",
-  "txListDetailBack": "Geri dön"
+  "txListDetailBack": "Geri dön",
+  "dashNet": "{month} neti",
+  "@dashNet": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dashEmptyAction": "İlk harcamanı ekle",
+  "dashEmptyHint": "Örneğin market, kahve ya da otobüs.",
+  "dashBudgetLeft": "Kalan bütçe",
+  "dashBudgetExceededTitle": "Aylık bütçe",
+  "dashBudgetRemaining": "{amount} kaldı",
+  "@dashBudgetRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBudgetExceeded": "{amount} aşıldı",
+  "@dashBudgetExceeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBudgetSpent": "Harcanan: {spent} / {limit}",
+  "@dashBudgetSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDaily": "Günlük harcayabileceğin",
+  "dashBudgetCreate": "Aylık bütçe belirleyin",
+  "dashPendingCount": "{count} bekleyen işlem",
+  "@dashPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPendingConfirm": "Onayla",
+  "dashPendingReject": "Reddet",
+  "dashPendingConfirmAll": "Tümünü onayla",
+  "dashPendingConfirmAllTitle": "{count} işlem onaylansın mı?",
+  "@dashPendingConfirmAllTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPendingConfirmAllMessage": "Hepsi hesap bakiyelerine ve bu ayın toplamlarına işlenir.",
+  "dashPendingShowAll": "Diğer {count} işlemi göster",
+  "@dashPendingShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPendingConfirmed": "{count, plural, =1{İşlem onaylandı} other{{count} işlem onaylandı}}",
+  "@dashPendingConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPendingRejected": "İşlem reddedildi",
+  "dashCardPayments": "Yaklaşan kart ödemeleri",
+  "dashDueOn": "Son ödeme: {date}",
+  "@dashDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDueIn": "{days, plural, =0{Son gün bugün} =1{Son gün yarın} other{{days} gün kaldı}}",
+  "@dashDueIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashOverdue": "{days} gün gecikti",
+  "@dashOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPayDebt": "Borcu öde",
+  "dashPayDebtFor": "Borcu öde: {card}",
+  "@dashPayDebtFor": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "dashAccounts": "Hesaplar",
+  "dashAll": "Tümü",
+  "dashAllAccounts": "Tüm hesaplar",
+  "dashAllTransactions": "Tüm işlemler",
+  "dashRecent": "Son işlemler",
+  "dashBackupTitle": "Kayıtlarınızı yedekleyin",
+  "dashBackupNever": "Verileriniz yalnızca bu telefonda. Telefon kaybolursa kayıtlar yedeksiz geri gelmez.",
+  "dashBackupOld": "Son yedeğin üzerinden {days} gün geçti. Verileriniz yalnızca bu telefonda.",
+  "@dashBackupOld": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashBackupAction": "Yedek al",
+  "dashBackupLater": "Şimdi değil",
+  "onbBack": "Önceki adım",
+  "onbStep": "Adım {step} / {count}",
+  "@onbStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onbValueTitle": "Paranızın nereye gittiğini görün",
+  "onbValueCards": "Kart ve taksit takibi",
+  "onbValueCardsText": "Taksitler ekstrelere dağılır, kart için ne zaman ne ödeyeceğinizi bilirsiniz.",
+  "onbValuePrivate": "Telefonunuzda şifreli",
+  "onbValuePrivateText": "Siz dışa aktarmadıkça kayıtlarınız bu telefondan çıkmaz.",
+  "onbValueFree": "Üyelik yok, reklam yok",
+  "onbValueFreeText": "E-posta ya da banka bilgisi istemeyiz.",
+  "onbStart": "Başlayın",
+  "onbCurrencyTitle": "Para birimi",
+  "onbCurrencyName": "Türk lirası (₺)",
+  "onbCurrencyNote": "Bu sürümde yalnızca Türk lirası kullanılabilir.",
+  "onbAccountTitle": "İlk hesabınız",
+  "onbAccountText": "Harcamalarınız bu hesaptan düşer. Diğer hesapları ve kartları sonra ekleyebilirsiniz.",
+  "onbCash": "Nakit",
+  "onbBank": "Banka",
+  "onbBankDefaultName": "Banka hesabı",
+  "onbAccountName": "Hesap adı",
+  "onbAccountNameRequired": "Hesap adı girin",
+  "onbOpening": "Şu anki bakiye",
+  "onbOpeningHelper": "İsteğe bağlı. Boş bırakırsanız sıfırdan başlar.",
+  "onbOpeningInvalid": "Geçerli bir tutar girin, örneğin 1.250,50",
+  "onbOverdrawn": "Hesap ekside",
+  "onbOverdrawnText": "Ek hesap kullanıyorsanız açın.",
+  "onbFinish": "Hesabı oluştur",
+  "onbSaveError": "Hesap oluşturulamadı. Yeniden deneyin."
 }
