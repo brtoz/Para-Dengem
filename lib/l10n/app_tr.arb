@@ -717,5 +717,148 @@
     }
   },
   "cardFootnote": "Son ödeme tarihi hafta sonu ve resmî tatillerde kayabilir. Bankanızın ekstresi esastır.",
-  "cardPeriodCharges": "Harcama toplamı"
+  "cardPeriodCharges": "Harcama toplamı",
+  "budTotal": "Toplam bütçe",
+  "budCategories": "Kategori bütçeleri",
+  "budLeft": "kaldı",
+  "budOver": "aşıldı",
+  "budSpent": "Harcanan",
+  "budLimit": "Limit",
+  "budNear": "Limite yaklaşıldı",
+  "budFull": "Limit doldu",
+  "budExceeded": "Bütçe aşıldı",
+  "budDaily": "Günlük harcayabileceğiniz",
+  "budTransfersExcluded": "Transferler ve kart borcu ödemeleri bütçeye girmez.",
+  "budEmpty": "Bu ay için henüz bütçe yok.",
+  "budAverage": "Son 3 ay ortalama gideriniz",
+  "budCreate": "Bütçe oluştur",
+  "budAddCategory": "Kategori bütçesi ekle",
+  "budSetTotal": "Toplam bütçe belirle",
+  "budEditTotal": "Toplam bütçeyi düzenle",
+  "budPickCategory": "Kategori seçin",
+  "budMonthlyLimit": "Aylık limit",
+  "budUseAverage": "Son 3 ay ortalamasını kullan: {amount}",
+  "@budUseAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budFromMonth": "{month} ve sonrası için geçerli olur. Önceki aylar kendi limitini korur.",
+  "@budFromMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budLaterKept": "Sonraki aylarda değiştirdiğiniz limitler de korunur.",
+  "budRemove": "Bütçeyi kaldır",
+  "budRemoveTitle": "Bütçe kaldırılsın mı?",
+  "budRemoveMessage": "{month} ve sonrası için limit kalkar. Önceki ayların limiti ve işlemleriniz değişmez.",
+  "@budRemoveMessage": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budRemoveConfirm": "Kaldır",
+  "repTitle": "Raporlar",
+  "repMonth": "Ay",
+  "repYear": "Yıl",
+  "repPreviousYear": "Önceki yıl",
+  "repNextYear": "Sonraki yıl",
+  "repNoData": "Rapor için en az 1 kayıt gerekli",
+  "repEmptyPeriod": "Bu dönemde gelir ya da gider yok.",
+  "repNoExpense": "Bu dönemde gider yok.",
+  "repNoIncome": "Bu dönemde gelir yok.",
+  "repByCategory": "Kategori dağılımı",
+  "repOther": "Diğer",
+  "repOtherSlice": "Diğer: {count} kategori, {percent}",
+  "@repOtherSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "repShare": "{name}: {amount}, {percent}",
+  "@repShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "repExpenseShares": "Gider dağılımı. {items}",
+  "@repExpenseShares": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "repIncomeShares": "Gelir dağılımı. {items}",
+  "@repIncomeShares": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "repLastSixMonths": "Son 6 ay",
+  "repMonthByMonth": "Aylara göre",
+  "repNoRecord": "Kayıt yok",
+  "repMonthSpoken": "{month}: gelir {income}, gider {expense}, net {net}",
+  "@repMonthSpoken": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "repThousand": "{n} bin",
+  "@repThousand": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "repMillion": "{n} mn",
+  "@repMillion": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "repBillion": "{n} mr",
+  "@repBillion": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }

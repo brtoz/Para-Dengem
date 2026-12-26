@@ -1,0 +1,137 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kese/app/router.dart';
+import 'package:kese/data/db/database.dart';
+import 'package:kese/data/repositories/models.dart';
+import 'package:kese/features/reports/charts.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../support/pump.dart';
+
+CategoryTotal _total(String id, String color, int amount) => CategoryTotal(
+      category: Category(
+          id: id,
+          name: id,
+          kind: CategoryKind.expense,
+          icon: 'more',
+          color: color,
+          sortOrder: 0,
+          isArchived: false,
+          createdAt: '',
+          updatedAt: '',
+          version: 1),
+      amount: amount,
+      perMille: 0,
+    );
+
+void main() {
+  test('halka: en çok 6 dilim + Diğer, renkler benzersiz', () {
+    final slices = donutSlices([
+      for (var i = 0; i < 9; i++) _total('k$i', i.isEven ? 'pink' : 'slate', 900 - i),
+      _total(otherExpense, 'slate', 10),
+    ]);
+    expect(slices, hasLength(7));
+    expect(slices.last.isOther, isTrue);
+    expect(slices.last.totals, hasLength(4));
+    expect(slices.map((s) => s.color).toSet(), hasLength(7));
+    expect(slices.first.color, 'pink');
+  });
+
+  test('aynı renkli iki kategori ayrı renk alır; ikincinin kendi rengi korunur', () {
+    final s = donutSlices([_total('a', 'pink', 3), _total('b', 'pink', 2), _total('c', 'blue', 1)]);
+    expect(s.map((e) => e.color), ['pink', 'teal', 'blue']);
+  });
+
+  test('eksen adımı en çok 4 aralık verir', () {
+    expect([1, 4, 5, 40000, 40001, 999].map(axisStep), [1, 1, 2, 10000, 20000, 500]);
+  });
+
+  testApp('hiç kayıt yoksa', (tester, env) async {
+    await pumpApp(tester, env, location: Routes.reports);
+    expect(find.text('Rapor için en az 1 kayıt gerekli'), findsOneWidget);
+    expect(find.text('Ay'), findsNothing);
+  });
+
+  testApp('ay: toplamlar, liste yüzdeleri, ekran okuyucu özeti; transfer sayılmaz',
+      (tester, env) async {
+    final semantics = tester.ensureSemantics();
+    await tester.runAsync(() async {
+      final bank = await env.bank();
+      final cash = await env.cash();
+      await env.income(bank, 4000000, '2026-12-01');
+      await env.expense(bank, 2125000, '2026-12-02');
+      await env.expense(bank, 1000000, '2026-12-03', category: 'cat-expense-food');
+      await env.transfer(bank, cash, 700000, '2026-12-04');
+    });
+    await pumpApp(tester, env, location: Routes.reports, size: const Size(390, 3000));
+    expect(find.text('8.750,00\u00A0₺'), findsOneWidget);
+    expect(find.text('%68,0'), findsOneWidget);
+    expect(find.text('%32,0'), findsOneWidget);
+    // Grafik ve altındaki liste aynı cümleyi okur.
+    expect(
+        find.bySemanticsLabel('Aralık: gelir 40000 lira, gider 31250 lira, net 8750 lira'),
+        findsNWidgets(2));
+    expect(
+        find.bySemanticsLabel(
+            'Gider dağılımı. Market: 21250 lira, %68,0. Yeme içme: 10000 lira, %32,0'),
+        findsOneWidget);
+
+    await tester.tap(find.widgetWithText(SegmentedButton<CategoryKind>, 'Gelir'));
+    await settle(tester);
+    expect(find.text('Maaş'), findsOneWidget);
+    expect(find.text('%100,0'), findsOneWidget);
+    semantics.dispose();
+  }, today: '2026-12-26');
+
+  testApp('boş dönem sakin bir mesaj gösterir; yıl görünümü 12 ayı toplar', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank();
+      await env.expense(bank, 100000, '2026-01-02');
+      await env.expense(bank, 50000, '2026-04-02');
+      await env.expense(bank, 7000, '2025-12-31');
+    });
+    await pumpApp(tester, env, location: Routes.reports, size: const Size(390, 3000));
+    expect(find.text('Bu dönemde gelir ya da gider yok.'), findsOneWidget);
+    expect(find.text('Son 6 ay'), findsOneWidget);
+
+    await tester.tap(find.text('Yıl'));
+    await settle(tester);
+    expect(find.text('2026'), findsOneWidget);
+    expect(find.text('−\u00A01.500,00\u00A0₺'), findsNWidgets(2)); // net ve gider
+    expect(find.text('Kayıt yok'), findsNWidgets(10));
+
+    await tester.tap(find.widgetWithText(SegmentedButton<CategoryKind>, 'Gelir'));
+    await settle(tester);
+    expect(find.text('Bu dönemde gelir yok.'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Sonraki yıl'));
+    await settle(tester);
+    expect(find.text('Bu dönemde gelir ya da gider yok.'), findsOneWidget);
+    expect(find.text('Aylara göre'), findsNothing);
+  });
+
+  testApp('"Hareketi azalt" açıkken grafik beklemeden çizilir', (tester, env) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.runAsync(() async => env.expense(await env.bank(), 100000, '2026-05-02'));
+    await pumpApp(tester, env, location: Routes.reports);
+    final grow = tester.widgetList<TweenAnimationBuilder<double>>(find.descendant(
+        of: find.byType(CategoryDonut), matching: find.byType(TweenAnimationBuilder<double>)));
+    expect(grow.single.duration, Duration.zero);
+  });
+
+  testApp('küçük ekranda %200 yazı ve büyük tutarlarla taşmaz', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank();
+      await env.income(bank, 987654321099, '2026-05-02');
+      await env.expense(bank, 1234567890, '2026-05-02');
+      await env.expense(bank, 1, '2026-04-02');
+    });
+    await pumpApp(tester, env, location: Routes.reports, textScale: 2, size: const Size(360, 640));
+    for (var i = 0; i < 12; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+    }
+    expect(tester.takeException(), isNull);
+  });
+}
