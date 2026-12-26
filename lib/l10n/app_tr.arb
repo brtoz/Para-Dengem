@@ -533,5 +533,189 @@
   "onbOverdrawn": "Hesap ekside",
   "onbOverdrawnText": "Ek hesap kullanıyorsanız açın.",
   "onbFinish": "Hesabı oluştur",
-  "onbSaveError": "Hesap oluşturulamadı. Yeniden deneyin."
+  "onbSaveError": "Hesap oluşturulamadı. Yeniden deneyin.",
+  "accTitle": "Hesaplar",
+  "accAdd": "Hesap ekle",
+  "accEmpty": "Nakit, banka ve kart bakiyelerinizi burada ayrı ayrı görün.",
+  "accNoOpen": "Açık hesap yok.",
+  "accTotalAssets": "Toplam varlık",
+  "accTotalCardDebt": "Toplam kart borcu",
+  "accTypeCash": "Nakit",
+  "accTypeBank": "Banka",
+  "accTypeCard": "Kredi kartı",
+  "accTypeSavings": "Birikim",
+  "accDebt": "Borç",
+  "accOverpaid": "Fazla ödeme",
+  "accAvailableLimit": "Kullanılabilir limit",
+  "accReorder": "Sırala",
+  "accReorderDone": "Bitti",
+  "accReorderHint": "Okları kullanın ya da hesabı basılı tutup sürükleyin.",
+  "accMoveUp": "Yukarı taşı: {name}",
+  "@accMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accMoveDown": "Aşağı taşı: {name}",
+  "@accMoveDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accArchivedSection": "Arşivlenen hesaplar ({count})",
+  "@accArchivedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accNewTitle": "Yeni hesap",
+  "accEditTitle": "Hesabı düzenle",
+  "accName": "Hesap adı",
+  "accNameRequired": "Hesap adı girin",
+  "accType": "Tür",
+  "accTypeFixed": "Hesap türü sonradan değiştirilemez.",
+  "accOpeningBalance": "Açılış bakiyesi",
+  "accOpeningDebt": "Açılış borcu",
+  "accOpeningHelp": "Hesapta şu an olan para. Boş bırakırsanız 0 kabul edilir.",
+  "accOpeningDebtHelp": "Kartın şu an ödenmemiş borcu; dönem borcuna eklenir. Borç yoksa boş bırakın.",
+  "accOpeningEditHelp": "Burayı değiştirirseniz hesabın güncel bakiyesi de değişir.",
+  "accNegative": "Bakiye eksi",
+  "accNegativeHelp": "Hesap eksideyse açın, örneğin ek hesap kullanıyorsanız.",
+  "accAmountInvalid": "Geçerli bir tutar girin",
+  "accColor": "Renk",
+  "accIcon": "Simge",
+  "accColorBlue": "Mavi",
+  "accColorTeal": "Turkuaz",
+  "accColorAmber": "Turuncu",
+  "accColorPink": "Pembe",
+  "accColorViolet": "Mor",
+  "accColorGreen": "Yeşil",
+  "accColorSlate": "Gri",
+  "accIconWallet": "Cüzdan",
+  "accIconBank": "Banka",
+  "accIconCard": "Kart",
+  "accIconSavings": "Kumbara",
+  "accStatementSection": "Ekstre ayarları",
+  "accStatementDay": "Hesap kesim günü",
+  "accStatementDayHelp": "Ayın kaçında kesiliyor? O gün bulunmayan aylarda ayın son günü kullanılır.",
+  "accDayInvalid": "1 ile 31 arasında bir gün girin",
+  "accDueSection": "Son ödeme",
+  "accDueAfter": "Kesimden sonra",
+  "accDueFixed": "Ayın sabit günü",
+  "accDueOffset": "Kesimden kaç gün sonra",
+  "accDueOffsetHelp": "Yasaya göre en az 10 gündür. Bankanızın verdiği süreyi girin.",
+  "accDueOffsetInvalid": "1 ile 60 arasında bir sayı girin",
+  "accDueDay": "Son ödeme günü",
+  "accDueDayHelp": "Kesimden sonraki ilk bu gün, son ödeme tarihi olur.",
+  "accLimit": "Kart limiti (isteğe bağlı)",
+  "accCutoffInclusive": "Kesim günü harcaması o ekstreye girsin",
+  "accCutoffInclusiveHelp": "Kapalıysa bir sonraki ekstreye yazılır.",
+  "accCyclePreview": "Sıradaki kesim {closing}, son ödeme {due}",
+  "@accCyclePreview": {
+    "placeholders": {
+      "closing": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "accRecalcTitle": "Dönemler yeniden hesaplansın mı?",
+  "accRecalcMessage": "Ekstre ayarlarını değiştirdiniz. Bu karttaki mevcut harcamaların dönemleri ve taksit tarihleri yeni ayarlara göre yeniden hesaplanır.",
+  "accRecalcConfirm": "Yeniden hesapla",
+  "accArchiveTitle": "Hesap arşivlensin mi?",
+  "accArchiveMessage": "Listelerde ve toplamlarda görünmez, raporlarda korunur. Tekrarlayan işlemleri duraklatılır.",
+  "accHasTxTitle": "Bu hesap silinemez",
+  "accHasTxMessage": "Hesapta işlem var. Bunun yerine arşivleyebilirsiniz: listelerde ve toplamlarda görünmez, raporlarda korunur. Tekrarlayan işlemleri duraklatılır.",
+  "accArchived": "Hesap arşivlendi",
+  "accUnarchived": "Hesap arşivden çıkarıldı",
+  "accDelete": "Hesabı sil",
+  "accDeleteTitle": "Hesap silinsin mi?",
+  "accDeleteMessage": "Hesaba bağlı tekrarlayan işlemler de silinir. Bu işlem geri alınamaz.",
+  "accDeleted": "Hesap silindi",
+  "accSettingsMissing": "Hesap kesim günü girilmemiş",
+  "cardEdit": "Kartı düzenle",
+  "cardNoSettings": "Hesap kesim günü girilmemiş. Dönem borcunu ve son ödeme tarihini görmek için ekstre ayarlarını tamamlayın.",
+  "cardNoSettingsAction": "Ayarları tamamla",
+  "cardArchived": "Bu kart arşivde.",
+  "cardStatementDebt": "Dönem borcu",
+  "cardStatementPaid": "Son ekstre ödendi",
+  "cardStatementNone": "Ödenecek dönem borcu yok",
+  "cardOpenDebt": "Bu dönem, şu ana kadar",
+  "cardDueDate": "Son ödeme {date}",
+  "@cardDueDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardDaysLeft": "{count} gün kaldı",
+  "@cardDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardDueToday": "Bugün son gün",
+  "cardOverdue": "{count} gün gecikti",
+  "@cardOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardCycleDates": "Kesim {closing} · Son ödeme {due}",
+  "@cardCycleDates": {
+    "placeholders": {
+      "closing": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPay": "Borcu öde",
+  "cardTotalDebt": "Toplam borç",
+  "cardTotalDebtHelp": "Gelecek taksitler dâhil",
+  "cardLimit": "Kart limiti",
+  "cardLimitExceeded": "Limit aşıldı",
+  "cardThisPeriod": "Bu dönem",
+  "cardPeriodOf": "{month} ekstresi",
+  "@cardPeriodOf": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPreviousPeriod": "Önceki dönem",
+  "cardNextPeriod": "Sonraki dönem",
+  "cardPeriodEmpty": "Bu dönem harcama yok",
+  "cardUpcoming": "Gelecek dönemler",
+  "cardUpcomingPaid": "Ödendi",
+  "cardPlans": "Devam eden taksitler",
+  "cardPlanLeft": "{left}/{count} taksit kaldı",
+  "@cardPlanLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardFootnote": "Son ödeme tarihi hafta sonu ve resmî tatillerde kayabilir. Bankanızın ekstresi esastır.",
+  "cardPeriodCharges": "Harcama toplamı"
 }
