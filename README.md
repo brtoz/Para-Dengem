@@ -10,7 +10,8 @@ Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çal�
 - Kredi kartı ekstresi, son ödeme günü ve taksitlerin dönemlere dağıtılması
 - Aylık toplam ve kategori bütçeleri, %80 ve %100 uyarıları
 - Otomatik ya da onaylı tekrarlayan işlemler
-- Kategori dağılımı ve aylık karşılaştırma raporları
+- Pasta grafikli kategori dağılımı ve aylık karşılaştırma raporları
+- Ay sonunda kalan paraya göre bütçe ve birikim tavsiyeleri (telefonda hesaplanır, yatırım tavsiyesi değildir)
 - PIN ve parmak izi/yüz kilidi, parolayla şifreli yedek, CSV dışa aktarma
 - Günlük kayıt ve kart ödeme hatırlatmaları
 - Açık ve koyu tema, büyük yazı desteği

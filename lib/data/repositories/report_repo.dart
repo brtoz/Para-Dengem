@@ -72,6 +72,43 @@ GROUP BY m''',
     });
   }
 
+  /// [from]–[to] arasında birikim hesaplarına net aktarılan tutar.
+  Stream<int> watchSaved(LocalDate from, LocalDate to) => _db
+      .customSelect(
+        '''
+SELECT COALESCE(SUM(
+  CASE WHEN dst.type = 'savings' THEN t.amount ELSE 0 END -
+  CASE WHEN src.type = 'savings' THEN t.amount ELSE 0 END), 0) AS s
+FROM transactions t
+JOIN accounts src ON src.id = t.account_id
+JOIN accounts dst ON dst.id = t.to_account_id
+WHERE t.kind = 'transfer' AND t.deleted_at IS NULL AND t.status = 'posted'
+  AND t.occurred_on BETWEEN ?1 AND ?2''',
+        variables: [Variable.withString(from.iso), Variable.withString(to.iso)],
+        readsFrom: {_db.transactions, _db.accounts},
+      )
+      .watchSingle()
+      .map((r) => r.read<int>('s'));
+
+  /// [after]'dan sonra o ay nakit ve banka hesaplarına planlı gelir eksi gider.
+  Stream<int> watchPlanned(LocalDate after) => _db
+      .customSelect(
+        '''
+SELECT COALESCE(SUM(CASE t.kind WHEN 'income' THEN t.amount ELSE -t.amount END), 0) AS s
+FROM transactions t
+JOIN accounts a ON a.id = t.account_id
+WHERE t.kind <> 'transfer' AND t.deleted_at IS NULL AND t.status = 'planned'
+  AND a.type IN ('cash', 'bank') AND a.is_archived = 0 AND a.deleted_at IS NULL
+  AND t.occurred_on > ?1 AND t.occurred_on <= ?2''',
+        variables: [
+          Variable.withString(after.iso),
+          Variable.withString(after.yearMonth.lastDay.iso),
+        ],
+        readsFrom: {_db.transactions, _db.accounts},
+      )
+      .watchSingle()
+      .map((r) => r.read<int>('s'));
+
   Stream<bool> watchHasAny() => _db
       .customSelect(
           "SELECT EXISTS(SELECT 1 FROM transactions WHERE deleted_at IS NULL) AS x",

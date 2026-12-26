@@ -234,11 +234,11 @@ class _BarsPainter extends CustomPainter {
       old.t != t || old.months != months || old.surface != surface || old.scaler != scaler;
 }
 
-// --------------------------------------------------------------------- halka
+// --------------------------------------------------------------------- pasta
 
-/// Halkadaki bir dilim. [color] palet anahtarıdır; listedeki ikon da aynı rengi alır.
-class DonutSlice {
-  const DonutSlice({required this.color, required this.totals, this.isOther = false});
+/// Pastadaki bir dilim. [color] palet anahtarıdır; listedeki ikon da aynı rengi alır.
+class PieSlice {
+  const PieSlice({required this.color, required this.totals, this.isOther = false});
   final String color;
   final List<CategoryTotal> totals;
   final bool isOther;
@@ -249,7 +249,7 @@ class DonutSlice {
 /// En çok 6 kategori + "Diğer". Kategoriler kendi rengini korur; renk doluysa boştaki
 /// ilk renge geçilir, böylece aynı renkli iki kategori karışmaz. "Diğer" kategorisi ve
 /// sığmayanlar aynı gri dilimde toplanır.
-List<DonutSlice> donutSlices(List<CategoryTotal> totals) {
+List<PieSlice> pieSlices(List<CategoryTotal> totals) {
   bool isOther(CategoryTotal t) =>
       t.category.id == SeedIds.otherExpense || t.category.id == SeedIds.otherIncome;
   final named = totals.where((t) => !isOther(t)).take(6).toList();
@@ -264,22 +264,14 @@ List<DonutSlice> donutSlices(List<CategoryTotal> totals) {
     colors[t] ??= free.removeAt(0);
   }
   return [
-    for (final t in named) DonutSlice(color: colors[t]!, totals: [t]),
-    if (rest.isNotEmpty) DonutSlice(color: 'slate', totals: rest, isOther: true),
+    for (final t in named) PieSlice(color: colors[t]!, totals: [t]),
+    if (rest.isNotEmpty) PieSlice(color: 'slate', totals: rest, isOther: true),
   ];
 }
 
-class CategoryDonut extends StatelessWidget {
-  const CategoryDonut({
-    super.key,
-    required this.slices,
-    required this.title,
-    required this.semanticLabel,
-  });
-  final List<DonutSlice> slices;
-
-  /// Halkanın ortasındaki kısa ad ("Gider"); altında toplam yazar.
-  final String title;
+class CategoryPie extends StatelessWidget {
+  const CategoryPie({super.key, required this.slices, required this.semanticLabel});
+  final List<PieSlice> slices;
   final String semanticLabel;
 
   @override
@@ -290,15 +282,14 @@ class CategoryDonut extends StatelessWidget {
         child: Center(
           child: _Grow(
             builder: (t) => CustomPaint(
-              size: const Size.square(208),
-              painter: _DonutPainter(
+              size: const Size.square(240),
+              painter: _PiePainter(
                 slices: slices,
                 t: t,
                 colors: context.colors,
                 surface: context.scheme.surfaceContainerLow,
-                title: _text(title, context.text.bodySmall!, MediaQuery.textScalerOf(context)),
-                total: _text(Money.format(slices.fold(0, (s, e) => s + e.amount)),
-                    context.text.titleMedium!, MediaQuery.textScalerOf(context)),
+                label: context.text.labelLarge!,
+                scaler: MediaQuery.textScalerOf(context),
               ),
             ),
           ),
@@ -306,29 +297,30 @@ class CategoryDonut extends StatelessWidget {
       );
 }
 
-class _DonutPainter extends CustomPainter {
-  const _DonutPainter({
+/// Dilim üstündeki yazı: beyaz yeterince okunmuyorsa siyah (en az 4,5:1).
+Color onSlice(Color c) =>
+    1.05 / (c.computeLuminance() + .05) >= 4.5 ? Colors.white : Colors.black;
+
+class _PiePainter extends CustomPainter {
+  const _PiePainter({
     required this.slices,
     required this.t,
     required this.colors,
     required this.surface,
-    required this.title,
-    required this.total,
+    required this.label,
+    required this.scaler,
   });
-  final List<DonutSlice> slices;
+  final List<PieSlice> slices;
   final double t;
   final AppColors colors;
   final Color surface;
-  final TextPainter title;
-  final TextPainter total;
-
-  static const _ring = 32.0;
+  final TextStyle label;
+  final TextScaler scaler;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final outer = size.shortestSide / 2;
-    final middle = outer - _ring / 2;
+    final radius = size.shortestSide / 2;
     final sum = slices.fold(0, (s, e) => s + e.amount);
     Offset at(double angle, double r) => center + Offset(math.cos(angle), math.sin(angle)) * r;
 
@@ -336,28 +328,31 @@ class _DonutPainter extends CustomPainter {
     final edges = <double>[];
     for (final s in slices) {
       final sweep = 2 * math.pi * s.amount / sum * t;
-      canvas.drawArc(
-          Rect.fromCircle(center: center, radius: middle),
-          start,
-          sweep,
-          false,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = _ring
-            ..color = colors.named(s.color));
-      // Dilimi renkten bağımsız tanıtan ikon; dar dilimde listeye bırakılır.
-      if (sweep * middle > 25) {
-        final icon = AppIcons.of(s.isOther ? 'more' : s.totals.single.category.icon);
-        final glyph = _text(
-            String.fromCharCode(icon.codePoint),
-            TextStyle(
-                fontFamily: icon.fontFamily,
-                package: icon.fontPackage,
-                fontSize: 20,
-                color: surface),
-            TextScaler.noScaling);
-        glyph.paint(canvas,
-            at(start + sweep / 2, middle) - Offset(glyph.width / 2, glyph.height / 2));
+      final color = colors.named(s.color);
+      canvas.drawArc(Rect.fromCircle(center: center, radius: radius), start, sweep, true,
+          Paint()..color = color);
+
+      // Dilimi renkten bağımsız tanıtan ikon ve yüzde; sığmayan listeye bırakılır.
+      final icon = AppIcons.of(s.isOther ? 'more' : s.totals.single.category.icon);
+      final glyph = _text(
+          String.fromCharCode(icon.codePoint),
+          TextStyle(
+              fontFamily: icon.fontFamily,
+              package: icon.fontPackage,
+              fontSize: 20,
+              color: onSlice(color)),
+          TextScaler.noScaling);
+      final percent = _text(Money.percent(Money.perMille(s.amount, sum)),
+          label.copyWith(color: onSlice(color)), scaler);
+      final whole = slices.length == 1;
+      final middle = whole ? center : at(start + sweep / 2, radius * .68);
+      final both = Size(math.max(glyph.width, percent.width), glyph.height + percent.height);
+      if (whole || _fits(both, sweep, radius)) {
+        final top = middle.dy - both.height / 2;
+        glyph.paint(canvas, Offset(middle.dx - glyph.width / 2, top));
+        percent.paint(canvas, Offset(middle.dx - percent.width / 2, top + glyph.height));
+      } else if (_fits(glyph.size, sweep, radius)) {
+        glyph.paint(canvas, middle - Offset(glyph.width / 2, glyph.height / 2));
       }
       edges.add(start);
       start += sweep;
@@ -367,19 +362,19 @@ class _DonutPainter extends CustomPainter {
         ..color = surface
         ..strokeWidth = 2;
       for (final a in edges) {
-        canvas.drawLine(at(a, outer - _ring - 1), at(a, outer + 1), gap);
+        canvas.drawLine(center, at(a, radius + 1), gap);
       }
     }
+  }
 
-    // Büyük yazıda ortaya sığmazsa çizilmez; aynı toplam sayfanın başında vardır.
-    final height = title.height + total.height;
-    final room = 2 * (outer - _ring - Gap.xs);
-    if (math.sqrt(total.width * total.width + height * height) > room) return;
-    title.paint(canvas, center - Offset(title.width / 2, height / 2));
-    total.paint(canvas, center - Offset(total.width / 2, height / 2 - title.height));
+  /// [box]'ın çevrel çemberi, merkezi yarıçapın .68'inde olan dilime sığıyor mu?
+  static bool _fits(Size box, double sweep, double radius) {
+    final r = math.sqrt(box.width * box.width + box.height * box.height) / 2;
+    final side = sweep >= math.pi ? radius : radius * .68 * math.sin(sweep / 2);
+    return r <= side && r <= radius * .32;
   }
 
   @override
-  bool shouldRepaint(_DonutPainter old) =>
-      old.t != t || old.slices != slices || old.surface != surface || old.total.text != total.text;
+  bool shouldRepaint(_PiePainter old) =>
+      old.t != t || old.slices != slices || old.surface != surface || old.scaler != scaler;
 }

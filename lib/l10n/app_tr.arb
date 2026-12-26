@@ -1302,7 +1302,7 @@
   "moreAccounts": "Hesaplar",
   "moreAccountsInfo": "Nakit, banka ve kredi kartları",
   "moreReports": "Raporlar",
-  "moreReportsInfo": "Aylık dağılım ve karşılaştırma",
+  "moreReportsInfo": "Aylık pasta grafik, karşılaştırma ve tavsiyeler",
   "moreCategories": "Kategoriler",
   "moreCategoriesInfo": "Gelir ve gider kategorileri",
   "moreRecurring": "Tekrarlayanlar",
@@ -1408,5 +1408,143 @@
   "privTransferBody": "Uygulamadaki verileriniz bize ulaşmadığı için yurt içinde ya da yurt dışında kimseye aktarmayız. Yedek veya CSV dosyasını paylaşmak sizin seçiminizdir.",
   "privRightsTitle": "Haklarınız (KVKK m.11)",
   "privRightsBody": "Veri sorumlusuna başvurarak şunları isteyebilirsiniz:\n• Kişisel verinizin işlenip işlenmediğini öğrenmek\n• İşlenmişse buna ilişkin bilgi almak\n• İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek\n• Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek\n• Eksik veya yanlış işlenmişse düzeltilmesini istemek\n• KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini istemek\n• Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek\n• Yalnızca otomatik sistemlerle yapılan analizin aleyhinize bir sonuç doğurmasına itiraz etmek\n• Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini istemek\n\nBaşvurunuz en geç 30 gün içinde yanıtlanır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.",
-  "onbRestore": "Yedekten geri yükle"
+  "onbRestore": "Yedekten geri yükle",
+  "advTitle": "Kalan para ve tavsiyeler",
+  "advLeftFinal": "Ay sonunda elinizde kalan",
+  "advLeftNow": "Bu ay şu ana kadar kalan",
+  "advKept": "Gelirinize oranı {percent}",
+  "@advKept": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "advNone": "Bu ay için bir tavsiye yok.",
+  "advDisclaimer": "Tavsiyeler yalnızca kayıtlarınıza göre bu telefonda hesaplanır; yatırım tavsiyesi değildir.",
+  "advNoIncomeTitle": "Gelir kaydı yok",
+  "advNoIncomeBody": "Elinizde kalan paranın doğru hesaplanması için gelirinizi ekleyin.",
+  "advNoIncomeAction": "Gelir ekle",
+  "advDeficitTitle": "Gelirinizden {amount} fazla harcadınız",
+  "@advDeficitTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advDeficitBody": "Gelecek ay için bir bütçe belirlemek harcamalarınızı izlemenizi kolaylaştırır.",
+  "advDeficitCut": "{name} harcamanızı %10 azaltmak ayda yaklaşık {amount} kazandırır.",
+  "@advDeficitCut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advCardTitle": "Önce kart borcunuzu ödeyin: {name}",
+  "@advCardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "advCardBody": "Kesilmiş ekstrenizde {amount} borç var. Son ödeme günü {date}. Kalan parayı ayırmadan önce bunu düşünün.",
+  "@advCardBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "advCardAction": "Kartı aç",
+  "advPaceTitle": "Günde en çok {amount} harcayın",
+  "@advPaceTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advPaceBody": "Bugün dâhil {days} gün kaldı. Bu sınırda kalırsanız eldeki para ay sonuna yeter.",
+  "@advPaceBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "advSaveTitle": "{amount} birikime ayırabilirsiniz",
+  "@advSaveTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advSaveBody": "Bu, kart borçlarınız için gereken para ayrıldıktan sonra kalanın yaklaşık yarısıdır.",
+  "advSaveNoAccount": "Beklenmedik giderler için ayrı bir birikim hesabı açabilirsiniz.",
+  "advSaveGoal": "3 aylık giderinizi karşılayacak bir birikim iyi bir hedeftir.",
+  "advSaveCovers": "Birikiminiz {months} aylık giderinizi karşılıyor; 3 ay iyi bir hedeftir.",
+  "@advSaveCovers": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "advSaveEnough": "Birikiminiz 3 aylık giderinizi karşılıyor; bu parayı belirli bir hedef için de ayırabilirsiniz.",
+  "advSaveAction": "Birikime aktar",
+  "advSaveNewAccount": "Birikim hesabı ekle",
+  "advIncreaseTitle": "{name} harcamanız arttı",
+  "@advIncreaseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "advIncreaseBody": "Önceki aya göre {amount} fazla harcadınız. Gelecek ay bu kategoriye bir limit koyabilirsiniz.",
+  "@advIncreaseBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advBudgetTitle": "{name} bütçesi aşıldı",
+  "@advBudgetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "advBudgetTotalTitle": "Toplam bütçe aşıldı",
+  "advBudgetBody": "Limitinizi {amount} geçtiniz. Harcamalarınızı kısın ya da limiti gerçekçi bir tutara çekin.",
+  "@advBudgetBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advBudgetAction": "Bütçeyi aç",
+  "advDashTitle": "{month} analizi",
+  "@advDashTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "advDashAction": "Tümü",
+  "advDashActionSpoken": "Aylık analizin tümü"
 }

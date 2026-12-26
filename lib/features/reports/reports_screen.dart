@@ -12,6 +12,7 @@ import '../../core/date/local_date.dart';
 import '../../core/money/money.dart';
 import '../../data/db/tables.dart';
 import '../../data/repositories/models.dart';
+import 'advice_section.dart';
 import 'charts.dart';
 
 typedef _Range = ({YearMonth from, YearMonth to});
@@ -24,7 +25,10 @@ final _categoriesProvider = StreamProvider.autoDispose
         ref.watch(reportRepoProvider).watchCategories(a.range.from, a.range.to, a.kind));
 
 class ReportsScreen extends ConsumerWidget {
-  const ReportsScreen({super.key});
+  const ReportsScreen({super.key, this.month});
+
+  /// Açılışta seçili ay; boşsa içinde bulunulan ay.
+  final YearMonth? month;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +38,7 @@ class ReportsScreen extends ConsumerWidget {
       body: AsyncView(
         value: ref.watch(hasAnyTxProvider),
         builder: (context, any) => any
-            ? const _Report()
+            ? _Report(month)
             : EmptyState(
                 icon: Icons.bar_chart,
                 message: l.repNoData,
@@ -47,7 +51,8 @@ class ReportsScreen extends ConsumerWidget {
 }
 
 class _Report extends ConsumerStatefulWidget {
-  const _Report();
+  const _Report(this.month);
+  final YearMonth? month;
 
   @override
   ConsumerState<_Report> createState() => _ReportState();
@@ -57,7 +62,7 @@ class _ReportState extends ConsumerState<_Report> {
   bool _yearly = false;
 
   /// Yıl görünümünde yalnızca yılı kullanılır; aya dönünce seçili ay kaybolmaz.
-  late YearMonth _month = ref.read(todayProvider).yearMonth;
+  late YearMonth _month = widget.month ?? ref.read(todayProvider).yearMonth;
   AsyncValue<List<MonthTotals>>? _last;
 
   @override
@@ -110,6 +115,7 @@ class _ReportState extends ConsumerState<_Report> {
                   _Summary(income: income, expense: expense),
                   const SizedBox(height: Gap.sm),
                   _Categories(range: period),
+                  if (!_yearly) AdviceSection(_month),
                 ],
                 if (list.any(_hasData)) ...[
                   const SizedBox(height: Gap.sm),
@@ -384,13 +390,13 @@ class _Distribution extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final slices = donutSlices(totals);
+    final slices = pieSlices(totals);
     final colorOf = {
       for (final s in slices)
         for (final t in s.totals) t.category.id: s.color,
     };
     final sum = totals.fold(0, (s, t) => s + t.amount);
-    String share(DonutSlice s) => Money.percent(Money.perMille(s.amount, sum));
+    String share(PieSlice s) => Money.percent(Money.perMille(s.amount, sum));
     final items = [
       for (final s in slices)
         l.repShare(s.isOther ? l.repOther : s.totals.single.category.name,
@@ -401,9 +407,8 @@ class _Distribution extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CategoryDonut(
+        CategoryPie(
           slices: slices,
-          title: income ? l.commonIncome : l.commonExpense,
           semanticLabel: income ? l.repIncomeShares(items) : l.repExpenseShares(items),
         ),
         if (other != null) ...[
@@ -434,7 +439,7 @@ class _CategoryRow extends StatelessWidget {
   const _CategoryRow({required this.total, required this.color});
   final CategoryTotal total;
 
-  /// Halkadaki dilimin rengi.
+  /// Pastadaki dilimin rengi.
   final String color;
 
   @override

@@ -9,6 +9,7 @@ import '../../app/theme/tokens.dart';
 import '../../app/widgets/common.dart';
 import '../../app/widgets/tx_tile.dart';
 import '../../data/repositories/models.dart';
+import '../reports/advice_section.dart';
 import 'backup_nudge.dart';
 import 'dashboard_cards.dart';
 import 'pending_card.dart';
@@ -55,6 +56,7 @@ class DashboardScreen extends ConsumerWidget {
                     const SizedBox(height: Gap.md),
                     ?_section(budgets, (list) => BudgetCard(
                         list.where((b) => b.budget.categoryId == null).firstOrNull)),
+                    const AdviceCard(),
                     ?_section(pending, PendingCard.new),
                   ],
                   ?_section(cards, (list) => CardPayments(list)),

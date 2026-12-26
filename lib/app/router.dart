@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/date/local_date.dart';
 import '../data/db/tables.dart';
 import '../features/accounts/account_form_screen.dart';
 import '../features/accounts/accounts_screen.dart';
@@ -49,6 +50,7 @@ abstract final class Routes {
   static String recurringEdit(String id) => '/tekrarlayanlar/$id';
   static String accountEdit(String id) => '/hesaplar/$id/duzenle';
   static String card(String id) => '/kart/$id';
+  static String reportsOf(YearMonth m) => '$reports?ay=${m.iso}';
 
   static String accountNew({AccountType? type}) =>
       Uri(path: '/hesaplar/yeni', queryParameters: {'type': ?type?.name}.orNull).toString();
@@ -151,7 +153,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/kart/:id',
         builder: (_, s) => CardDetailScreen(accountId: s.pathParameters['id']!),
       ),
-      GoRoute(path: Routes.reports, builder: (_, _) => const ReportsScreen()),
+      GoRoute(
+        path: Routes.reports,
+        builder: (_, s) {
+          final month = s.uri.queryParameters['ay'];
+          return ReportsScreen(month: month == null ? null : YearMonth.parse(month));
+        },
+      ),
       GoRoute(path: Routes.categories, builder: (_, _) => const CategoriesScreen()),
       GoRoute(
         path: Routes.recurring,

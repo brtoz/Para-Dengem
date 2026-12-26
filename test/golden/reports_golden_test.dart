@@ -32,9 +32,9 @@ void main() {
 
   // Sayfanın tamamı tek görüntüde: grafiklerin altındaki listeler de denetlensin.
   for (final (variant, theme, scale, height, yearly) in const [
-    ('acik', AppThemeMode.light, 1.0, 1900.0, false),
-    ('koyu', AppThemeMode.dark, 1.0, 1900.0, false),
-    ('buyuk', AppThemeMode.light, 2.0, 3600.0, false),
+    ('acik', AppThemeMode.light, 1.0, 2500.0, false),
+    ('koyu', AppThemeMode.dark, 1.0, 2500.0, false),
+    ('buyuk', AppThemeMode.light, 2.0, 5200.0, false),
     ('yil', AppThemeMode.light, 1.0, 2300.0, true),
     ('yil_buyuk', AppThemeMode.light, 2.0, 4300.0, true),
   ]) {

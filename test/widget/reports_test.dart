@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:para_dengem/app/router.dart';
+import 'package:para_dengem/app/theme/tokens.dart';
+import 'package:para_dengem/core/date/local_date.dart';
 import 'package:para_dengem/data/db/database.dart';
 import 'package:para_dengem/data/repositories/models.dart';
 import 'package:para_dengem/features/reports/charts.dart';
+import 'package:para_dengem/features/reports/reports_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/pump.dart';
@@ -24,8 +27,8 @@ CategoryTotal _total(String id, String color, int amount) => CategoryTotal(
     );
 
 void main() {
-  test('halka: en çok 6 dilim + Diğer, renkler benzersiz', () {
-    final slices = donutSlices([
+  test('pasta: en çok 6 dilim + Diğer, renkler benzersiz', () {
+    final slices = pieSlices([
       for (var i = 0; i < 9; i++) _total('k$i', i.isEven ? 'pink' : 'slate', 900 - i),
       _total(otherExpense, 'slate', 10),
     ]);
@@ -37,7 +40,7 @@ void main() {
   });
 
   test('aynı renkli iki kategori ayrı renk alır; ikincinin kendi rengi korunur', () {
-    final s = donutSlices([_total('a', 'pink', 3), _total('b', 'pink', 2), _total('c', 'blue', 1)]);
+    final s = pieSlices([_total('a', 'pink', 3), _total('b', 'pink', 2), _total('c', 'blue', 1)]);
     expect(s.map((e) => e.color), ['pink', 'teal', 'blue']);
   });
 
@@ -63,7 +66,7 @@ void main() {
       await env.transfer(bank, cash, 700000, '2026-12-04');
     });
     await pumpApp(tester, env, location: Routes.reports, size: const Size(390, 3000));
-    expect(find.text('8.750,00\u00A0₺'), findsOneWidget);
+    expect(find.text('8.750,00\u00A0₺'), findsNWidgets(2));
     expect(find.text('%68,0'), findsOneWidget);
     expect(find.text('%32,0'), findsOneWidget);
     // Grafik ve altındaki liste aynı cümleyi okur.
@@ -81,6 +84,64 @@ void main() {
     expect(find.text('%100,0'), findsOneWidget);
     semantics.dispose();
   }, today: '2026-12-26');
+
+  testApp('kalan para ve tavsiyeler; "Birikime aktar" tutarı ve hesabı taşır', (tester, env) async {
+    final savings = (await tester.runAsync(() async {
+      final bank = await env.bank();
+      await env.income(bank, 1000000, '2026-04-01');
+      return env.accounts.create(
+          name: 'Kenar', type: AccountType.savings, openingBalance: 0,
+          color: 'green', icon: 'savings');
+    }))!;
+    await pumpApp(tester, env,
+        location: Routes.reportsOf(YearMonth(2026, 4)), size: const Size(390, 2400));
+    expect(find.text('Nisan 2026'), findsWidgets);
+    expect(find.text('Ay sonunda elinizde kalan'), findsOneWidget);
+    expect(find.text('Gelirinize oranı %100,0'), findsOneWidget);
+    expect(find.text('5.000,00\u00A0₺ birikime ayırabilirsiniz'), findsOneWidget);
+    expect(find.textContaining('yatırım tavsiyesi değildir'), findsOneWidget);
+    await tester.tap(find.text('Birikime aktar'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+    await settle(tester);
+    expect(await tester.runAsync(() => env.balance(savings)), 500000);
+
+    await tester.tap(find.text('Yıl'));
+    await settle(tester);
+    expect(find.text('Kalan para ve tavsiyeler'), findsNothing);
+  }, today: '2026-05-03');
+
+  testApp('Özet: ayın ilk günlerinde biten ayın tavsiyesi; dokununca o ay açılır',
+      (tester, env) async {
+    await tester.runAsync(() async => env.income(await env.bank(), 1000000, '2026-04-01'));
+    await pumpApp(tester, env);
+    expect(find.text('Nisan 2026 analizi'), findsOneWidget);
+    await tester.ensureVisible(find.textContaining('birikime ayırabilirsiniz'));
+    await tester.tap(find.textContaining('birikime ayırabilirsiniz'));
+    await settle(tester);
+    expect(find.byType(ReportsScreen), findsOneWidget);
+    expect(find.text('Nisan 2026'), findsWidgets);
+  }, today: '2026-05-03');
+
+  testApp('Özet: biten ayda gösterilecek tavsiye yoksa bu aya geçer', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank(opening: 100000);
+      await env.income(bank, 100000, '2026-04-01');
+      await env.expense(bank, 100000, '2026-04-02');
+      await env.expense(bank, 1000, '2026-05-01');
+    });
+    await pumpApp(tester, env);
+    expect(find.text('Mayıs 2026 analizi'), findsOneWidget);
+    expect(find.text('Gelir kaydı yok'), findsOneWidget);
+  }, today: '2026-05-03');
+
+  test('dilim yazısı en az 4,5:1 okunur', () {
+    for (final c in [...AppColors.light.palette.values, ...AppColors.dark.palette.values]) {
+      final on = onSlice(c).computeLuminance(), bg = c.computeLuminance();
+      final (hi, lo) = on > bg ? (on, bg) : (bg, on);
+      expect((hi + .05) / (lo + .05), greaterThanOrEqualTo(4.5));
+    }
+  });
 
   testApp('boş dönem sakin bir mesaj gösterir; yıl görünümü 12 ayı toplar', (tester, env) async {
     await tester.runAsync(() async {
@@ -116,7 +177,7 @@ void main() {
     await tester.runAsync(() async => env.expense(await env.bank(), 100000, '2026-05-02'));
     await pumpApp(tester, env, location: Routes.reports);
     final grow = tester.widgetList<TweenAnimationBuilder<double>>(find.descendant(
-        of: find.byType(CategoryDonut), matching: find.byType(TweenAnimationBuilder<double>)));
+        of: find.byType(CategoryPie), matching: find.byType(TweenAnimationBuilder<double>)));
     expect(grow.single.duration, Duration.zero);
   });
 
