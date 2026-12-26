@@ -49,7 +49,7 @@ class BackupService {
     final tmp = _temp();
     final path = tmp.path;
     try {
-      final key = await Isolate.run(() async {
+      final (key, createdAt) = await Isolate.run(() async {
         final opened = await SealedBox.open(data, password);
         if (opened.schemaVersion > AppDatabase.currentSchemaVersion) {
           throw const BackupException(BackupError.newerVersion);
@@ -58,9 +58,9 @@ class BackupService {
         final f = File(path)
           ..writeAsBytesSync(Uint8List.sublistView(opened.plain, 64), flush: true);
         rekeyFile(f, key, key); // Bütünlük denetimi.
-        return key;
+        return (key, opened.createdAt);
       });
-      return OpenedBackup._(tmp, key);
+      return OpenedBackup._(tmp, key, createdAt);
     } on BackupException {
       if (tmp.existsSync()) tmp.deleteSync();
       rethrow;
@@ -84,9 +84,12 @@ class BackupService {
 }
 
 class OpenedBackup {
-  OpenedBackup._(this._file, this._key);
+  OpenedBackup._(this._file, this._key, this.createdAt);
   final File _file;
   final String _key;
+
+  /// Yedeğin alındığı an.
+  final DateTime? createdAt;
 
   void discard() {
     if (_file.existsSync()) _file.deleteSync();

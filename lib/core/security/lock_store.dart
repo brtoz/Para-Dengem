@@ -75,7 +75,7 @@ class LockConfig {
 
 /// Art arda hatalı PIN denemeleri ve bunların getirdiği bekleme.
 class LockAttempts {
-  const LockAttempts(this.failed, this.last);
+  const LockAttempts(this.failed, this.last, [this.uptime]);
   static final none = LockAttempts(0, DateTime.fromMillisecondsSinceEpoch(0));
 
   /// Bu kadar hatalı denemeden sonra bekleme başlar.
@@ -84,6 +84,9 @@ class LockAttempts {
 
   final int failed;
   final DateTime last;
+
+  /// Son denemede telefonun açılışından beri geçen süre.
+  final Duration? uptime;
 
   Duration get wait => failed < limit
       ? Duration.zero
@@ -123,12 +126,20 @@ class LockStore {
     final raw = await _secrets.read(_attemptsKey);
     if (raw == null) return LockAttempts.none;
     final j = jsonDecode(raw) as Map<String, dynamic>;
+    final uptime = j['uptime'] as int?;
     return LockAttempts(
-        j['failed'] as int, DateTime.fromMillisecondsSinceEpoch(j['last'] as int));
+        j['failed'] as int,
+        DateTime.fromMillisecondsSinceEpoch(j['last'] as int),
+        uptime == null ? null : Duration(milliseconds: uptime));
   }
 
-  Future<void> writeAttempts(LockAttempts a) => _secrets.write(_attemptsKey,
-      jsonEncode({'failed': a.failed, 'last': a.last.millisecondsSinceEpoch}));
+  Future<void> writeAttempts(LockAttempts a) => _secrets.write(
+      _attemptsKey,
+      jsonEncode({
+        'failed': a.failed,
+        'last': a.last.millisecondsSinceEpoch,
+        'uptime': a.uptime?.inMilliseconds,
+      }));
 
   Future<void> clearAttempts() => _secrets.delete(_attemptsKey);
 

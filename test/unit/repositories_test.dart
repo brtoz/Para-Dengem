@@ -191,6 +191,22 @@ void main() {
     });
   });
 
+  test('taksitte yalnızca not değişince silinmiş taksit geri gelmez', () async {
+    final c = await env.card();
+    final id = await env.expense(c, 30000, '2026-05-02', installments: 3);
+    final other = (await allTx()).firstWhere((t) => t.id != id).id;
+    await env.transactions.delete(other);
+    TxDraft draft(int amount) => TxDraft(
+        kind: TxKind.expense, amount: amount, accountId: c, categoryId: otherExpense,
+        date: d('2026-05-02'), installments: 3, note: 'yeni not');
+    expect(await env.transactions.update(id, draft(30000)), id);
+    expect(await env.balance(c), -20000);
+    expect((await allTx()).map((t) => (t.note, t.categoryId)).toSet(),
+        {('yeni not', otherExpense)});
+    expect(await env.transactions.update(id, draft(60000)), isNot(id));
+    expect(await env.balance(c), -60000);
+  });
+
   group('tekrarlayan (US-05)', () {
     RuleDraft rent(String account, {RecurringMode mode = RecurringMode.auto, String start = '2026-01-31'}) =>
         RuleDraft(
@@ -259,6 +275,16 @@ void main() {
       await env.recurring.delete(id);
       expect((await allTx()).length, 1);
     });
+    test('bugüne taşınan kural bugünün işlemini oluşturur, ikincisini oluşturmaz', () async {
+      env.today = d('2026-05-15');
+      final a = await env.bank();
+      final id = await env.recurring.add(rent(a, start: '2026-05-20'));
+      expect(await allTx(), isEmpty);
+      await env.recurring.update(id, rent(a, start: '2026-05-15'));
+      expect(await allTx(), hasLength(1));
+      await env.recurring.update(id, rent(a, start: '2026-05-15'));
+      expect(await allTx(), hasLength(1));
+    });
     test('kart kuralı ekstre ayı alır; hesap arşivlenince durur', () async {
       final c = await env.card();
       await env.recurring.add(rent(c, start: '2026-05-11'));
@@ -301,6 +327,25 @@ void main() {
       await b.setLimit(month: ym('2026-07'), amount: 0);
       expect((await b.watch(ym('2026-07')).first).map((e) => e.limit), [50]);
       expect((await b.watch(ym('2026-06')).first).length, 2);
+    });
+    test('bütçe kaldırılınca ileri aya konmuş limit de kalkar', () async {
+      final b = env.budgets;
+      await b.setLimit(month: ym('2026-04'), amount: 100);
+      await b.setLimit(month: ym('2026-06'), amount: 200);
+      await b.setLimit(categoryId: grocery, month: ym('2026-06'), amount: 50);
+      await b.setLimit(month: ym('2026-05'), amount: 0);
+      expect((await b.watch(ym('2026-04')).first).single.budget.amount, 100);
+      expect((await b.watch(ym('2026-06')).first).single.budget.categoryId, grocery);
+    });
+    test('öneri: seyrek kategori de veri olan aylara bölünür', () async {
+      final a = await env.bank();
+      for (final day in ['2026-02-05', '2026-03-05', '2026-04-05']) {
+        await env.expense(a, 1000, day);
+      }
+      await env.transactions.add(TxDraft(
+          kind: TxKind.expense, amount: 900000, accountId: a, categoryId: otherExpense,
+          date: d('2026-03-10')));
+      expect(await env.budgets.suggestion(categoryId: otherExpense, month: ym('2026-05')), 300000);
     });
     test('öneri: son 3 ay ortalaması', () async {
       final a = await env.bank();

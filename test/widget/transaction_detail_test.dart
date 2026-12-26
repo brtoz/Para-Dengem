@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:para_dengem/app/router.dart';
 import 'package:para_dengem/core/date/recurrence.dart';
@@ -210,6 +211,33 @@ void main() {
     await settle(tester);
     expect(find.text('1/6 taksit'), findsOneWidget);
     expect(find.byType(TransactionDetailScreen), findsOneWidget);
+  });
+
+  testApp('formdan taksit planı değişince yeni detay açık kalır', (tester, env) async {
+    final id = (await tester.runAsync(() async {
+      final card = await env.card();
+      return env.expense(card, 300000, '2026-04-05', installments: 3);
+    }))!;
+    await pumpApp(tester, env, location: Routes.accounts);
+    final router = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+        .read(routerProvider);
+    router.push<void>(Routes.tx(id)).ignore();
+    await settle(tester);
+    await tester.tap(find.byTooltip('Düzenle'));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Tutar'), '6000');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+    // Geçiş sürerken kare kare: eski ekran arada yenisini kapatmamalı.
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump(const Duration(milliseconds: 17));
+    }
+    await settle(tester);
+    expect(find.byType(TransactionDetailScreen), findsOneWidget);
+    expect(tester.widget<TransactionDetailScreen>(find.byType(TransactionDetailScreen)).id,
+        isNot(id));
+    expect(tester.takeException(), isNull);
   });
 
   testApp('olmayan kayıt mesajla karşılanır ve geri dönülür', (tester, env) async {

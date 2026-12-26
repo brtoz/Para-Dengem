@@ -85,6 +85,8 @@ class RecurringRepo {
   Future<void> update(String id, RuleDraft d) => _db.transaction(() async {
         final old = await _get(id);
         await _check(d, keepAccounts: {old.accountId, ?old.toAccountId});
+        final yesterday = _today().addDays(-1);
+        final last = old.lastGeneratedOn;
         final next = RecurringRulesCompanion(
           templateKind: Value(d.template.kind),
           amount: Value(d.template.amount),
@@ -98,7 +100,9 @@ class RecurringRepo {
           startOn: Value(d.template.date),
           endOn: Value(d.endOn),
           mode: Value(d.mode),
-          lastGeneratedOn: Value(old.lastGeneratedOn ?? _today().addDays(-1)),
+          // Bugün işlenmiş sayılmaz: kural bugüne taşınmış olabilir. Bugünün işlemi
+          // zaten varsa benzersiz dizin ikincisini engeller.
+          lastGeneratedOn: Value(last == null || last > yesterday ? yesterday : last),
           updatedAt: Value(nowUtc()),
           version: Value(old.version + 1),
         );

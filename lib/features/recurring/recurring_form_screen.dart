@@ -375,7 +375,15 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
     final r = _recurrence;
     final lines = <String>[];
     if (_rule != null) {
-      final next = r.nextAfter(_rule.lastGeneratedOn ?? today.addDays(-1));
+      final yesterday = today.addDays(-1);
+      var last = _rule.lastGeneratedOn ?? yesterday;
+      final rescheduled = _start != _rule.startOn ||
+          r.frequency != _rule.frequency ||
+          r.interval != _rule.interval ||
+          r.byMonthDay != _rule.byMonthDay;
+      // Takvim değişince depo bugünü yeniden değerlendirir.
+      if (rescheduled && last > yesterday) last = yesterday;
+      final next = r.nextAfter(last);
       lines.add(_rule.isPaused
           ? l.recPausedInfo
           : next == null

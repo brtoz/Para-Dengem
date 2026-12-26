@@ -67,7 +67,7 @@ abstract final class SealedBox {
         .takeBytes();
   }
 
-  static Future<({Uint8List plain, int schemaVersion})> open(
+  static Future<({Uint8List plain, int schemaVersion, DateTime? createdAt})> open(
       Uint8List data, String password) async {
     if (data.length < magic.length + 4) throw const BackupException(BackupError.notABackup);
     for (var i = 0; i < magic.length; i++) {
@@ -97,7 +97,11 @@ abstract final class SealedBox {
         secretKey: await _derive(password, base64.decode(h['salt'] as String), cost),
         aad: header,
       );
-      return (plain: Uint8List.fromList(plain), schemaVersion: h['schema_version'] as int);
+      return (
+        plain: Uint8List.fromList(plain),
+        schemaVersion: h['schema_version'] as int,
+        createdAt: DateTime.tryParse(h['created_at'] as String? ?? ''),
+      );
     } on SecretBoxAuthenticationError {
       throw const BackupException(BackupError.wrongPasswordOrCorrupt);
     } on FormatException {

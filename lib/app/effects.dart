@@ -122,7 +122,20 @@ class _AppEffectsState extends ConsumerState<AppEffects> {
       NotificationChannel.card => Routes.card(target.cardId!),
       NotificationChannel.budget => null,
     };
-    if (route == null) return router.go(Routes.budgets);
+    if (route == null) {
+      // Sekmeye geçmek bütün yığını kapatır; yarım kalmış form ya da açık iletişim
+      // kutusu varsa yerinde kal.
+      Route<dynamic>? top;
+      router.routerDelegate.navigatorKey.currentState?.popUntil((r) {
+        top = r;
+        return true;
+      });
+      if (top != null &&
+          (top!.settings is! Page || top!.popDisposition == RoutePopDisposition.doNotPop)) {
+        return;
+      }
+      return router.go(Routes.budgets);
+    }
     // Açık duran formun üstüne ikincisi binmesin.
     final stack = router.routerDelegate.currentConfiguration.matches;
     if (stack.isNotEmpty && stack.last.matchedLocation == route) return;

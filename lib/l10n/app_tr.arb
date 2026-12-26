@@ -143,7 +143,7 @@
     }
   },
   "txFormCardSettings": "Kart ayarlarını aç",
-  "txFormPlanNotice": "Bu bir taksitli alışveriş. Değişiklik planın tamamına uygulanır ve taksitler yeniden oluşturulur.",
+  "txFormPlanNotice": "Bu bir taksitli alışveriş. Değişiklik planın tamamına uygulanır. Tutar, tarih, hesap veya taksit sayısı değişirse tüm taksitler yeniden oluşturulur.",
   "txFormPendingNotice": "Bu işlem onay bekliyor. Kaydettiğinizde onaylanır.",
   "txFormRepeat": "Tekrarla",
   "txFormRepeatHint": "Kira, maaş, abonelik gibi düzenli işlemler için",

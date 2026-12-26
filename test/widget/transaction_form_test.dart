@@ -235,6 +235,39 @@ void main() {
     expect((tx.accountId, tx.toAccountId, tx.amount), (bank, card, 100000));
   });
 
+  testApp('US-09: son kullanılan hesap başka bir kartsa kaynak yine banka olur', (t, env) async {
+    final (bank, card) = (await t.runAsync(() async {
+      final b = await env.bank(opening: 500000);
+      final c = await env.card();
+      final other = await env.card(name: 'İkinci kart');
+      await env.expense(c, 100000, '2026-05-02');
+      await env.expense(other, 1000, '2026-05-03');
+      return (b, c);
+    }))!;
+    await pumpApp(t, env,
+        location: Routes.txNew(kind: TxKind.transfer, toAccountId: card, amount: 100000));
+    await tap(t, _save);
+    final tx = (await rows(t, env)).singleWhere((x) => x.kind == TxKind.transfer);
+    expect((tx.accountId, tx.toAccountId), (bank, card));
+  });
+
+  testApp('taksit seçip bankada tekrarı açınca karta dönüş formu kilitlemez', (t, env) async {
+    await t.runAsync(() async {
+      await env.bank(name: 'Banka');
+      await env.card(name: 'Kart');
+    });
+    await pumpApp(t, env, location: Routes.txNew());
+    await t.enterText(_amount, '300');
+    await choose(t, 'Hesap', 'Kart');
+    await choose(t, 'Taksit', '3 taksit');
+    await choose(t, 'Hesap', 'Banka');
+    await tap(t, find.byType(Switch));
+    await choose(t, 'Hesap', 'Kart');
+    expect(t.widget<Switch>(find.byType(Switch)).onChanged, isNotNull);
+    await tap(t, _save);
+    expect(find.byType(TransactionFormScreen), findsNothing);
+  });
+
   testApp('"Kaydet ve yeni" tür/hesap/tarihi korur, tutar ve notu temizler', (t, env) async {
     await t.runAsync(() => env.bank());
     await pumpApp(t, env, location: Routes.txNew());

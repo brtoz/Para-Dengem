@@ -154,9 +154,35 @@ ORDER BY (SELECT MAX(t.created_at) FROM transactions t
         if (d.installments > 1 && old.recurringRuleId != null) {
           throw const DomainException(DomainError.installmentWithRecurring);
         }
+        if (await _updatePlanDetails(old, d)) return id;
         await delete(id, wholePlan: true);
         return _insert(d, acc);
       });
+
+  /// Taksit planında yalnızca kategori ya da not değiştiyse taksitlere dokunmaz.
+  /// Plan yeniden kurulsaydı tek tek silinmiş taksitler geri gelir, borç artardı.
+  Future<bool> _updatePlanDetails(Tx old, TxDraft d) async {
+    final planId = old.installmentPlanId;
+    if (planId == null) return false;
+    final plan = await (_db.select(_db.installmentPlans)..where((p) => p.id.equals(planId)))
+        .getSingle();
+    if (d.kind != TxKind.expense ||
+        d.amount != plan.totalAmount ||
+        d.installments != plan.count ||
+        d.date != plan.purchaseDate ||
+        d.accountId != plan.accountId) {
+      return false;
+    }
+    final now = Value(nowUtc());
+    final category = d.categoryId == null ? const Value<String>.absent() : Value(d.categoryId!);
+    final note = Value(d.note.trim());
+    await (_db.update(_db.installmentPlans)..where((p) => p.id.equals(planId)))
+        .write(InstallmentPlansCompanion(categoryId: category, note: note, updatedAt: now));
+    await (_db.update(_db.transactions)
+          ..where((t) => t.installmentPlanId.equals(planId) & t.deletedAt.isNull()))
+        .write(TransactionsCompanion(categoryId: category, note: note, updatedAt: now));
+    return true;
+  }
 
   /// Yumuşak silme. Geri almak için dönen listeyi [restore]'a verin.
   Future<List<String>> delete(String id, {bool wholePlan = false}) =>

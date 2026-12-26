@@ -15,8 +15,10 @@ import 'budget_sheet.dart';
 /// Son satırın "+" düğmesinin altında kalmaması için alt boşluk.
 const _body = EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, 96);
 
-final _averageProvider = FutureProvider.autoDispose.family<int?, YearMonth>(
-    (ref, m) => ref.watch(budgetRepoProvider).suggestion(month: m));
+final _averageProvider = FutureProvider.autoDispose.family<int?, YearMonth>((ref, m) {
+  ref.watch(budgetsProvider(m)); // İşlemler değişince yeniden hesaplansın.
+  return ref.watch(budgetRepoProvider).suggestion(month: m);
+});
 
 class BudgetsScreen extends ConsumerStatefulWidget {
   const BudgetsScreen({super.key});

@@ -35,6 +35,15 @@ void main() {
         return (data, hash);
       });
 
+  /// Geri yükleme yalnızca yedek tarihini değiştirir; gerisi birebir aynı olmalı.
+  Future<String> restoredHash(LockEnv env) async {
+    await env.waitUntil(() => env.container!.read(settingsProvider).value?.lastBackupAt != null);
+    return env.real(() async {
+      await env.db.customStatement("DELETE FROM settings WHERE key = 'last_backup_at'");
+      return contentHash(env.db);
+    });
+  }
+
   Future<List<String>> accounts(LockEnv env) => env.real(() async =>
       [for (final a in await env.db.select(env.db.accounts).get()) a.name]);
 
@@ -115,7 +124,7 @@ void main() {
     await env.tap(find.widgetWithText(FilledButton, 'Geri yükle'));
     await env.waitFor(find.text('Yedek geri yüklendi.'));
     expect(find.byType(NavigationBar), findsOneWidget);
-    expect(await env.real(() => contentHash(env.db)), hash);
+    expect(await restoredHash(env), hash);
     expectNoTempFiles(env);
   });
 
@@ -210,7 +219,7 @@ void main() {
       await env.tap(find.widgetWithText(FilledButton, 'Geri yükle'));
       await env.waitFor(find.text('Yedek geri yüklendi.'));
       expect(find.byType(NavigationBar), findsOneWidget);
-      expect(await env.real(() => contentHash(env.db)), hash);
+      expect(await restoredHash(env), hash);
     });
 
     lockTest('tekrar dene: sorun sürerse söyler, düzelirse açılır', (env) async {

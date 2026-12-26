@@ -257,6 +257,17 @@ void main() {
     expect(find.byType(BudgetsScreen), findsOneWidget);
   });
 
+  testApp('bütçe bildirimi yarım kalmış formu kapatmaz', (tester, env) async {
+    await tester.runAsync(env.bank);
+    await open(tester, env, Routes.txNew());
+    await tester.enterText(find.widgetWithText(TextField, 'Tutar'), '55');
+    await tester.pump();
+    fake.onOpen!(const NotificationTarget(NotificationChannel.budget));
+    await settle(tester);
+    expect(find.byType(TransactionFormScreen), findsOneWidget);
+    expect(find.text('55'), findsOneWidget);
+  });
+
   testApp('karşılama bitmeden bildirim ekran açmaz', (tester, env) async {
     fake.launch = const NotificationTarget(NotificationChannel.daily);
     await open(tester, env, Routes.dashboard, onboarded: false);

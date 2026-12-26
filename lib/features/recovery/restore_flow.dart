@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/widgets/common.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../data/backup/backup_service.dart';
 import '../../data/backup/sealed_box.dart';
 import 'file_gateway.dart';
@@ -67,6 +68,21 @@ Future<void> restoreFromBackup(BuildContext context) async {
   if (container.read(databaseProvider).hasError) return;
   container.read(routerProvider).go(Routes.dashboard);
   say(l.backupRestored);
+  await _afterRestore(container, opened.createdAt);
+}
+
+/// Geri yükleme bitti; buradaki bir aksaklık onu başarısız göstermemeli.
+Future<void> _afterRestore(ProviderContainer container, DateTime? createdAt) async {
+  try {
+    final settings = container.read(settingsRepoProvider);
+    // Yedeğin içindeki tarih bir önceki yedeğe aittir.
+    if (createdAt != null) await settings.setLastBackupAt(createdAt);
+    // Yeni telefonda bildirim izni henüz istenmemiştir; hatırlatmalar sessizce kaybolurdu.
+    final notifications = container.read(notificationServiceProvider);
+    if ((await settings.get()).anyNotification && !await notifications.isAllowed()) {
+      await notifications.requestPermission();
+    }
+  } catch (_) {}
 }
 
 bool _looksLikeBackup(Uint8List data) {

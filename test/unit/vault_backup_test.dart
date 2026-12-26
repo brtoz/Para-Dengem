@@ -111,6 +111,33 @@ void main() {
       env.db = await env.vault.open();
       expect(await contentHash(env.db), hash);
     });
+    test('eski veritabanından kalan günlük geri yüklemeyi bozmaz', () async {
+      await fill();
+      final data = await service.create(env.db, 'parola123');
+      final hash = await contentHash(env.db);
+      final opened = await service.verify(data, 'parola123');
+      expect(opened.createdAt!.difference(DateTime.now()).inMinutes, 0);
+      // Yazma sürerken öldürülen uygulamanın gerçek (sıcak) günlüğü.
+      final path = env.vault.file.path;
+      await env.db.customStatement('PRAGMA cache_size = 1');
+      late List<int> hot, half;
+      await env.db.customStatement('BEGIN');
+      await env.db.customStatement(
+          "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 3000) "
+          "INSERT INTO settings (key, value) SELECT 'k' || i, hex(randomblob(200)) FROM n");
+      hot = File('$path-journal').readAsBytesSync();
+      half = File(path).readAsBytesSync();
+      await env.db.customStatement('ROLLBACK');
+      await env.db.close();
+      File(path).writeAsBytesSync(half);
+      File('$path-journal').writeAsBytesSync(hot);
+      await env.vault.secrets.delete('db_key');
+
+      await service.apply(opened);
+      env.db = await env.vault.open();
+      expect(await contentHash(env.db), hash);
+      expect(env.dir.listSync().length, 1);
+    });
     test('destroy sonrası boş başlar', () async {
       await fill();
       await env.db.close();

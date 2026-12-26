@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:para_dengem/app/providers.dart';
 import 'package:para_dengem/core/security/biometrics.dart';
+import 'package:para_dengem/core/security/boot_clock.dart';
 import 'package:para_dengem/core/security/lock_store.dart';
 import 'package:para_dengem/core/security/secret_store.dart';
 import 'package:para_dengem/features/lock/lock_controller.dart';
@@ -115,12 +116,33 @@ void main() {
     clock.advance(const Duration(seconds: 10));
     clock.wall = clock.wall.subtract(const Duration(days: 365));
     await start();
+    expect(lock().waitRemaining(), const Duration(seconds: 20));
+    // Telefon yeniden başlatıldı: yalnızca duvar saati kalır, bekleme baştan başlar.
+    clock.up = Duration.zero;
+    await start();
     expect(lock().waitRemaining(), const Duration(seconds: 30));
     clock.advance(const Duration(seconds: 12));
     await start();
     expect(lock().waitRemaining(), const Duration(seconds: 18));
     clock.advance(const Duration(seconds: 18));
     expect(await lock().unlock('1234'), isTrue);
+  });
+
+  test('saat ileri alınınca bekleme atlanmaz', () async {
+    await start();
+    await lock().setPin('1234');
+    await wrong(5);
+    clock.wall = clock.wall.add(const Duration(days: 1));
+    expect(lock().waitRemaining(), const Duration(seconds: 30));
+    await start();
+    expect(await lock().unlock('1234'), isFalse);
+  });
+
+  test('açılış saati ilerler', () async {
+    final a = timeSinceBoot();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(a, greaterThan(Duration.zero));
+    expect(timeSinceBoot() - a, greaterThanOrEqualTo(const Duration(milliseconds: 20)));
   });
 
   test('deneme, sonuç belli olmadan önce kaydedilir', () async {

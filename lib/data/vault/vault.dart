@@ -46,7 +46,10 @@ class Vault {
 
   Future<AppDatabase> open() async {
     // Geri yükleme iki yeniden adlandırma arasında kesildiyse eskiye dön.
-    if (!file.existsSync() && _old.existsSync()) _old.renameSync(file.path);
+    if (!file.existsSync() && _old.existsSync()) {
+      _moveSideFiles(_old, file);
+      _old.renameSync(file.path);
+    }
 
     var key = await secrets.read(_keyName);
     if (key == null) {
@@ -61,7 +64,7 @@ class Vault {
       await db.close();
       throw VaultException(VaultError.cannotOpen, e);
     }
-    if (_old.existsSync()) _old.deleteSync();
+    _deleteWithSideFiles(_old);
     // Uygulama yedekleme sırasında kapatıldıysa kalan (şifreli) geçici dosyalar.
     for (final f in directory.listSync().whereType<File>()) {
       if (RegExp(r'^yedek-.*\.tmp').hasMatch(p.basename(f.path))) f.deleteSync();
@@ -90,17 +93,34 @@ class Vault {
       await probe.close();
     }
 
-    if (_old.existsSync()) _old.deleteSync();
+    _deleteWithSideFiles(_old);
     if (file.existsSync()) file.renameSync(_old.path);
+    // Yarım kalmış yazmanın günlüğü yeni dosyanın yanında kalırsa SQLite onu yeni
+    // veriye uygular ve dosya açılmaz. Eskisiyle birlikte taşınır.
+    _moveSideFiles(file, _old);
     candidate.renameSync(file.path);
   }
 
   /// "Tüm verileri sil": dosya ve anahtar kalıcı olarak gider.
   Future<void> destroy() async {
-    for (final f in [file, _old, File('${file.path}-journal'), File('${file.path}-wal'), File('${file.path}-shm')]) {
-      if (f.existsSync()) f.deleteSync();
-    }
+    _deleteWithSideFiles(file);
+    _deleteWithSideFiles(_old);
     await secrets.delete(_keyName);
+  }
+
+  static const _sideSuffixes = ['-journal', '-wal', '-shm'];
+
+  static void _moveSideFiles(File from, File to) {
+    for (final s in _sideSuffixes) {
+      final f = File('${from.path}$s');
+      if (f.existsSync()) f.renameSync('${to.path}$s');
+    }
+  }
+
+  static void _deleteWithSideFiles(File f) {
+    for (final x in [f, for (final s in _sideSuffixes) File('${f.path}$s')]) {
+      if (x.existsSync()) x.deleteSync();
+    }
   }
 }
 

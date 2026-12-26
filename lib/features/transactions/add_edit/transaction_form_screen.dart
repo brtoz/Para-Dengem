@@ -97,7 +97,12 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     for (final k in CategoryKind.values) {
       _category[k] = await repo.lastUsedCategoryId(k);
     }
-    final lastAccount = await repo.lastUsedAccountId();
+    var lastAccount = await repo.lastUsedAccountId();
+    if (!_editing && widget.toAccountId != null && lastAccount != null) {
+      // Kart borcu başka bir kartla ödenmez; kaynak olarak banka ya da nakit önerilir.
+      final last = await ref.read(accountRepoProvider).balanceOf(lastAccount);
+      if (last?.isCard ?? true) lastAccount = null;
+    }
 
     final sourceId = widget.editId ?? widget.copyOf;
     final source = sourceId == null ? null : await repo.watchById(sourceId).first;
@@ -307,7 +312,11 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               start: _date,
               today: today,
               blockedText: m.installments > 1 ? l.errInstallmentWithRecurring : null,
-              onChanged: (v) => setState(() => _repeat = v),
+              onChanged: (v) => setState(() {
+                _repeat = v;
+                // Karta dönülürse gizli kalmış taksit sayısı iki seçimi de kilitlerdi.
+                if (v != null) _installments = 1;
+              }),
             ),
             if (isLargeText(context)) ...[
               gap,

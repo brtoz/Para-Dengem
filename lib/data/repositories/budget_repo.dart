@@ -61,6 +61,15 @@ ORDER BY b.category_id IS NOT NULL, c.sort_order, c.id''',
   Future<void> setLimit({String? categoryId, required YearMonth month, required int amount}) =>
       _db.transaction(() async {
         final now = nowUtc();
+        if (amount == 0) {
+          // "Bu ay ve sonrası için kalkar": ileri aylara konmuş limitler de gider.
+          await (_db.update(_db.budgets)
+                ..where((b) =>
+                    b.deletedAt.isNull() &
+                    b.startMonth.isBiggerThanValue(month.iso) &
+                    (categoryId == null ? b.categoryId.isNull() : b.categoryId.equals(categoryId))))
+              .write(BudgetsCompanion(deletedAt: Value(now), updatedAt: Value(now)));
+        }
         final existing = await (_db.select(_db.budgets)
               ..where((b) =>
                   b.deletedAt.isNull() &
@@ -91,17 +100,19 @@ ORDER BY b.category_id IS NOT NULL, c.sort_order, c.id''',
   /// Önceki 3 ayın ortalama gideri; tam liraya yuvarlanır. Veri yoksa `null`.
   Future<int?> suggestion({String? categoryId, required YearMonth month}) async {
     final row = await _db.customSelect('''
-SELECT SUM(amount) AS s, COUNT(DISTINCT substr(occurred_on, 1, 7)) AS n FROM transactions
+SELECT SUM(CASE WHEN ?3 IS NULL OR category_id = ?3 THEN amount END) AS s,
+   COUNT(DISTINCT substr(occurred_on, 1, 7)) AS n FROM transactions
 WHERE deleted_at IS NULL AND status <> 'pending' AND kind = 'expense'
-  AND occurred_on BETWEEN ?1 AND ?2 AND (?3 IS NULL OR category_id = ?3)''',
+  AND occurred_on BETWEEN ?1 AND ?2''',
         variables: [
           Variable.withString(month.addMonths(-3).firstDay.iso),
           Variable.withString(month.addMonths(-1).lastDay.iso),
           Variable<String>(categoryId),
         ]).getSingle();
     final n = row.read<int>('n');
-    if (n == 0) return null;
-    return (row.read<int>('s') ~/ n + 50) ~/ 100 * 100;
+    final s = row.read<int?>('s');
+    if (n == 0 || s == null) return null;
+    return (s ~/ n + 50) ~/ 100 * 100;
   }
 
   /// İçinde bulunulan ayda %80/%100 eşiğini **yeni** aşan bütçeler. Dönenler

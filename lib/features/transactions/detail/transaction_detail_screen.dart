@@ -37,15 +37,11 @@ class _TransactionDetailScreenState extends ConsumerState<TransactionDetailScree
   void _leave() => context.canPop() ? context.pop() : context.go(Routes.transactions);
 
   Future<void> _edit() => _run(() async {
-        final repo = ref.read(transactionRepoProvider);
+        // Kimlik değişirse (taksit planı yeniden kurulunca) form bu ekranı yenisiyle
+        // kendisi değiştirir; burada ekran kapatmak yeni detayı kapatırdı.
         final result = await context.push<Object?>(Routes.txEdit(widget.id));
-        // Taksitli kayıt düzenlenince plan yeniden oluşur ve bu kimlik silinir.
-        final exists = await repo.watchById(widget.id).first != null;
-        if (!mounted || exists) return;
-        if (result is String && result != widget.id) {
+        if (mounted && result is String && result != widget.id) {
           context.pushReplacement(Routes.tx(result));
-        } else {
-          _leave();
         }
       });
 
@@ -129,7 +125,8 @@ class _TransactionDetailScreenState extends ConsumerState<TransactionDetailScree
   Widget build(BuildContext context) {
     final l = context.l10n;
     final value = ref.watch(txProvider(widget.id));
-    final view = value.value ?? (_busy ? _last : null);
+    final view = value.value ??
+        (_busy || !(ModalRoute.isCurrentOf(context) ?? true) ? _last : null);
     _last = view ?? _last;
 
     return Scaffold(
