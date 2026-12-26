@@ -1,6 +1,6 @@
 # Para Dengem
 
-Türkiye'deki kredi kartı ekstresi ve taksit düzenine göre çalışan, Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
+Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
 > **Durum: geliştirme aşamasında.** İş kuralları, şifreli veritabanı ve yedekleme hazır ve testli. Ekranlar geliştiriliyor; şu an uygulamada yer tutucu olarak görünürler.
 
