@@ -16,6 +16,25 @@ Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çal�
 - Günlük kayıt ve kart ödeme hatırlatmaları
 - Açık ve koyu tema, büyük yazı desteği
 
+## Ekran görüntüleri
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/ekran/ozet.png" width="200" alt="Özet ekranı"><br>Özet</td>
+    <td align="center"><img src="docs/ekran/rapor.png" width="200" alt="Pasta grafik ekranı"><br>Pasta grafik</td>
+    <td align="center"><img src="docs/ekran/tavsiyeler.png" width="200" alt="Tavsiyeler ekranı"><br>Tavsiyeler</td>
+    <td align="center"><img src="docs/ekran/butce.png" width="200" alt="Bütçe ekranı"><br>Bütçe</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/ekran/kart.png" width="200" alt="Kredi kartı ekranı"><br>Kredi kartı</td>
+    <td align="center"><img src="docs/ekran/islem.png" width="200" alt="İşlem ekleme ekranı"><br>İşlem ekleme</td>
+    <td align="center"><img src="docs/ekran/hesaplar.png" width="200" alt="Hesaplar ekranı"><br>Hesaplar</td>
+    <td align="center"><img src="docs/ekran/ozet_koyu.png" width="200" alt="Koyu tema ekranı"><br>Koyu tema</td>
+  </tr>
+</table>
+
+Görüntülerdeki kayıtlar örnektir.
+
 ## Geliştirme
 
 Gerekenler: Flutter 3.50.4 veya üstü, Android SDK (platform 37; hedef sürüm API 36), JDK 17+.
