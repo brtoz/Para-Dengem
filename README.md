@@ -2,7 +2,7 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
-> **Durum: ilk sürüm (MVP) geliştirme aşamasında.** Ekranların tümü çalışır ve testlidir; temel akış Android 14 emülatöründe denendi. Henüz gerçek telefonda denenmedi ve Google Play'de yayımlanmadı.
+> **Durum: 0.2.1, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
 
 ## Özellikler
 
@@ -10,8 +10,8 @@ Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çal�
 - Kredi kartı ekstresi, son ödeme günü ve taksitlerin dönemlere dağıtılması
 - Aylık toplam ve kategori bütçeleri, %80 ve %100 uyarıları
 - Otomatik ya da onaylı tekrarlayan işlemler
-- Pasta grafikli kategori dağılımı ve aylık karşılaştırma raporları
-- Ay sonunda kalan paraya göre bütçe ve birikim tavsiyeleri (telefonda hesaplanır, yatırım tavsiyesi değildir)
+- Aylık ve yıllık raporlar: pasta grafikli kategori dağılımı, aylara göre gelir-gider karşılaştırması
+- Kalan paraya göre tavsiyeler: ayrılabilecek birikim, günlük harcama sınırı, ödenecek kart borcu, artan kategoriler ve aşılan bütün bütçeler (telefonda hesaplanır, yatırım tavsiyesi değildir)
 - PIN ve parmak izi/yüz kilidi, parolayla şifreli yedek, CSV dışa aktarma
 - Günlük kayıt ve kart ödeme hatırlatmaları
 - Açık ve koyu tema, büyük yazı desteği
@@ -36,6 +36,12 @@ flutter test
 flutter run
 ```
 
+Telefona kurulacak APK'lar `build/app/outputs/flutter-apk/` klasörüne çıkar:
+
+```bash
+flutter build apk --release --split-per-abi
+```
+
 `lib/data/db/tables.dart` değişirse Drift kodunu yeniden üretin:
 
 ```bash
@@ -51,7 +57,8 @@ dart run build_runner build
 | `lib/data/repositories/` | İş kuralları: hesap, işlem, taksit, tekrarlayan, bütçe, rapor |
 | `lib/data/vault/`, `lib/data/backup/` | Cihaz anahtarı, şifreli `.yedek` dosyası, CSV |
 | `lib/app/` | Tema, yönlendirme, ortak bileşenler |
-| `lib/features/` | Ekranlar |
+| `lib/features/` | Ekranlar; tavsiye kuralları `reports/month_advice.dart` içinde |
+| `lib/l10n/` | Arayüz metinleri (Türkçe) |
 | `test/` | Birim, widget ve ekran görüntüsü testleri |
 
 ## Yayın imzası
