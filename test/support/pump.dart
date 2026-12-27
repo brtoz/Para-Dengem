@@ -14,11 +14,15 @@ import 'fixtures.dart';
 
 export 'fixtures.dart';
 
-class _FixedToday extends TodayNotifier {
-  _FixedToday(this._day);
-  final LocalDate _day;
+class FixedToday extends TodayNotifier {
+  FixedToday(this.actual);
+
+  /// Telefonun tarihi; uygulama bunu ancak [refresh] ile öğrenir.
+  LocalDate actual;
   @override
-  LocalDate build() => _day;
+  LocalDate build() => actual;
+  @override
+  void refresh() => state = actual;
 }
 
 class _FixedDatabase extends DatabaseController {
@@ -88,7 +92,7 @@ Future<ProviderContainer> pumpApp(
     await env.settings.setThemeMode(theme);
   });
   final container = ProviderContainer(overrides: [
-    todayProvider.overrideWith(() => _FixedToday(env.today)),
+    todayProvider.overrideWith(() => FixedToday(env.today)),
     databaseProvider.overrideWith(() => _FixedDatabase(env.db)),
     secretStoreProvider.overrideWithValue(env.vault.secrets),
     ...overrides,

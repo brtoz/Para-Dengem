@@ -257,6 +257,18 @@ void main() {
     expect(find.byType(BudgetsScreen), findsOneWidget);
   });
 
+  testApp('dünden beri arka planda duran uygulamada bildirim formu bugünle açar', (tester, env) async {
+    await tester.runAsync(env.bank);
+    final app = await open(tester, env, Routes.dashboard);
+    final today = app.read(todayProvider.notifier) as FixedToday..actual = env.today.addDays(1);
+    // Android dokunuşu, uygulama öne gelmeden önce iletir.
+    fake.onOpen!(const NotificationTarget(NotificationChannel.daily));
+    await settle(tester);
+    today.refresh();
+    await settle(tester);
+    expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Bugün')).selected, isTrue);
+  });
+
   testApp('bütçe bildirimi yarım kalmış formu kapatmaz', (tester, env) async {
     await tester.runAsync(env.bank);
     await open(tester, env, Routes.txNew());

@@ -116,6 +116,8 @@ class _AppEffectsState extends ConsumerState<AppEffects> {
 
   void _open(NotificationTarget target) {
     if (!mounted || !(ref.read(settingsProvider).value?.onboardingDone ?? false)) return;
+    // Dokunuş, uygulama öne gelmeden ulaşır; açılacak ekran dünün tarihini okumasın.
+    ref.read(todayProvider.notifier).refresh();
     final router = ref.read(routerProvider);
     final route = switch (target.channel) {
       NotificationChannel.daily => Routes.txNew(),

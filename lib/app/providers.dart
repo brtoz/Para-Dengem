@@ -32,7 +32,7 @@ class TodayNotifier extends Notifier<LocalDate> {
 
   @override
   LocalDate build() {
-    final listener = AppLifecycleListener(onResume: _refresh);
+    final listener = AppLifecycleListener(onResume: refresh);
     ref.onDispose(() {
       listener.dispose();
       _timer?.cancel();
@@ -41,7 +41,7 @@ class TodayNotifier extends Notifier<LocalDate> {
     return LocalDate.fromDateTime(DateTime.now());
   }
 
-  void _refresh() {
+  void refresh() {
     state = LocalDate.fromDateTime(DateTime.now());
     _schedule();
   }
@@ -50,7 +50,7 @@ class TodayNotifier extends Notifier<LocalDate> {
     _timer?.cancel();
     final now = DateTime.now();
     final midnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 1);
-    _timer = Timer(midnight.difference(now), _refresh);
+    _timer = Timer(midnight.difference(now), refresh);
   }
 }
 
