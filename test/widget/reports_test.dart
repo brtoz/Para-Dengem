@@ -111,6 +111,25 @@ void main() {
     expect(find.text('Kalan para ve tavsiyeler'), findsNothing);
   }, today: '2026-05-03');
 
+  testApp('aşılan bütün bütçeler tek tavsiyede tutarlarıyla listelenir', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank(opening: 1000000);
+      await env.expense(bank, 100000, '2026-05-02');
+      await env.expense(bank, 90000, '2026-05-02', category: 'cat-expense-food');
+      for (final (id, limit) in [(null, 150000), (grocery, 80000), ('cat-expense-food', 50000)]) {
+        await env.budgets.setLimit(
+            categoryId: id, month: YearMonth(2026, 5), amount: limit);
+      }
+    });
+    await pumpApp(tester, env, location: Routes.reports, size: const Size(390, 2400));
+    expect(find.text('3 bütçe aşıldı'), findsOneWidget);
+    expect(
+        find.textContaining('Toplam bütçe: 400,00\u00A0₺\nYeme içme: 400,00\u00A0₺\n'
+            'Market: 200,00\u00A0₺\n'),
+        findsOneWidget);
+    expect(find.text('Bütçeyi aç'), findsOneWidget);
+  }, today: '2026-05-20');
+
   testApp('Özet: ayın ilk günlerinde biten ayın tavsiyesi; dokununca o ay açılır',
       (tester, env) async {
     await tester.runAsync(() async => env.income(await env.bank(), 1000000, '2026-04-01'));

@@ -181,7 +181,30 @@ void main() {
     final a = await advice();
     expect(kinds(a), [AdviceKind.save, AdviceKind.budgetExceeded]);
     expect((a!.items.first.accountId, a.items.first.coveredMonths), (s, 15));
-    expect((a.items.last.name, a.items.last.amount), ('Market', 30000));
+    expect(a.items.last.overruns, [(name: 'Market', amount: 30000)]);
+  });
+
+  test('aşılan bütün bütçeler: toplam önde, sonra en çok aşılan', () async {
+    final bank = await env.bank(opening: 1000000);
+    Future<void> limit(String? category, int amount) =>
+        env.budgets.setLimit(categoryId: category, month: ym('2026-05'), amount: amount);
+    await env.expense(bank, 100000, '2026-05-02');
+    await env.expense(bank, 90000, '2026-05-02', category: 'cat-expense-food');
+    await env.expense(bank, 10000, '2026-05-02', category: 'cat-expense-fun');
+    await limit(grocery, 80000);
+    await limit('cat-expense-food', 50000);
+    await limit('cat-expense-fun', 10000); // tam sınırda, aşılmadı
+    await limit(null, 195000);
+    await env.income(bank, 200000, '2026-05-01');
+    final a = await advice();
+    expect(kinds(a), [AdviceKind.budgetExceeded]);
+    expect(a!.items.single.overruns, [
+      (name: null, amount: 5000),
+      (name: 'Yeme içme', amount: 40000),
+      (name: 'Market', amount: 20000),
+    ]);
+    // Toplam bütçe Özet'te kendi kartında.
+    expect([for (final o in a.highlight!.overruns) o.name], ['Yeme içme', 'Market']);
   });
 
   test('biten ayın önerisi ertesi ay sürer, daha eskide yalnızca özet kalır', () async {

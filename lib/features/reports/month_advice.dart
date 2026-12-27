@@ -20,7 +20,7 @@ enum AdviceKind {
 /// Tek bir bütçe önerisi. Hangi alanların dolu olduğu türe bağlıdır.
 class Advice {
   const Advice(this.kind, {this.amount = 0, this.saving = 0, this.name, this.days = 0,
-      this.date, this.accountId, this.coveredMonths});
+      this.date, this.accountId, this.coveredMonths, this.overruns = const []});
   final AdviceKind kind;
   final int amount;
 
@@ -35,6 +35,10 @@ class Advice {
 
   /// `save`: birikimin karşıladığı ay sayısı, onda bir (15 = 1,5 ay). Bilinmiyorsa `null`.
   final int? coveredMonths;
+
+  /// `budgetExceeded`: aşılan bütün bütçeler; toplam bütçe (`name` boş) önde, sonra
+  /// en çok aşılandan aza.
+  final List<({String? name, int amount})> overruns;
 }
 
 /// Bir ayın kalan parası ve öneriler. Yalnızca kayıtlardan, sabit kurallarla hesaplanır;
@@ -49,14 +53,21 @@ class MonthAdvice {
 
   /// Özet'teki tek öneri. Kart ödemesi ve toplam bütçe orada zaten kendi kartında durur;
   /// bütçe varken günlük sınır da öyle.
-  Advice? get highlight => items
-      .where((a) => switch (a.kind) {
-            AdviceKind.cardDebt => false,
-            AdviceKind.pace => !hasTotalBudget,
-            AdviceKind.budgetExceeded => a.name != null,
-            _ => true,
-          })
-      .firstOrNull;
+  Advice? get highlight {
+    for (final a in items) {
+      switch (a.kind) {
+        case AdviceKind.cardDebt:
+        case AdviceKind.pace when hasTotalBudget:
+          continue;
+        case AdviceKind.budgetExceeded:
+          final named = a.overruns.where((o) => o.name != null).toList();
+          if (named.isNotEmpty) return Advice(a.kind, overruns: named);
+        default:
+          return a;
+      }
+    }
+    return null;
+  }
 
   /// Gelirin elde kalan payı, binde. Gelir yoksa ya da ay ekside ise `null`.
   int? get keptPerMille => totals.income == 0 || totals.net < 0
@@ -144,9 +155,15 @@ MonthAdvice? monthAdvice({
   if (actionable) {
     if (_increase(categories, previousCategories) case final increase?) items.add(increase);
     final over = budgets.where((b) => b.level == BudgetLevel.exceeded).toList()
-      ..sort((a, b) => a.remaining.compareTo(b.remaining));
-    if (over.firstOrNull case final b?) {
-      items.add(Advice(AdviceKind.budgetExceeded, amount: -b.remaining, name: b.category?.name));
+      ..sort((a, b) => a.category == null
+          ? -1
+          : b.category == null
+              ? 1
+              : a.remaining.compareTo(b.remaining));
+    if (over.isNotEmpty) {
+      items.add(Advice(AdviceKind.budgetExceeded, overruns: [
+        for (final b in over) (name: b.category?.name, amount: -b.remaining),
+      ]));
     }
   }
   return MonthAdvice(totals: m, finished: finished, items: items,

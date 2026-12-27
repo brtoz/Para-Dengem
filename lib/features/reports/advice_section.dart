@@ -114,8 +114,18 @@ _Content _content(BuildContext context, Advice a) {
       ),
     AdviceKind.budgetExceeded => (
         icon: AppIcons.warning,
-        title: a.name == null ? l.advBudgetTotalTitle : l.advBudgetTitle(a.name!),
-        body: l.advBudgetBody(amount),
+        title: switch (a.overruns) {
+          [(name: null, amount: _)] => l.advBudgetTotalTitle,
+          [(name: final String name, amount: _)] => l.advBudgetTitle(name),
+          final all => l.advBudgetManyTitle(all.length),
+        },
+        body: a.overruns.length == 1
+            ? l.advBudgetBody(Money.format(a.overruns.single.amount))
+            : [
+                for (final o in a.overruns)
+                  l.advBudgetLine(o.name ?? l.budTotal, Money.format(o.amount)),
+                l.advBudgetManyBody,
+              ].join('\n'),
         action: l.advBudgetAction,
         onTap: () => context.go(Routes.budgets),
       ),

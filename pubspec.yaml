@@ -1,7 +1,7 @@
 name: para_dengem
 description: "Para Dengem: hesapsız, reklamsız, şifreli yerel gelir-gider ve kart taksit takibi."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.2.1+3
 
 environment:
   sdk: ^3.14.4

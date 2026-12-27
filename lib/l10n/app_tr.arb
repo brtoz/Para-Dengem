@@ -1546,5 +1546,25 @@
     }
   },
   "advDashAction": "Tümü",
-  "advDashActionSpoken": "Aylık analizin tümü"
+  "advDashActionSpoken": "Aylık analizin tümü",
+  "advBudgetManyTitle": "{count} bütçe aşıldı",
+  "@advBudgetManyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "advBudgetLine": "{name}: {amount}",
+  "@advBudgetLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advBudgetManyBody": "Harcamalarınızı kısın ya da limitleri gerçekçi tutarlara çekin."
 }
