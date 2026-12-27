@@ -2,6 +2,13 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
+<p align="center">
+  <a href="https://github.com/brtoz/para-dengem/releases/latest/download/Para-Dengem.apk"><img src="docs/indir.png" width="313" alt="Android için APK'yı indir"></a>
+</p>
+<p align="center">
+  Android 7 ve üstü · <a href="https://github.com/brtoz/para-dengem/releases">Bütün sürümler</a>
+</p>
+
 > **Durum: 0.2.1, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
 
 ## Özellikler
@@ -15,6 +22,14 @@ Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çal�
 - PIN ve parmak izi/yüz kilidi, parolayla şifreli yedek, CSV dışa aktarma
 - Günlük kayıt ve kart ödeme hatırlatmaları
 - Açık ve koyu tema, büyük yazı desteği
+
+## Kurulum
+
+1. Yukarıdaki düğmeyle `Para-Dengem.apk` dosyasını telefona indirin.
+2. Dosyayı açın. Android sorarsa tarayıcınıza "bilinmeyen uygulama yükleme" izni verin.
+3. Güncellerken eski sürümü kaldırmayın; yenisini üzerine kurunca kayıtlarınız kalır.
+
+Telefon "uygulama yüklenmedi" derse ve çok eskiyse [32 bit sürümü](https://github.com/brtoz/para-dengem/releases/latest/download/Para-Dengem-32bit.apk) deneyin.
 
 ## Ekran görüntüleri
 
@@ -80,6 +95,15 @@ dart run build_runner build
 | `lib/l10n/` | Arayüz metinleri (Türkçe) |
 | `test/` | Birim, widget ve ekran görüntüsü testleri |
 
-## Yayın imzası
+## Yeni sürüm yayımlama
 
-`android/key.properties` yoksa yayın derlemesi debug anahtarıyla imzalanır ve Google Play'e yüklenemez. Dosya şu alanları içerir ve depoya eklenmez: `storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
+`pubspec.yaml` içindeki `version` satırını artırıp (örneğin `0.2.1+3` → `0.2.2+4`) `main` dalına gönderin. GitHub Actions testleri çalıştırır, imzalı APK'ları derler ve [Releases](https://github.com/brtoz/para-dengem/releases) sayfasında yayımlar; indirme düğmesi kendiliğinden yeni sürümü gösterir. `+` işaretinden sonraki sayı da her sürümde artmalıdır.
+
+Bunun için depoda iki gizli değer gerekir (Settings → Secrets and variables → Actions):
+
+| Ad | Değer |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | İmza anahtarı dosyasının base64 hâli |
+| `ANDROID_KEYSTORE_PASSWORD` | Anahtar dosyasının parolası |
+
+Bilgisayarda imzalı derlemek için `android/key.properties` dosyasına `storeFile`, `storePassword`, `keyAlias` (`para-dengem`) ve `keyPassword` yazın. Bu dosya yoksa derleme debug anahtarıyla imzalanır; böyle bir APK yayımlanan sürümün üzerine kurulamaz. Anahtar ve parola depoya eklenmez. Anahtar kaybolursa kurulu uygulamalar bir daha güncellenemez.

@@ -1,0 +1,104 @@
+# pubspec.yaml içindeki sürüm değişip main'e gönderilince APK'yı derler ve
+# GitHub Releases'ta yayımlar. O sürüm zaten yayımlandıysa hiçbir şey yapmaz.
+name: APK yayınla
+
+on:
+  push:
+    branches: [main]
+    paths: [pubspec.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: apk-yayinla
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  surum:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.surum.outputs.tag }}
+      yeni: ${{ steps.surum.outputs.yeni }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: surum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -nE 's/^version: *([0-9.]+).*/\1/p' pubspec.yaml)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "::notice::$tag zaten yayımlanmış. Yeni sürüm için pubspec.yaml içindeki version satırını artırın."
+            echo "yeni=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "yeni=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  yayinla:
+    needs: surum
+    if: needs.surum.outputs.yeni == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Anahtarsız derleme rastgele bir debug anahtarıyla imzalanır ve telefondaki
+      # sürümün üzerine kurulamaz; öyle bir APK yayımlanmasın.
+      - name: İmza anahtarını hazırla
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 ve ANDROID_KEYSTORE_PASSWORD gizli değerleri eklenmemiş (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yayin.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/yayin.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=para-dengem"
+            echo "keyPassword=$KEYSTORE_PASSWORD"
+          } > android/key.properties
+
+      - name: Flutter'ı kur
+        run: |
+          git clone -q --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter analyze
+      - run: flutter test test/unit test/widget
+      - run: flutter build apk --release --split-per-abi
+
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.surum.outputs.tag }}
+        run: |
+          cd build/app/outputs/flutter-apk
+          mv app-arm64-v8a-release.apk Para-Dengem.apk
+          mv app-armeabi-v7a-release.apk Para-Dengem-32bit.apk
+          son=$(git describe --tags --abbrev=0 2> /dev/null || true)
+          {
+            echo "**Para-Dengem.apk** dosyasını indirip telefonda açın. Çok eski (32 bit) telefonlar için **Para-Dengem-32bit.apk** kullanın."
+            echo
+            echo "### Değişiklikler"
+            git log --no-merges --format='- %s' ${son:+"$son.."}HEAD
+          } > notlar.md
+          gh release create "$TAG" Para-Dengem.apk Para-Dengem-32bit.apk \
+            --target "$GITHUB_SHA" --title "Para Dengem ${TAG#v}" --notes-file notlar.md
+
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/yayin.jks"
