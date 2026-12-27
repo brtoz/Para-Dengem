@@ -89,12 +89,25 @@ jobs:
           cd build/app/outputs/flutter-apk
           mv app-arm64-v8a-release.apk Para-Dengem.apk
           mv app-armeabi-v7a-release.apk Para-Dengem-32bit.apk
+          araclar=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          parmak=$("$araclar/apksigner" verify --print-certs Para-Dengem.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          test -n "$parmak"
           son=$(git describe --tags --abbrev=0 2> /dev/null || true)
           {
             echo "**Para-Dengem.apk** dosyasını indirip telefonda açın. Çok eski (32 bit) telefonlar için **Para-Dengem-32bit.apk** kullanın."
             echo
             echo "### Değişiklikler"
             git log --no-merges --format='- %s' ${son:+"$son.."}HEAD
+            echo
+            echo "### Dosya doğrulama"
+            echo "SHA-256 özetleri:"
+            echo '```'
+            sha256sum Para-Dengem.apk Para-Dengem-32bit.apk
+            echo '```'
+            echo "İmza sertifikasının SHA-256 parmak izi:"
+            echo '```'
+            echo "$parmak"
+            echo '```'
           } > notlar.md
           gh release create "$TAG" Para-Dengem.apk Para-Dengem-32bit.apk \
             --target "$GITHUB_SHA" --title "Para Dengem ${TAG#v}" --notes-file notlar.md
