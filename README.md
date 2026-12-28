@@ -2,7 +2,7 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
-> **Durum: 0.2.1, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
+> **Durum: 0.2.2, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler, bildirimler, yedek geri yükleme ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Mesajdan gider ekleme yalnızca otomatik testlerden geçti. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
 
 ## 📥 İndir
 
@@ -100,7 +100,7 @@ dart run build_runner build
 
 ## Yeni sürüm yayımlama
 
-`pubspec.yaml` içindeki `version` satırını artırıp (örneğin `0.2.1+3` → `0.2.2+4`) `main` dalına gönderin. GitHub Actions testleri çalıştırır, imzalı APK'ları derler ve [Releases](https://github.com/brtoz/para-dengem/releases) sayfasında yayımlar; README'deki rozet ve indirme bağlantısı kendiliğinden yeni sürüme geçer. `+` işaretinden sonraki sayı da her sürümde artmalıdır.
+`pubspec.yaml` içindeki `version` satırını artırıp (örneğin `0.2.2+4` → `0.2.3+5`) `main` dalına gönderin. GitHub Actions testleri çalıştırır, imzalı APK'ları derler ve [Releases](https://github.com/brtoz/para-dengem/releases) sayfasında yayımlar; README'deki rozet ve indirme bağlantısı kendiliğinden yeni sürüme geçer. `+` işaretinden sonraki sayı da her sürümde artmalıdır.
 
 Bunun için depoda iki gizli değer gerekir (Settings → Secrets and variables → Actions):
 
