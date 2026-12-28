@@ -92,6 +92,29 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
   late RecurringMode _mode = _rule?.mode ?? RecurringMode.auto;
   bool _amountTouched = false;
   bool _busy = false;
+  late final Object _baseline;
+
+  Object get _snapshot => (
+        _amount.text,
+        _note.text,
+        _interval.text,
+        _kind,
+        _from,
+        _to,
+        _categories[TxKind.expense],
+        _categories[TxKind.income],
+        _start,
+        _end,
+        _frequency,
+        _monthDay,
+        _mode,
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    _baseline = _snapshot;
+  }
 
   Iterable<Account> get _open => widget.accounts.where((a) => !a.isArchived);
 
@@ -221,149 +244,153 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
             onChanged: (d) => setState(() => _monthDay = d),
           );
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_rule != null) ...[_InfoLine(l.recEditScope), gap],
-          ChoiceSegments<TxKind>(
-            value: _kind,
-            options: [
-              (TxKind.expense, l.commonExpense),
-              (TxKind.income, l.commonIncome),
-              (TxKind.transfer, l.commonTransfer),
-            ],
-            onChanged: (k) => setState(() => _kind = k),
-          ),
-          gap,
-          AmountField(
-            controller: _amount,
-            label: l.commonAmount,
-            large: true,
-            autofocus: _rule == null,
-            errorText: _amountTouched && _kurus == 0 ? l.errAmountRequired : null,
-            onChanged: (_) => setState(() => _amountTouched = true),
-          ),
-          gap,
-          DropdownField<String>(
-            label: _transfer ? l.recFromAccount : l.commonAccount,
-            value: _from,
-            items: _accountItems(_rule?.accountId),
-            onChanged: (id) => setState(() => _from = id),
-          ),
-          if (_transfer) ...[
+    return DiscardGuard(
+      dirty: () => _baseline != _snapshot,
+      busy: _busy,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xl),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_rule != null) ...[_InfoLine(l.recEditScope), gap],
+            ChoiceSegments<TxKind>(
+              value: _kind,
+              options: [
+                (TxKind.expense, l.commonExpense),
+                (TxKind.income, l.commonIncome),
+                (TxKind.transfer, l.commonTransfer),
+              ],
+              onChanged: (k) => setState(() => _kind = k),
+            ),
+            gap,
+            AmountField(
+              controller: _amount,
+              label: l.commonAmount,
+              large: true,
+              autofocus: _rule == null,
+              errorText: _amountTouched && _kurus == 0 ? l.errAmountRequired : null,
+              onChanged: (_) => setState(() => _amountTouched = true),
+            ),
             gap,
             DropdownField<String>(
-              key: const ValueKey('to'),
-              label: l.recToAccount,
-              value: _to,
-              items: _accountItems(_rule?.toAccountId),
-              errorText: _sameAccount ? l.errSameAccount : null,
-              onChanged: (id) => setState(() => _to = id),
+              label: _transfer ? l.recFromAccount : l.commonAccount,
+              value: _from,
+              items: _accountItems(_rule?.accountId),
+              onChanged: (id) => setState(() => _from = id),
             ),
-          ] else ...[
-            gap,
-            DropdownField<String>(
-              // Seçenek listesi yerinde değişirse alanın taban çizgisi hesabı bozulur.
-              key: ValueKey(_kind),
-              label: l.commonCategory,
-              value: _categories[_kind],
-              items: _categoryItems(),
-              onChanged: (id) => setState(() => _categories[_kind] = id),
-            ),
-          ],
-          gap,
-          TextField(
-            controller: _note,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(labelText: l.recNoteOptional),
-          ),
-          const SizedBox(height: Gap.sm),
-          SectionHeader(l.recSchedule),
-          ChoiceSegments<Frequency>(
-            semanticLabel: l.recFrequency,
-            value: _frequency,
-            options: [
-              (Frequency.daily, l.recDaily),
-              (Frequency.weekly, l.recWeekly),
-              (Frequency.monthly, l.recMonthly),
-              (Frequency.yearly, l.recYearly),
+            if (_transfer) ...[
+              gap,
+              DropdownField<String>(
+                key: const ValueKey('to'),
+                label: l.recToAccount,
+                value: _to,
+                items: _accountItems(_rule?.toAccountId),
+                errorText: _sameAccount ? l.errSameAccount : null,
+                onChanged: (id) => setState(() => _to = id),
+              ),
+            ] else ...[
+              gap,
+              DropdownField<String>(
+                // Seçenek listesi yerinde değişirse alanın taban çizgisi hesabı bozulur.
+                key: ValueKey(_kind),
+                label: l.commonCategory,
+                value: _categories[_kind],
+                items: _categoryItems(),
+                onChanged: (id) => setState(() => _categories[_kind] = id),
+              ),
             ],
-            onChanged: (f) => setState(() => _frequency = f),
-          ),
-          gap,
-          if (monthDay == null)
-            interval
-          else if (context.largeText) ...[
-            interval,
             gap,
-            monthDay,
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: interval),
-                const SizedBox(width: Gap.md),
-                Expanded(child: monthDay),
+            TextField(
+              controller: _note,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l.recNoteOptional),
+            ),
+            const SizedBox(height: Gap.sm),
+            SectionHeader(l.recSchedule),
+            ChoiceSegments<Frequency>(
+              semanticLabel: l.recFrequency,
+              value: _frequency,
+              options: [
+                (Frequency.daily, l.recDaily),
+                (Frequency.weekly, l.recWeekly),
+                (Frequency.monthly, l.recMonthly),
+                (Frequency.yearly, l.recYearly),
               ],
+              onChanged: (f) => setState(() => _frequency = f),
             ),
-          if (monthDay != null && (_monthDay ?? _start.day) > 28)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.sm),
-              child: Text(l.recMonthDayHint, style: context.text.bodySmall),
+            gap,
+            if (monthDay == null)
+              interval
+            else if (context.largeText) ...[
+              interval,
+              gap,
+              monthDay,
+            ] else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: interval),
+                  const SizedBox(width: Gap.md),
+                  Expanded(child: monthDay),
+                ],
+              ),
+            if (monthDay != null && (_monthDay ?? _start.day) > 28)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.sm),
+                child: Text(l.recMonthDayHint, style: context.text.bodySmall),
+              ),
+            gap,
+            DateField(label: l.recStart, text: _start.long, onTap: _pickStart),
+            gap,
+            DateField(
+              label: l.recEnd,
+              text: _end?.long ?? l.recNoEnd,
+              onTap: _pickEnd,
+              errorText: _badRange ? l.errInvalidRange : null,
+              clearTooltip: l.recClearEnd,
+              onClear: _end == null ? null : () => setState(() => _end = null),
             ),
-          gap,
-          DateField(label: l.recStart, text: _start.long, onTap: _pickStart),
-          gap,
-          DateField(
-            label: l.recEnd,
-            text: _end?.long ?? l.recNoEnd,
-            onTap: _pickEnd,
-            errorText: _badRange ? l.errInvalidRange : null,
-            clearTooltip: l.recClearEnd,
-            onClear: _end == null ? null : () => setState(() => _end = null),
-          ),
-          const SizedBox(height: Gap.sm),
-          SectionHeader(l.recMode),
-          RadioGroup<RecurringMode>(
-            groupValue: _mode,
-            onChanged: (m) => setState(() => _mode = m!),
-            child: Column(
-              children: [
-                for (final (mode, title, hint) in [
-                  (RecurringMode.auto, l.recAuto, l.recAutoHint),
-                  (RecurringMode.confirm, l.recConfirm, l.recConfirmHint),
-                ])
-                  RadioListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: mode,
-                    title: Text(title, style: context.text.bodyLarge),
-                    subtitle: Text(hint,
-                        style: context.text.bodyMedium!
-                            .copyWith(color: context.colors.secondaryText)),
-                  ),
-              ],
-            ),
-          ),
-          gap,
-          if (_step >= 1 && !_badRange) ...[_summary(), gap],
-          FilledButton(
-            onPressed: problem == null && !_busy ? _save : null,
-            child: Text(l.commonSave),
-          ),
-          if (problem != null)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.sm),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(problem,
-                    textAlign: TextAlign.center,
-                    style: context.text.bodyMedium!
-                        .copyWith(color: context.colors.secondaryText)),
+            const SizedBox(height: Gap.sm),
+            SectionHeader(l.recMode),
+            RadioGroup<RecurringMode>(
+              groupValue: _mode,
+              onChanged: (m) => setState(() => _mode = m!),
+              child: Column(
+                children: [
+                  for (final (mode, title, hint) in [
+                    (RecurringMode.auto, l.recAuto, l.recAutoHint),
+                    (RecurringMode.confirm, l.recConfirm, l.recConfirmHint),
+                  ])
+                    RadioListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: mode,
+                      title: Text(title, style: context.text.bodyLarge),
+                      subtitle: Text(hint,
+                          style: context.text.bodyMedium!
+                              .copyWith(color: context.colors.secondaryText)),
+                    ),
+                ],
               ),
             ),
-        ],
+            gap,
+            if (_step >= 1 && !_badRange) ...[_summary(), gap],
+            FilledButton(
+              onPressed: problem == null && !_busy ? _save : null,
+              child: Text(l.commonSave),
+            ),
+            if (problem != null)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.sm),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(problem,
+                      textAlign: TextAlign.center,
+                      style: context.text.bodyMedium!
+                          .copyWith(color: context.colors.secondaryText)),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -380,7 +407,8 @@ class _RuleFormState extends ConsumerState<_RuleForm> {
       final rescheduled = _start != _rule.startOn ||
           r.frequency != _rule.frequency ||
           r.interval != _rule.interval ||
-          r.byMonthDay != _rule.byMonthDay;
+          // İşlem formundan gelen kuralda gün boştur; başlangıcın günü sayılır.
+          (r.byMonthDay ?? _start.day) != (_rule.byMonthDay ?? _rule.startOn.day);
       // Takvim değişince depo bugünü yeniden değerlendirir.
       if (rescheduled && last > yesterday) last = yesterday;
       final next = r.nextAfter(last);

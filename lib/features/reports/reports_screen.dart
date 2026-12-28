@@ -78,7 +78,7 @@ class _ReportState extends ConsumerState<_Report> {
     _last = months;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xxl),
+      padding: EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xxl + MediaQuery.paddingOf(context).bottom),
       children: [
         _Switch(
           options: {false: l.repMonth, true: l.repYear},

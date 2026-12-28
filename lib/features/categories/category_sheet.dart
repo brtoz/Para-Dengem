@@ -88,7 +88,8 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
             ? l.catNewExpense
             : l.catNewIncome;
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom + MediaQuery.paddingOf(context).bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
         child: Column(

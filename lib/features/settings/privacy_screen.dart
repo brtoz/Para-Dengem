@@ -28,7 +28,7 @@ class PrivacyScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.privTitle)),
       body: SelectionArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl),
+          padding: EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl + MediaQuery.paddingOf(context).bottom),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

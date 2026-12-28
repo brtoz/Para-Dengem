@@ -251,3 +251,32 @@ Future<bool> guardDomain(BuildContext context, Future<void> Function() action) a
     return false;
   }
 }
+
+/// Kaydedilmemiş değişiklik varken geri dönüşte onay ister. [dirty] geri tuşu
+/// anında okunur; yazarken formun yeniden kurulması gerekmez.
+class DiscardGuard extends StatelessWidget {
+  const DiscardGuard({super.key, required this.dirty, required this.child, this.busy = false});
+  final bool Function() dirty;
+
+  /// Kayıt sürerken geri dönüş yok sayılır.
+  final bool busy;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) async {
+          if (didPop || busy) return;
+          final l = context.l10n;
+          if (dirty() &&
+              !await confirm(context,
+                  title: l.txFormDiscardTitle,
+                  message: l.txFormDiscardMessage,
+                  confirmLabel: l.txFormDiscard)) {
+            return;
+          }
+          if (context.mounted) Navigator.pop(context);
+        },
+        child: child,
+      );
+}

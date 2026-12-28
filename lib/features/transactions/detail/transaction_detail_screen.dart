@@ -188,7 +188,7 @@ class _Body extends ConsumerWidget {
         : ref.watch(cardProvider(t.accountId)).value?.cycle?.dueDate(statement);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl),
+      padding: EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl + MediaQuery.paddingOf(context).bottom),
       children: [
         Row(
           children: [

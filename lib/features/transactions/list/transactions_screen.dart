@@ -81,6 +81,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
 
   Future<void> _openFilter() async {
     FocusScope.of(context).unfocus();
+    // Bekleyen arama uygulanmadan açılırsa sayfa onu eski filtreyle ezerdi.
+    _applySearch(_search.text);
     final f = await showTxFilterSheet(context, _filter);
     if (f != null && mounted) _query(() => _filter = f);
   }

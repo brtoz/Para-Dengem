@@ -60,7 +60,17 @@ class TxTile extends StatelessWidget {
             Flexible(child: AmountText.tx(t.amount, t.kind)),
           ],
         ),
-        if (!transfer) Text(view.account.name, style: context.text.bodySmall),
+        if (!transfer)
+          large
+              ? Text(view.account.name, style: context.text.bodySmall)
+              // Uzun hesap adı kategoriyi ve tutarı sıkıştırmasın.
+              : ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .4),
+                  child: Text(view.account.name,
+                      style: context.text.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
+                ),
       ],
     );
     final description = Column(

@@ -211,7 +211,7 @@
   "txFormDiscardTitle": "Kaydetmeden çıkılsın mı?",
   "txFormDiscardMessage": "Yaptığınız değişiklikler silinir.",
   "txFormDiscard": "Çık",
-  "txFormRetry": "Yeniden dene",
+  "txFormRetry": "Tekrar dene",
   "slipOpen": "Mesajdan doldur",
   "slipTitle": "Mesajdan gider ekle",
   "slipInfo": "Banka mesajını ya da dijital slipi yapıştırın. Birden çok mesaj ekleyebilirsiniz. Mesaj kaydedilmez, telefonunuzdan çıkmaz.",
@@ -458,7 +458,7 @@
       }
     }
   },
-  "dashPendingConfirmAllMessage": "Hepsi hesap bakiyelerine ve bu ayın toplamlarına işlenir.",
+  "dashPendingConfirmAllMessage": "Hepsi hesap bakiyelerine ve kendi aylarının toplamlarına işlenir.",
   "dashPendingShowAll": "Diğer {count} işlemi göster",
   "@dashPendingShowAll": {
     "placeholders": {
@@ -619,6 +619,7 @@
   "accNegativeHelp": "Hesap eksideyse açın, örneğin ek hesap kullanıyorsanız.",
   "accAmountInvalid": "Geçerli bir tutar girin",
   "accColor": "Renk",
+  "accNameTooLong": "En çok 60 karakter olabilir",
   "accIcon": "Simge",
   "accColorBlue": "Mavi",
   "accColorTeal": "Turkuaz",
@@ -901,7 +902,7 @@
   "catNameTooLong": "En çok 40 karakter olabilir",
   "catNameTaken": "Bu adda bir kategori zaten var",
   "catNameTakenArchived": "Bu ad arşivdeki bir kategoride kullanılıyor",
-  "catIcon": "İkon",
+  "catIcon": "Simge",
   "catColor": "Renk",
   "catMoveUp": "Yukarı taşı",
   "catMoveDown": "Aşağı taşı",
@@ -994,7 +995,7 @@
     }
   },
   "recTitle": "Tekrarlayanlar",
-  "recEmpty": "Kira, maaş gibi düzenli işlemler ekle",
+  "recEmpty": "Kira, maaş gibi düzenli işlemler ekleyin",
   "recAdd": "Kural ekle",
   "recNewTitle": "Yeni kural",
   "recEditTitle": "Kuralı düzenle",
@@ -1259,7 +1260,7 @@
   "backupRestored": "Yedek geri yüklendi.",
   "backupRestoreError": "Geri yüklenemedi. Verileriniz değişmedi.",
   "backupCsv": "CSV dışa aktar",
-  "backupCsvBody": "Tüm işlemleri, planlananlar dahil, Excel'de açılan bir tabloya kaydeder.",
+  "backupCsvBody": "Tüm işlemleri, planlananlar dâhil, Excel'de açılan bir tabloya kaydeder.",
   "backupCsvWarning": "CSV dosyası şifreli değildir; dosyaya erişen herkes okuyabilir.",
   "backupCsvSave": "CSV olarak kaydet",
   "backupCsvSaved": "CSV dosyası kaydedildi.",
@@ -1441,7 +1442,7 @@
   "onbRestore": "Yedekten geri yükle",
   "advTitle": "Kalan para ve tavsiyeler",
   "advLeftFinal": "Ay sonunda elinizde kalan",
-  "advLeftNow": "Bu ay şu ana kadar kalan",
+  "advLeftNow": "Bu ay kalan (planlananlar dâhil)",
   "advKept": "Gelirinize oranı {percent}",
   "@advKept": {
     "placeholders": {

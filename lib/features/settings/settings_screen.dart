@@ -59,7 +59,7 @@ class _Body extends ConsumerWidget {
       if (settings.budgetAlerts) l.notifChannelBudget,
     ];
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xxl),
+      padding: EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xxl + MediaQuery.paddingOf(context).bottom),
       children: [
         SectionHeader(l.setGroupGeneral),
         SettingsGroup(children: [

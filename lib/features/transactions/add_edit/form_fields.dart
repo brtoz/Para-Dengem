@@ -96,7 +96,7 @@ Future<T?> pickFromSheet<T>(
           Flexible(
             child: ListView(
               shrinkWrap: true,
-              padding: const EdgeInsets.only(bottom: Gap.lg),
+              padding: EdgeInsets.only(bottom: Gap.lg + MediaQuery.paddingOf(context).bottom),
               children: [
                 for (final o in options)
                   ListTile(

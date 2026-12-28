@@ -106,7 +106,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
     final time = '${(s.dailyReminderMinute ~/ 60).toString().padLeft(2, '0')}'
         ':${(s.dailyReminderMinute % 60).toString().padLeft(2, '0')}';
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl),
+      padding: EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xxl + MediaQuery.paddingOf(context).bottom),
       children: [
         if (!_allowed && (_denied || s.anyNotification)) ...[
           _PermissionWarning(onOpen: _service.openSystemSettings),

@@ -95,6 +95,28 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
 
   bool _submitted = false;
   bool _busy = false;
+  late final Object _baseline;
+
+  Object get _snapshot => (
+        _name.text,
+        _opening.text,
+        _statementDay.text,
+        _dueOffset.text,
+        _dueDay.text,
+        _limit.text,
+        _type,
+        _icon,
+        _color,
+        _negative,
+        _fixedDue,
+        _cutoffInclusive,
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    _baseline = _snapshot;
+  }
 
   bool get _isCard => _type == AccountType.creditCard;
 
@@ -118,6 +140,9 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
     return n != null && n >= min && n <= max ? n : null;
   }
 
+  /// Alan görünen karakteri, veritabanı kod birimini sayar; emojide ikisi ayrışır.
+  bool get _nameTooLong => _name.text.trim().length > 60;
+
   int? get _day => _between(_statementDay, 1, 31);
   int? get _due => _fixedDue ? _between(_dueDay, 1, 31) : _between(_dueOffset, 1, 60);
 
@@ -137,7 +162,7 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
   }
 
   FocusNode? _firstInvalid() {
-    if (_name.text.trim().isEmpty) return _nameFocus;
+    if (_name.text.trim().isEmpty || _nameTooLong) return _nameFocus;
     if (_amount(_opening) == null) return _openingFocus;
     if (!_isCard) return null;
     if (_day == null) return _statementDayFocus;
@@ -265,103 +290,110 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
     final a = _account;
     final (icon, color) = _typeStyle[_type]!;
     const gap = SizedBox(height: Gap.lg);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (a == null) ...[
-              _Label(l.accType),
-              Wrap(
-                spacing: Gap.sm,
-                runSpacing: isLargeText(context) ? Gap.sm : 0,
-                children: [
-                  for (final t in AccountType.values)
-                    ChoiceChip(
-                      label: Text(accountTypeLabel(l, t)),
-                      selected: _type == t,
-                      onSelected: (_) => setState(() => _type = t),
-                    ),
-                ],
+    return DiscardGuard(
+      dirty: () => _baseline != _snapshot,
+      busy: _busy,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xl),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (a == null) ...[
+                _Label(l.accType),
+                Wrap(
+                  spacing: Gap.sm,
+                  runSpacing: isLargeText(context) ? Gap.sm : 0,
+                  children: [
+                    for (final t in AccountType.values)
+                      ChoiceChip(
+                        label: Text(accountTypeLabel(l, t)),
+                        selected: _type == t,
+                        onSelected: (_) => setState(() => _type = t),
+                      ),
+                  ],
+                ),
+                gap,
+              ],
+              TextField(
+                controller: _name,
+                focusNode: _nameFocus,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.next,
+                inputFormatters: [LengthLimitingTextInputFormatter(60)],
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  labelText: l.accName,
+                  errorText: _nameTooLong
+                      ? l.accNameTooLong
+                      : _submitted && _name.text.trim().isEmpty
+                          ? l.accNameRequired
+                          : null,
+                  helperText: a == null
+                      ? null
+                      : '${l.accType}: ${accountTypeLabel(l, _type)}. ${l.accTypeFixed}',
+                ),
               ),
               gap,
-            ],
-            TextField(
-              controller: _name,
-              focusNode: _nameFocus,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
-              inputFormatters: [LengthLimitingTextInputFormatter(60)],
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l.accName,
-                errorText:
-                    _submitted && _name.text.trim().isEmpty ? l.accNameRequired : null,
-                helperText: a == null
-                    ? null
-                    : '${l.accType}: ${accountTypeLabel(l, _type)}. ${l.accTypeFixed}',
+              AmountField(
+                controller: _opening,
+                focusNode: _openingFocus,
+                label: _isCard ? l.accOpeningDebt : l.accOpeningBalance,
+                helperText: a != null
+                    ? l.accOpeningEditHelp
+                    : _isCard
+                        ? l.accOpeningDebtHelp
+                        : l.accOpeningHelp,
+                errorText: _submitted && _amount(_opening) == null ? l.accAmountInvalid : null,
+                onChanged: (_) => setState(() {}),
               ),
-            ),
-            gap,
-            AmountField(
-              controller: _opening,
-              focusNode: _openingFocus,
-              label: _isCard ? l.accOpeningDebt : l.accOpeningBalance,
-              helperText: a != null
-                  ? l.accOpeningEditHelp
-                  : _isCard
-                      ? l.accOpeningDebtHelp
-                      : l.accOpeningHelp,
-              errorText: _submitted && _amount(_opening) == null ? l.accAmountInvalid : null,
-              onChanged: (_) => setState(() {}),
-            ),
-            if (!_isCard)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.accNegative),
-                subtitle: Text(l.accNegativeHelp),
-                value: _negative,
-                onChanged: (v) => setState(() => _negative = v),
-              ),
-            if (_isCard) ..._cardFields(l),
-            const SizedBox(height: Gap.sm),
-            _Label(l.accColor),
-            _ColorPicker(
-              value: _color ?? color,
-              onChanged: (v) => setState(() => _color = v),
-            ),
-            gap,
-            _Label(l.accIcon),
-            _IconPicker(
-              value: _icon ?? icon,
-              onChanged: (v) => setState(() => _icon = v),
-            ),
-            const SizedBox(height: Gap.xl),
-            FilledButton(onPressed: _busy ? null : _save, child: Text(l.commonSave)),
-            if (a != null) ...[
+              if (!_isCard)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.accNegative),
+                  subtitle: Text(l.accNegativeHelp),
+                  value: _negative,
+                  onChanged: (v) => setState(() => _negative = v),
+                ),
+              if (_isCard) ..._cardFields(l),
               const SizedBox(height: Gap.sm),
-              if (a.isArchived)
-                TextButton(
-                  onPressed: _busy ? null : () => _run(_unarchive),
-                  child: Text(l.commonUnarchive),
-                )
-              else ...[
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _run(() =>
-                          _archive(title: l.accArchiveTitle, message: l.accArchiveMessage)),
-                  child: Text(l.commonArchive),
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(foregroundColor: context.scheme.error),
-                  onPressed: _busy ? null : () => _run(_delete),
-                  child: Text(l.accDelete),
-                ),
+              _Label(l.accColor),
+              _ColorPicker(
+                value: _color ?? color,
+                onChanged: (v) => setState(() => _color = v),
+              ),
+              gap,
+              _Label(l.accIcon),
+              _IconPicker(
+                value: _icon ?? icon,
+                onChanged: (v) => setState(() => _icon = v),
+              ),
+              const SizedBox(height: Gap.xl),
+              FilledButton(onPressed: _busy ? null : _save, child: Text(l.commonSave)),
+              if (a != null) ...[
+                const SizedBox(height: Gap.sm),
+                if (a.isArchived)
+                  TextButton(
+                    onPressed: _busy ? null : () => _run(_unarchive),
+                    child: Text(l.commonUnarchive),
+                  )
+                else ...[
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => _run(() =>
+                            _archive(title: l.accArchiveTitle, message: l.accArchiveMessage)),
+                    child: Text(l.commonArchive),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: context.scheme.error),
+                    onPressed: _busy ? null : () => _run(_delete),
+                    child: Text(l.accDelete),
+                  ),
+                ],
               ],
             ],
-          ],
+          ),
         ),
       ),
     );

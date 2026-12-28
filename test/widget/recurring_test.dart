@@ -84,7 +84,7 @@ void main() {
   testApp('boş durumdan forma gidilir', (tester, env) async {
     await tester.runAsync(env.bank);
     await pumpApp(tester, env, location: Routes.recurring);
-    expect(find.text('Kira, maaş gibi düzenli işlemler ekle'), findsOneWidget);
+    expect(find.text('Kira, maaş gibi düzenli işlemler ekleyin'), findsOneWidget);
     await _tap(tester, find.text('Kural ekle'));
     expect(find.text('Yeni kural'), findsOneWidget);
     expect(_canSave(tester), isFalse);
@@ -157,7 +157,7 @@ void main() {
     await tester.tap(find.text('Sil'));
     await settle(tester);
     expect(find.text('Kural silindi'), findsOneWidget);
-    expect(find.text('Kira, maaş gibi düzenli işlemler ekle'), findsOneWidget);
+    expect(find.text('Kira, maaş gibi düzenli işlemler ekleyin'), findsOneWidget);
     expect(await _txs(tester, env), hasLength(2));
   });
 
@@ -300,5 +300,11 @@ void main() {
     await tester.pumpAndSettle();
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
+  });
+
+  testApp('işlem formundan bugün açılan kural sonraki ayı gösterir', (tester, env) async {
+    final id = await tester.runAsync(() async => env.recurring.add(_rent(await env.bank(), start: '2026-05-15')));
+    await pumpApp(tester, env, location: Routes.recurringEdit(id!));
+    expect(_dated('Sonraki: ', '15 Haziran'), findsOneWidget);
   });
 }
