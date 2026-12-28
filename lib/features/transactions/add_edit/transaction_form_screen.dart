@@ -16,6 +16,7 @@ import '../../../data/repositories/models.dart';
 import 'category_grid.dart';
 import 'form_fields.dart';
 import 'repeat_section.dart';
+import 'slip_sheet.dart';
 
 class TransactionFormScreen extends ConsumerStatefulWidget {
   const TransactionFormScreen({super.key, this.editId, this.initialKind, this.accountId, this.toAccountId, this.amount, this.copyOf});
@@ -247,6 +248,15 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             errorText: empty && _amountTouched ? l.errAmountRequired : null,
             onChanged: (_) => setState(() => _amountTouched = true),
           ),
+          if (!_editing && _kind == TxKind.expense)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: _fillFromSlip,
+                icon: const Icon(Icons.content_paste),
+                label: Text(l.slipOpen),
+              ),
+            ),
           SizedBox(height: kind != null ? Gap.sm : Gap.lg),
           if (kind != null) ...[
             Text(l.commonCategory, style: context.text.titleSmall),
@@ -327,6 +337,17 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _fillFromSlip() async {
+    final slip = await showSlipSheet(context);
+    if (slip == null || !mounted) return;
+    setState(() {
+      _amount.text = amountFieldText(slip.kurus);
+      _amountTouched = true;
+      _date = slip.date ?? _date;
+    });
+    showMessage(context, context.l10n.slipApplied);
   }
 
   List<Widget> _cardFields(BuildContext context, _Model m) {

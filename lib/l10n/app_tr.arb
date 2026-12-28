@@ -212,6 +212,36 @@
   "txFormDiscardMessage": "Yaptığınız değişiklikler silinir.",
   "txFormDiscard": "Çık",
   "txFormRetry": "Yeniden dene",
+  "slipOpen": "Mesajdan doldur",
+  "slipTitle": "Mesajdan gider ekle",
+  "slipInfo": "Banka mesajını ya da dijital slipi yapıştırın. Birden çok mesaj ekleyebilirsiniz. Mesaj kaydedilmez, telefonunuzdan çıkmaz.",
+  "slipMessage": "Mesaj",
+  "slipPaste": "Panodan yapıştır",
+  "slipClipboardEmpty": "Panoda metin yok. Önce mesajı kopyalayın.",
+  "slipFound": "Bulunan tutarlar",
+  "slipNone": "Bu metinde TL tutarı bulunamadı.",
+  "slipForeign": "Döviz tutarları toplama eklenmedi.",
+  "slipTotal": "Toplam ({count} tutar)",
+  "@slipTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "slipApply": "Forma aktar",
+  "slipApplied": "Tutar aktarıldı. Hesabı ve tarihi kontrol edip kaydedin.",
+  "slipSkipBalance": "Limit, bakiye ya da borç",
+  "slipSkipPoints": "Puan",
+  "slipSkipTax": "Vergi ya da ara toplam",
+  "slipSkipDiscount": "İndirim",
+  "slipSkipRefund": "İade ya da iptal",
+  "slipSkipIncoming": "Gelen para",
+  "slipSkipPassword": "Onay şifresi, harcama kesinleşmemiş olabilir",
+  "slipSkipNotSpent": "Yeni harcama değil",
+  "slipSkipInstallment": "Taksit tutarı",
+  "slipSkipPart": "Toplamın içinde",
+  "slipSkipRepeated": "Aynı mesaj",
   "txListSearchHint": "Not, kategori ara",
   "txListSearchClear": "Aramayı temizle",
   "txListFilter": "Filtrele",

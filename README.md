@@ -18,6 +18,7 @@ Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çal�
 ## Özellikler
 
 - Gelir, gider ve hesaplar arası transfer; arama, filtre ve geri alma
+- Banka mesajı ya da dijital slip metni yapıştırarak gider ekleme: bir ya da birkaç mesajın toplamını hesaplar, SMS izni istemez, mesajı saklamaz
 - Kredi kartı ekstresi, son ödeme günü ve taksitlerin dönemlere dağıtılması
 - Aylık toplam ve kategori bütçeleri, %80 ve %100 uyarıları
 - Otomatik ya da onaylı tekrarlayan işlemler
