@@ -8,9 +8,11 @@ import '../../app/theme/icons.dart';
 import '../../app/theme/tokens.dart';
 import '../../app/widgets/amount.dart';
 import '../../app/widgets/common.dart';
+import '../../core/date/local_date.dart';
 import '../../core/money/money.dart';
 import '../../data/db/tables.dart';
 import '../../data/repositories/models.dart';
+import '../reports/charts.dart';
 
 bool _largeText(BuildContext context) => MediaQuery.textScalerOf(context).scale(16) > 22;
 
@@ -114,6 +116,83 @@ class MonthCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Ayın harcamaları pasta grafikte; yanında en büyük dilimlerin adı ve payı.
+class SpendingCard extends StatelessWidget {
+  const SpendingCard(this.month, this.totals, {super.key});
+  final YearMonth month;
+  final List<CategoryTotal> totals;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final slices = pieSlices(totals, max: 4);
+    final spoken = l.repExpenseShares(slicesSpoken(l, slices));
+    void open() => context.push(Routes.reportsOf(month));
+
+    final pie = CategoryPie(slices: slices, semanticLabel: spoken, size: 128);
+    final legend = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final s in slices)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Row(
+              children: [
+                Icon(Icons.circle, size: 12, color: context.colors.named(s.color)),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(sliceName(l, s),
+                      style: context.text.bodyMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
+                ),
+                const SizedBox(width: Gap.sm),
+                Text(slicePercent(s, slices), style: context.text.titleSmall),
+              ],
+            ),
+          ),
+      ],
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.md),
+      child: Semantics(
+        button: true,
+        label: spoken,
+        onTap: open,
+        excludeSemantics: true,
+        child: SectionCard(
+          onTap: open,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(l.dashSpending, style: _secondary(context))),
+                  Icon(Icons.chevron_right, size: 20, color: context.colors.secondaryText),
+                ],
+              ),
+              const SizedBox(height: Gap.md),
+              if (_largeText(context)) ...[
+                pie,
+                const SizedBox(height: Gap.md),
+                legend,
+              ] else
+                Row(
+                  children: [
+                    pie,
+                    const SizedBox(width: Gap.lg),
+                    Expanded(child: legend),
+                  ],
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

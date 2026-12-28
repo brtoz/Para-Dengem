@@ -14,7 +14,7 @@ import 'backup_nudge.dart';
 import 'dashboard_cards.dart';
 import 'pending_card.dart';
 
-/// Özet sekmesi (§5): ayın neti, bütçe, bekleyenler, kart ödemeleri, hesaplar, son işlemler.
+/// Özet sekmesi (§5): ayın neti, harcama dağılımı, bütçe, bekleyenler, kart ödemeleri, hesaplar, son işlemler.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -24,6 +24,7 @@ class DashboardScreen extends ConsumerWidget {
     final month = ref.watch(todayProvider).yearMonth;
     final hasAny = ref.watch(hasAnyTxProvider);
     final totals = ref.watch(monthTotalsProvider(month));
+    final expenses = ref.watch(monthExpensesProvider(month));
     final budgets = ref.watch(budgetsProvider(month));
     final pending = ref.watch(pendingTxProvider);
     final cards = ref.watch(cardsProvider);
@@ -31,7 +32,7 @@ class DashboardScreen extends ConsumerWidget {
     final recent = ref.watch(recentTxProvider);
 
     // Bölümler tek tek belirip sayfayı zıplatmasın diye ilk yükleme birlikte beklenir.
-    final loading = [hasAny, totals, budgets, pending, cards, balances, recent]
+    final loading = [hasAny, totals, expenses, budgets, pending, cards, balances, recent]
         .any((v) => !v.hasValue && !v.hasError);
 
     final empty = hasAny.value == false;
@@ -54,6 +55,7 @@ class DashboardScreen extends ConsumerWidget {
                   else ...[
                     ?_section(totals, MonthCard.new),
                     const SizedBox(height: Gap.md),
+                    ?_section(expenses, (list) => list.isEmpty ? null : SpendingCard(month, list)),
                     ?_section(budgets, (list) => BudgetCard(
                         list.where((b) => b.budget.categoryId == null).firstOrNull)),
                     const AdviceCard(),

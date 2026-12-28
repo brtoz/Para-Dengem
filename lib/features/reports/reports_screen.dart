@@ -395,13 +395,7 @@ class _Distribution extends StatelessWidget {
       for (final s in slices)
         for (final t in s.totals) t.category.id: s.color,
     };
-    final sum = totals.fold(0, (s, t) => s + t.amount);
-    String share(PieSlice s) => Money.percent(Money.perMille(s.amount, sum));
-    final items = [
-      for (final s in slices)
-        l.repShare(s.isOther ? l.repOther : s.totals.single.category.name,
-            Money.spoken(s.amount), share(s)),
-    ].join('. ');
+    final items = slicesSpoken(l, slices);
     final other = slices.last.isOther && slices.last.totals.length > 1 ? slices.last : null;
 
     return Column(
@@ -419,7 +413,7 @@ class _Distribution extends StatelessWidget {
               Icon(Icons.circle, size: 12, color: context.colors.named(other.color)),
               const SizedBox(width: Gap.sm),
               Flexible(
-                child: Text(l.repOtherSlice(other.totals.length, share(other)),
+                child: Text(l.repOtherSlice(other.totals.length, slicePercent(other, slices)),
                     style: context.text.bodyMedium),
               ),
             ],

@@ -18,9 +18,6 @@ import 'month_advice.dart';
 final _monthsProvider = StreamProvider.autoDispose.family<List<MonthTotals>, YearMonth>(
     (ref, m) => ref.watch(reportRepoProvider).watchMonths(m.addMonths(-3), m));
 
-final _expensesProvider = StreamProvider.autoDispose.family<List<CategoryTotal>, YearMonth>(
-    (ref, m) => ref.watch(reportRepoProvider).watchCategories(m, m, CategoryKind.expense));
-
 final _savedProvider = StreamProvider.autoDispose.family<int, YearMonth>((ref, m) =>
     ref.watch(reportRepoProvider).watchSaved(m.firstDay, ref.watch(todayProvider)));
 
@@ -31,8 +28,8 @@ final _plannedProvider = StreamProvider.autoDispose<int>(
 final monthAdviceProvider =
     Provider.autoDispose.family<AsyncValue<MonthAdvice?>, YearMonth>((ref, m) {
   final months = ref.watch(_monthsProvider(m));
-  final now = ref.watch(_expensesProvider(m));
-  final before = ref.watch(_expensesProvider(m.addMonths(-1)));
+  final now = ref.watch(monthExpensesProvider(m));
+  final before = ref.watch(monthExpensesProvider(m.addMonths(-1)));
   final budgets = ref.watch(budgetsProvider(m));
   final accounts = ref.watch(balancesProvider);
   final cards = ref.watch(cardsProvider);

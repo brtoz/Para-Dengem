@@ -246,13 +246,13 @@ class PieSlice {
   int get amount => totals.fold(0, (s, t) => s + t.amount);
 }
 
-/// En çok 6 kategori + "Diğer". Kategoriler kendi rengini korur; renk doluysa boştaki
+/// En çok [max] kategori + "Diğer". Kategoriler kendi rengini korur; renk doluysa boştaki
 /// ilk renge geçilir, böylece aynı renkli iki kategori karışmaz. "Diğer" kategorisi ve
 /// sığmayanlar aynı gri dilimde toplanır.
-List<PieSlice> pieSlices(List<CategoryTotal> totals) {
+List<PieSlice> pieSlices(List<CategoryTotal> totals, {int max = 6}) {
   bool isOther(CategoryTotal t) =>
       t.category.id == SeedIds.otherExpense || t.category.id == SeedIds.otherIncome;
-  final named = totals.where((t) => !isOther(t)).take(6).toList();
+  final named = totals.where((t) => !isOther(t)).take(max).toList();
   final rest = totals.where((t) => !named.contains(t)).toList();
 
   final free = AppColors.light.palette.keys.where((k) => k != 'slate').toList();
@@ -269,9 +269,21 @@ List<PieSlice> pieSlices(List<CategoryTotal> totals) {
   ];
 }
 
+String slicePercent(PieSlice s, List<PieSlice> all) =>
+    Money.percent(Money.perMille(s.amount, all.fold(0, (sum, e) => sum + e.amount)));
+
+String sliceName(L10n l, PieSlice s) => s.isOther ? l.repOther : s.totals.single.category.name;
+
+/// "Market: 720 lira, %21,3. Kira: …"
+String slicesSpoken(L10n l, List<PieSlice> slices) => [
+      for (final s in slices)
+        l.repShare(sliceName(l, s), Money.spoken(s.amount), slicePercent(s, slices)),
+    ].join('. ');
+
 class CategoryPie extends StatelessWidget {
-  const CategoryPie({super.key, required this.slices, required this.semanticLabel});
+  const CategoryPie({super.key, required this.slices, required this.semanticLabel, this.size = 240});
   final List<PieSlice> slices;
+  final double size;
   final String semanticLabel;
 
   @override
@@ -282,7 +294,7 @@ class CategoryPie extends StatelessWidget {
         child: Center(
           child: _Grow(
             builder: (t) => CustomPaint(
-              size: const Size.square(240),
+              size: Size.square(size),
               painter: _PiePainter(
                 slices: slices,
                 t: t,

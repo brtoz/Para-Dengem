@@ -163,6 +163,10 @@ final allCategoriesProvider = StreamProvider.family<List<Category>, CategoryKind
 final monthTotalsProvider = StreamProvider.autoDispose.family<MonthTotals, YearMonth>(
     (ref, m) => ref.watch(reportRepoProvider).watchMonth(m));
 
+/// Ayın giderleri, büyükten küçüğe kategori kategori.
+final monthExpensesProvider = StreamProvider.autoDispose.family<List<CategoryTotal>, YearMonth>(
+    (ref, m) => ref.watch(reportRepoProvider).watchCategories(m, m, CategoryKind.expense));
+
 final budgetsProvider = StreamProvider.autoDispose.family<List<BudgetStatus>, YearMonth>(
     (ref, m) => ref.watch(budgetRepoProvider).watch(m));
 

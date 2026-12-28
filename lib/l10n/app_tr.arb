@@ -408,6 +408,7 @@
   },
   "dashEmptyAction": "İlk harcamanızı ekleyin",
   "dashEmptyHint": "Örneğin market, kahve ya da otobüs.",
+  "dashSpending": "Harcama dağılımı",
   "dashBudgetLeft": "Kalan bütçe",
   "dashBudgetExceededTitle": "Aylık bütçe",
   "dashBudgetRemaining": "{amount} kaldı",

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:para_dengem/app/router.dart';
 import 'package:para_dengem/data/db/tables.dart';
 import 'package:para_dengem/data/repositories/account_repo.dart';
+import 'package:para_dengem/features/dashboard/dashboard_cards.dart';
 import 'package:para_dengem/features/transactions/add_edit/transaction_form_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -46,6 +47,55 @@ void main() {
     expect(find.text(nb('+ 12.000,00 ₺')), findsWidgets);
     expect(find.text(nb('− 1.250,50 ₺')), findsWidgets);
     expect(find.text('Aylık bütçe belirleyin'), findsOneWidget);
+  });
+
+  testApp('harcama pastası: ilk dört kategori ve Diğer; dokununca rapor açılır', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank();
+      for (final (amount, category) in [
+        (40000, 'cat-expense-housing'),
+        (30000, 'cat-expense-food'),
+        (15000, 'cat-expense-transport'),
+        (10000, 'cat-expense-bills'),
+        (3000, 'cat-expense-health'),
+        (2000, 'cat-expense-shopping'),
+      ]) {
+        await env.expense(bank, amount, '2026-05-10', category: category);
+      }
+      await env.expense(bank, 999900, '2026-04-10', category: 'cat-expense-health');
+    });
+    await pumpApp(tester, env);
+    final card = find.byType(SpendingCard);
+    Finder inCard(String t) => find.descendant(of: card, matching: find.text(t));
+    for (final t in ['Harcama dağılımı', 'Kira', '%40,0', '%30,0', '%15,0', '%10,0', 'Diğer', '%5,0']) {
+      expect(inCard(t), findsOneWidget, reason: t);
+    }
+    expect(inCard('Sağlık'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('^Gider dağılımı. Kira: 400 lira, %40,0')), findsOneWidget);
+
+    await tapText(tester, card);
+    expect(find.text('Raporlar'), findsOneWidget);
+  });
+
+  testApp('bu ay gider yoksa pasta görünmez', (tester, env) async {
+    await tester.runAsync(() async {
+      final bank = await env.bank();
+      await env.income(bank, 1200000, '2026-05-01');
+      await env.expense(bank, 5000, '2026-04-10');
+    });
+    await pumpApp(tester, env);
+    expect(find.text('Mayıs 2026 neti'), findsOneWidget);
+    expect(find.byType(SpendingCard), findsNothing);
+  });
+
+  testApp('pasta kartı dar ekranda ve büyük yazıda taşmaz', (tester, env) async {
+    await tester.runAsync(() async => env.expense(await env.bank(), 125050, '2026-05-10'));
+    for (final scale in [1.3, 2.0]) {
+      await pumpApp(tester, env, size: const Size(320, 568), textScale: scale);
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SpendingCard), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testApp('kalan bütçe ve günlük harcanabilir tutar (US-06)', (tester, env) async {
