@@ -157,4 +157,43 @@ void main() {
     expect(counted('TUTAR: 12.000,00 TL\nTAKSİT SAYISI: 6\nTAKSİT TUTARI: 2.000,00 TL'), [1200000]);
     expect(counted('Tutar: 100 TL Komisyon: 5 TL Hesabınızdan çekilen toplam: 105 TL'), [10500]);
   });
+
+  test('kart borcu ödemesi gider sayılmaz; fatura ve kartla ödeme sayılır', () {
+    for (final s in [
+      '1234 ile biten kredi kartınıza 5.000,00 TL ödeme yapılmıştır. Teşekkür ederiz.',
+      '1234 ile biten kartınıza 27.12.2026 tarihinde 5.000,00 TL ödemeniz alınmıştır.',
+      'Kredi kartı borcunuz için 5.000,00 TL ödeme alınmıştır.',
+      'Kredi kartınıza yapılan 5.000,00 TL tutarındaki ödeme için teşekkür ederiz.',
+    ]) {
+      expect(skips(s), [SlipSkip.balance], reason: s);
+    }
+    for (final s in [
+      'Fatura borcunuz için 350 TL ödeme alınmıştır.',
+      'Kredi kartınıza tanımlı talimatla 350 TL fatura ödemesi yapıldı.',
+      '1234 ile biten kartınızla 350 TL ödeme yapıldı.',
+      '1234 ile biten kartınıza ait 350 TL ödeme A MARKET işyerinde yapıldı.',
+    ]) {
+      expect(counted(s), [35000], reason: s);
+    }
+  });
+
+  test('satır sonundaki kampanya ve son ödeme notu harcamayı elemez', () {
+    const spent = '1234 ile biten kartınızla A MARKET işyerinden 350,00 TL harcama yapılmıştır.';
+    for (final note in [
+      'Kampanyalar için mobil uygulamayı ziyaret edin.',
+      'Son ödeme tarihiniz 20.01.2027.',
+      '1.000 TL ve üzeri alışverişe 100 TL puan!',
+    ]) {
+      expect(counted('$spent $note'), [35000], reason: note);
+    }
+    expect(counted('Faturanızın son ödeme tarihi 30.12.2026. Fatura tutarı 1.045,20 TL.'), isEmpty);
+    expect(counted('Kampanya başladı! 500 TL market harcamanıza hediye çeki.'), isEmpty);
+  });
+
+  test('gelen FAST sayılmaz, giden sayılır', () {
+    expect(skips('A B hesabınıza 350,00 TL FAST yaptı.'), [SlipSkip.incoming]);
+    expect(skips('A B adlı kişiden 350,00 TL FAST aldınız.'), [SlipSkip.incoming]);
+    expect(counted('Hesabınızdan A B hesabına 350 TL FAST yapıldı.'), [35000]);
+    expect(counted('ORNEK SIGORTA tarafından hesabınızdan 350 TL alındı.'), [35000]);
+  });
 }

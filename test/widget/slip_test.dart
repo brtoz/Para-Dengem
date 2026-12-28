@@ -98,4 +98,15 @@ void main() {
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
   });
+
+  testApp('kaldırılan işaret yeni mesaj yapıştırılınca geri gelmez', (t, env) async {
+    clipboard = 'A 100 TL harcama\nC 30 TL harcama';
+    await openSheet(t, env);
+    await tap(t, find.text('Panodan yapıştır'));
+    await tap(t, find.byType(Checkbox).first);
+    clipboard = 'B 50 TL harcama';
+    await tap(t, find.text('Panodan yapıştır'));
+    expect(find.text('Toplam (2 tutar)'), findsOneWidget);
+    expect(find.text('80,00\u00A0₺'), findsOneWidget);
+  });
 }

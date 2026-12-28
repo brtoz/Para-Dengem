@@ -140,7 +140,16 @@ final _sentence = RegExp(r'\b(?:harca|alisveris|islem|cekil|provizyon|odeme[a-z]
 final _refund = RegExp(
     r'\b(?:iade|iptal (?:ed|ol)|iptali|redded|onaylanma|basarisiz|yetersiz|gerceklesme[md]|gerceklestirileme)');
 final _incoming = RegExp(
-    r'\bhesabiniza\b.*\b(?:gel|yat|aktar|gec|gonder)|\bgelen (?:eft|fast|havale|para)|\bmaas');
+    r'\bhesabiniza\b.*\b(?:gel|yat|aktar|gec|gonder)|\bgelen (?:eft|fast|havale|para)|\bmaas'
+    r'|\bhesabiniza\b.*\b(?:fast|eft|havale)[a-z]* yap|\b(?:fast|eft|havale) aldiniz');
+
+/// Kart borcu ödemesi; kartla yapılan harcama zaten gider yazıldığı için ikinci kez sayılmaz.
+final _cardPayment = RegExp(
+    r'\bkart(?:iniz)?a\b(?! ait)(?!.*\b(?:fatura|talimat)).*\bodeme|\bkart[a-z]* borc.*\bodeme');
+
+/// Gerçekleşmiş harcama; aynı satırdaki kampanya ya da son ödeme notu bunu elemez.
+final _done =
+    RegExp(r'\b(?:harcama|alisveris|islem|odeme)[a-z]* (?:yapil(?:di|mis)|yaptiniz|gerceklesti)');
 
 final _notSpent = RegExp(r'^\s*hatirlatma|\bson odeme tarih|\btaksitlendiril|\bve uzeri|\bkampanya');
 final _password = RegExp(r'\bdogrulama kod|\bsifre(?:niz|si)?[ \t]*:?[ \t]*\d');
@@ -214,11 +223,11 @@ void _classify(String key, List<_Hit> hits, int i) {
     h.skip = SlipSkip.password;
     return;
   }
-  if (_notSpent.hasMatch(line)) {
+  if (_notSpent.hasMatch(_done.hasMatch(sentence) ? sentence : line)) {
     h.skip = SlipSkip.notSpent;
     return;
   }
-  if (_limitChange.hasMatch(sentence)) {
+  if (_limitChange.hasMatch(sentence) || _cardPayment.hasMatch(sentence)) {
     h.skip = SlipSkip.balance;
     return;
   }

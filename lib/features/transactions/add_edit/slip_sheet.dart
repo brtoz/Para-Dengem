@@ -36,6 +36,9 @@ class _SlipSheetState extends ConsumerState<_SlipSheet> {
   final _text = TextEditingController();
   SlipResult _result = const SlipResult([]);
   Set<int> _picked = {};
+
+  /// Kullanıcının elle verdiği kararlar; metin değişince kaybolmaz.
+  final _choices = <(int, int, String), bool>{};
   bool _clipboardEmpty = false;
 
   int get _total => _picked.fold(0, (sum, i) => sum + _result.amounts[i].kurus);
@@ -51,9 +54,11 @@ class _SlipSheetState extends ConsumerState<_SlipSheet> {
         _result = parseSlip(_text.text, today: ref.read(todayProvider));
         _picked = {
           for (final (i, a) in _result.amounts.indexed)
-            if (a.skip == null) i,
+            if (_choices[_choiceKey(i, a)] ?? a.skip == null) i,
         };
       });
+
+  static (int, int, String) _choiceKey(int i, SlipAmount a) => (i, a.kurus, a.excerpt);
 
   /// Var olan metnin altına ekler; mesajlar tek tek kopyalanıp toplanabilir.
   Future<void> _paste() async {
@@ -126,8 +131,10 @@ class _SlipSheetState extends ConsumerState<_SlipSheet> {
                           for (final (i, a) in amounts.indexed)
                             CheckboxListTile(
                               value: _picked.contains(i),
-                              onChanged: (on) => setState(
-                                  () => on! ? _picked.add(i) : _picked.remove(i)),
+                              onChanged: (on) => setState(() {
+                                _choices[_choiceKey(i, a)] = on!;
+                                on ? _picked.add(i) : _picked.remove(i);
+                              }),
                               controlAffinity: ListTileControlAffinity.leading,
                               contentPadding: EdgeInsets.zero,
                               title: AmountText(a.kurus),
