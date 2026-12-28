@@ -2,7 +2,7 @@
 
 Android için gelir-gider takip uygulaması. Hesap açmadan ve internetsiz çalışır; veriler telefonda şifreli tutulur. Reklam ve izleme yoktur.
 
-> **Durum: 0.2.2, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler, bildirimler, yedek geri yükleme ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Mesajdan gider ekleme yalnızca otomatik testlerden geçti. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
+> **Durum: 0.2.2, geliştirme aşamasında.** Ekranların tümü çalışır ve otomatik testlidir. Kayıt, transfer, kart borcu, bütçe, pasta grafik, tavsiyeler, bildirimler, yedek geri yükleme, mesajdan gider ekleme ve eski sürümün üzerine güncelleme Android 14 emülatöründe denendi. Bildirimler, parmak izi ve yedek geri yükleme henüz gerçek telefonda denenmedi. Google Play'de yayımlanmadı.
 
 ## 📥 İndir
 
