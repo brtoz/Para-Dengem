@@ -364,9 +364,12 @@ void main() {
     await open(tester, env, Routes.privacy);
     for (final t in [
       'Gizlilik politikası', 'KVKK aydınlatma metni', 'Haklarınız (KVKK m.11)', Publisher.name,
+      'İletişim: ${Publisher.email}',
     ]) {
       expect(find.text(t), findsOneWidget, reason: t);
     }
+    // Yer tutucuyla yayımlanmasın.
+    expect(find.textContaining('['), findsNothing);
     expect(find.textContaining('CSV dosyası ise şifresizdir'), findsOneWidget);
   });
 
